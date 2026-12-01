@@ -31,6 +31,7 @@ import pandas as pd
 from auroracast.model.train import (
     FEATURES,
     HORIZONS,
+    SelectColumns,  # noqa: F401 — compat : anciens modèles picklés sous ce chemin de module
     build_model,
     known,
     metrics,
