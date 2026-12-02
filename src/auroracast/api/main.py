@@ -38,7 +38,12 @@ from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
 from auroracast.cloud.storage import BlobStore, LocalStore, account_name, store
-from auroracast.model.train import FEATURES, HORIZONS, model_file
+from auroracast.model.train import (
+    FEATURES,
+    HORIZONS,
+    SelectColumns,  # noqa: F401 — compat : modèles picklés sous __main__ (train.py lancé en -m)
+    model_file,
+)
 
 CACHE_SECONDS = 300
 WEB_DIR = Path(os.environ.get("AURORACAST_WEB_DIR", Path(__file__).resolve().parents[3] / "web"))

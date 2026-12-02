@@ -108,6 +108,14 @@ class SelectColumns(BaseEstimator, TransformerMixin):
         return x[list(self.columns)]
 
 
+# Chemin de module stable pour le pickle (joblib) : train.py tourne en `python -m`, donc
+# son __name__ vaut "__main__" et les classes qui y sont définies seraient picklées sous ce
+# chemin-là plutôt que sous leur vrai module — ce qui casse joblib.load() dans tout autre
+# script lancé en __main__ (history.py, predict.py, …). Voir historique : AttributeError
+# « Can't get attribute 'SelectColumns' » après un tel chargement depuis un autre entry point.
+SelectColumns.__module__ = "auroracast.model.train"
+
+
 def model_config(horizon: int | None = None) -> dict:
     """Réglage d'un horizon dans config.json ; à défaut, le réglage d'origine (12 variables)."""
     cfg = dict(DEFAULT_CONFIG)

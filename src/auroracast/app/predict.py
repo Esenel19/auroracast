@@ -29,7 +29,12 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
-from auroracast.model.train import FEATURES, HORIZONS, model_file
+from auroracast.model.train import (
+    FEATURES,
+    HORIZONS,
+    SelectColumns,  # noqa: F401 — compat : modèles picklés sous __main__ (train.py lancé en -m)
+    model_file,
+)
 
 HOURS = 48
 DARK_SUN_ALT = -12.0            # fin du crépuscule nautique : le ciel est assez noir
