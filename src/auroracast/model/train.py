@@ -23,6 +23,7 @@ import argparse
 import inspect
 import json
 import os
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -35,6 +36,15 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+
+# Ce script tourne en `python -m` (son __name__ vaut "__main__") : sans ceci, démarrer les
+# workers loky de RandomForestClassifier(n_jobs=-1) déclenche multiprocessing.spawn, qui
+# réimporte ce module par son vrai nom pour préparer les enfants — créant une SECONDE classe
+# SelectColumns, distincte de celle déjà dans le pipeline entraîné, et cassant joblib.dump()
+# (PicklingError: "it's not the same object as auroracast.model.train.SelectColumns"). En nous
+# enregistrant nous-mêmes sous notre vrai nom, cette réimportation retombe sur ce même module.
+if __name__ == "__main__" and __spec__ is not None:
+    sys.modules.setdefault(__spec__.name, sys.modules[__name__])
 
 HORIZONS = (6, 24, 48)
 MIN_AUC = 0.70
