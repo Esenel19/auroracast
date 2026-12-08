@@ -1,13 +1,13 @@
 # Modèle Kp ≥ 4 dans les 6 h
 
-Entraîné le 2026-12-07 23:50 UTC. Seuil d'alerte (choisi sur la validation) : **0.21**. Modèle en service appris sur 49447 tranches (jusqu'au 2026-12-07).
+Entraîné le 2026-12-08 21:57 UTC. Seuil d'alerte (choisi sur la validation) : **0.25**. Modèle en service appris sur 49449 tranches (jusqu'au 2026-12-08).
 
 | Période | Méthode | ROC AUC | PR AUC | Brier | Précision | Rappel | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| validation | modele | 0.867 | 0.576 | 0.075 | 0.489 | 0.628 | 0.550 |
+| validation | modele | 0.867 | 0.576 | 0.075 | 0.522 | 0.582 | 0.550 |
 | validation | persistance | 0.726 | 0.241 | 0.237 | 0.297 | 0.678 | 0.413 |
-| validation | climatologie | 0.552 | 0.145 | 0.110 | 0.142 | 0.386 | 0.208 |
-| test | modele | 0.906 | 0.726 | 0.075 | 0.544 | 0.767 | 0.636 |
+| validation | climatologie | 0.551 | 0.145 | 0.110 | 0.142 | 0.386 | 0.208 |
+| test | modele | 0.906 | 0.726 | 0.075 | 0.573 | 0.732 | 0.643 |
 | test | persistance | 0.759 | 0.322 | 0.238 | 0.375 | 0.755 | 0.501 |
 | test | climatologie | 0.537 | 0.171 | 0.139 | 0.183 | 0.396 | 0.250 |
 
@@ -15,82 +15,82 @@ Coefficients du modèle évalué (variables centrées-réduites : comparables en
 
 | Variable | Coefficient |
 | --- | --- |
-| constante | -3.890 |
-| kp | +0.934 |
+| constante | -3.893 |
+| kp | +0.936 |
 | kp_mean_24h | +0.198 |
 | kp_max_24h | +0.015 |
 | kp_max_24h_27d | +0.162 |
-| bz_mean_3h | -0.386 |
-| bz_min_6h | +0.119 |
-| bt_mean_3h | +0.590 |
+| bz_mean_3h | -0.387 |
+| bz_min_6h | +0.120 |
+| bt_mean_3h | +0.589 |
 | speed_mean_6h | +0.476 |
-| density_mean_6h | +0.369 |
-| f107 | -0.004 |
+| density_mean_6h | +0.370 |
+| f107 | +0.002 |
 | doy_sin | -0.046 |
-| doy_cos | -0.049 |
+| doy_cos | -0.051 |
 
-Dernière tranche (2026-12-07 18:00 UTC) : probabilité **5%** → pas d’alerte.
+Dernière tranche (2026-12-08 06:00 UTC) : probabilité **2%** → pas d’alerte.
 
 # Modèle Kp ≥ 4 dans les 24 h
 
-Entraîné le 2026-12-07 23:50 UTC. Seuil d'alerte (choisi sur la validation) : **0.30**. Modèle en service appris sur 49441 tranches (jusqu'au 2026-12-06).
+Entraîné le 2026-12-08 21:57 UTC. Seuil d'alerte (choisi sur la validation) : **0.28**. Modèle en service appris sur 49437 tranches (jusqu'au 2026-12-07).
 
 | Période | Méthode | ROC AUC | PR AUC | Brier | Précision | Rappel | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| validation | modele | 0.761 | 0.619 | 0.159 | 0.566 | 0.582 | 0.574 |
-| validation | persistance | 0.642 | 0.379 | 0.289 | 0.483 | 0.485 | 0.484 |
-| validation | climatologie | 0.546 | 0.315 | 0.211 | 0.309 | 0.638 | 0.416 |
-| test | modele | 0.825 | 0.723 | 0.152 | 0.610 | 0.695 | 0.650 |
+| validation | modele | 0.763 | 0.619 | 0.159 | 0.551 | 0.603 | 0.576 |
+| validation | persistance | 0.642 | 0.379 | 0.290 | 0.483 | 0.485 | 0.484 |
+| validation | climatologie | 0.546 | 0.315 | 0.212 | 0.309 | 0.638 | 0.416 |
+| test | modele | 0.825 | 0.722 | 0.152 | 0.592 | 0.727 | 0.653 |
 | test | persistance | 0.680 | 0.458 | 0.278 | 0.565 | 0.565 | 0.565 |
-| test | climatologie | 0.544 | 0.344 | 0.237 | 0.340 | 0.629 | 0.442 |
+| test | climatologie | 0.544 | 0.344 | 0.237 | 0.341 | 0.629 | 0.442 |
 
 Importance des variables dans la forêt aléatoire (somme = 1) :
 
 | Variable | Importance |
 | --- | --- |
-| kp | 0.241 |
-| bt_mean_3h | 0.149 |
-| kp_mean_24h | 0.110 |
-| kp_max_24h | 0.094 |
-| bz_min_6h | 0.079 |
-| density_mean_6h | 0.064 |
-| speed_mean_6h | 0.062 |
-| bz_mean_3h | 0.050 |
-| doy_sin | 0.041 |
-| f107 | 0.040 |
-| doy_cos | 0.038 |
-| kp_max_24h_27d | 0.034 |
+| kp | 0.249 |
+| bt_mean_3h | 0.151 |
+| kp_mean_24h | 0.103 |
+| kp_max_24h | 0.095 |
+| bz_min_6h | 0.074 |
+| speed_mean_6h | 0.063 |
+| density_mean_6h | 0.062 |
+| bz_mean_3h | 0.051 |
+| doy_sin | 0.042 |
+| doy_cos | 0.039 |
+| f107 | 0.038 |
+| kp_max_24h_27d | 0.033 |
 
-Dernière tranche (2026-12-07 18:00 UTC) : probabilité **4%** → pas d’alerte.
+Dernière tranche (2026-12-08 06:00 UTC) : probabilité **6%** → pas d’alerte.
 
 # Modèle Kp ≥ 4 dans les 48 h
 
-Entraîné le 2026-12-07 23:50 UTC. Seuil d'alerte (choisi sur la validation) : **0.27**. Modèle en service appris sur 49433 tranches (jusqu'au 2026-12-05).
+Entraîné le 2026-12-08 21:57 UTC. Seuil d'alerte (choisi sur la validation) : **0.24**. Modèle en service appris sur 49421 tranches (jusqu'au 2026-12-06).
 
 | Période | Méthode | ROC AUC | PR AUC | Brier | Précision | Rappel | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| validation | modele | 0.690 | 0.656 | 0.220 | 0.523 | 0.743 | 0.614 |
-| validation | persistance | 0.609 | 0.503 | 0.360 | 0.615 | 0.407 | 0.490 |
-| validation | climatologie | 0.551 | 0.470 | 0.267 | 0.427 | 0.833 | 0.564 |
-| test | modele | 0.754 | 0.744 | 0.204 | 0.567 | 0.833 | 0.675 |
-| test | persistance | 0.626 | 0.547 | 0.360 | 0.653 | 0.456 | 0.537 |
-| test | climatologie | 0.535 | 0.478 | 0.282 | 0.469 | 0.871 | 0.610 |
+| validation | modele | 0.692 | 0.656 | 0.220 | 0.497 | 0.804 | 0.615 |
+| validation | persistance | 0.610 | 0.503 | 0.360 | 0.615 | 0.408 | 0.491 |
+| validation | climatologie | 0.551 | 0.470 | 0.266 | 0.427 | 0.836 | 0.565 |
+| test | modele | 0.753 | 0.744 | 0.205 | 0.536 | 0.892 | 0.670 |
+| test | persistance | 0.625 | 0.547 | 0.360 | 0.653 | 0.456 | 0.537 |
+| test | climatologie | 0.535 | 0.479 | 0.282 | 0.470 | 0.871 | 0.611 |
 
 Importance des variables dans la forêt aléatoire (somme = 1) :
 
 | Variable | Importance |
 | --- | --- |
-| kp | 0.236 |
+| kp | 0.239 |
 | bt_mean_3h | 0.141 |
 | kp_mean_24h | 0.105 |
-| kp_max_24h | 0.102 |
-| density_mean_6h | 0.069 |
+| kp_max_24h | 0.100 |
+| density_mean_6h | 0.070 |
 | f107 | 0.065 |
-| bz_min_6h | 0.064 |
-| doy_cos | 0.046 |
+| bz_min_6h | 0.065 |
+| doy_cos | 0.047 |
 | doy_sin | 0.046 |
-| speed_mean_6h | 0.045 |
-| kp_max_24h_27d | 0.043 |
+| speed_mean_6h | 0.044 |
+| kp_max_24h_27d | 0.041 |
 | bz_mean_3h | 0.039 |
 
-Dernière tranche (2026-12-07 18:00 UTC) : probabilité **17%** → pas d’alerte.
+Dernière tranche (2026-12-08 06:00 UTC) : probabilité **16%** → pas d’alerte.
