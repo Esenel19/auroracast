@@ -213,7 +213,7 @@ function renderReal(rs) {
     const r = rs.filter(x => x.horizon_h === h), sum = k => r.reduce((a, x) => a + x[k], 0);
     const n = sum("n"), or = sum("orages"), vus = sum("vus"), al = sum("alertes"), ok = sum("alertes_justes");
     const body = n === 0 ? `<div class="s">Pas encore de prévision jugée.</div>`
-      : `<div class="v num">${or ? pct(vus / or) : "–"}</div><div class="s">des belles aurores annoncées (${vus} sur ${or})</div><div class="s">${al ? pct(ok / al) + " des alertes justes" : "aucune alerte donnée"} · ${n} prévisions jugées</div>`;
+      : `<div class="v num">${or ? pct(vus / or) : "–"}</div><div class="s">des périodes Kp ≥ 4 annoncées (${vus} sur ${or})</div><div class="s">${al ? pct(ok / al) + " des alertes justes" : "aucune alerte donnée"} · ${n} prévisions jugées</div>`;
     return `<div class="tile"><div class="label"><span class="dot" style="background:${COL[h]}"></span>Modèle ${h} h</div>${body}</div>`;
   }).join("");
   if (!rs.length) { document.getElementById("table3").innerHTML = '<p class="empty">Les premières prévisions seront jugées dans les prochains jours, au fil des versions.</p>'; return; }

@@ -70,7 +70,7 @@ Légende : ✅ déjà fait (à lui montrer) · 🔧 à adapter · ⬜ à faire �
    au moins une fois dans la fenêtre » (activité géomagnétique suffisante), et l'application y
    ajoute des **conditions favorables** (nuit noire, ciel dégagé). Aucune métrique ne mesure des
    aurores observées. Les textes du projet doivent parler de potentiel ou de conditions favorables,
-   jamais d'aurore vue ou garantie (à reprendre à l'étape 6 et dans l'application).
+   jamais d'aurore vue ou garantie (repris à l'étape 6 dans la fiche scientifique et l'application).
 
 Énoncés TP5A à TP9 : à transmettre quand ils seront disponibles.
 
@@ -83,3 +83,4 @@ Légende : ✅ déjà fait (à lui montrer) · 🔧 à adapter · ⬜ à faire �
 | 3 | 08/12 | Script de déploiement : 9 garde-fous GO/NO-GO (`garde_fous.py`) avant toute création, garde-fous financiers (`gardefous.bicep`) déployés et vérifiés avant le calcul, confirmation liée à l'abonnement ; C13 vérifie l'ordre ; 25 tests ; **simulation réelle dans Cloud Shell : G1 à G8 au vert, décision GO** (G9 attendu en échec avant les garde-fous financiers) | `azure/preuves/deploiement/` |
 | 4 | 08/12 | Comparaison mesurée des deux chaînes en parallèle : collectes GitHub 39/136 (29 %, 3 trous > 20 h) contre Azure 136/136 (100 %, retard médian 1 min) ; 6 critères + inconvénients d'Azure ; recommandation : GitHub pour la CI/CD, Azure pour l'exécution planifiée | `azure/preuves/comparaison/` |
 | 5 | 08/12 | Coupure du 05/11 au 16/11 mesurée avec le code de transformation réel : 239 h de vent solaire perdues (non récupérables en temps réel), 30 tranches de Kp absentes (récupérables : fichier journalier NOAA déjà archivé, GFZ), prévisions MET Norway et Kp NOAA perdues ; 78-79 tranches sur 88 sans variables de vent ; épisode Kp 5,33 du 07/11 absent ; **26 cibles hors horizon (problème E)** ; `f107` vide depuis le 31/10 (GFZ non planifié) | `azure/preuves/coupure/` |
+| 6 | 08/12 | Fiche scientifique des 3 modèles : instant de référence (fin de tranche), fenêtre « au moins une fois », classes et part de positifs par période, 12 variables avec fenêtres et sources, préparation, périodes, hyperparamètres, seuils, comparaison aux références ; problèmes A à E rattachés à leurs étapes ; textes de l'application reformulés (conditions favorables / incertaines / défavorables, potentiel d'aurore) | `docs/fiche_scientifique.md`, `web/`, `src/auroracast/app/` |

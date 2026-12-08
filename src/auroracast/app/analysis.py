@@ -7,7 +7,7 @@ page web/analyse.html :
 
   mois_lieu     par lieu et par mois : heures noires, part de Kp >= 4, part de ciel dégagé,
                 heures et nuits favorables par an (années complètes depuis 2010)
-  kp_mois       fréquence des belles aurores par mois depuis 1932 (avec intervalle à 95 %)
+  kp_mois       fréquence des tranches Kp >= 4 par mois depuis 1932 (avec intervalle à 95 %)
   kp_annee      fréquence par année : le cycle solaire
   tests         H1 « plus d'activité aux équinoxes » ; H2 « le ciel n'est pas aussi dégagé partout »
   recommandations   meilleures périodes et meilleur lieu, calculées sur les données
@@ -134,7 +134,7 @@ def test_equinox(kp_mois: list[dict], kp_jour: list[dict]) -> dict:
     h, p_kw = stats.kruskal(*groups.values())
     medians = {s: float(np.median(v)) for s, v in groups.items()}
     return {
-        "hypothese": "Les belles aurores (Kp >= 4) sont plus fréquentes aux équinoxes (mars-avril, septembre-octobre) "
+        "hypothese": "Les périodes d'activité Kp >= 4 sont plus fréquentes aux équinoxes (mars-avril, septembre-octobre) "
                      "qu'aux solstices (juin-juillet, décembre-janvier).",
         "khi2": {"frequence_equinoxes": k_e / n_e if n_e else None, "frequence_solstices": k_s / n_s if n_s else None,
                  "rapport": (k_e / n_e) / (k_s / n_s) if n_e and n_s and k_s else None,
@@ -201,8 +201,8 @@ def recommendations(ml: list[dict], kp_annee: list[dict]) -> list[str]:
         mean = float(np.mean([r["frequence_kp4"] for r in full]))
         last = full[-1]
         level = "au-dessus" if last["frequence_kp4"] > mean else "en dessous"
-        out.append(f"Cycle solaire : en {last['annee']}, {last['frequence_kp4']:.1%} des tranches de 3 h ont eu une "
-                   f"belle aurore, {level} de la moyenne depuis 1932 ({mean:.1%}). "
+        out.append(f"Cycle solaire : en {last['annee']}, {last['frequence_kp4']:.1%} des tranches de 3 h ont eu un "
+                   f"Kp ≥ 4, {level} de la moyenne depuis 1932 ({mean:.1%}). "
                    + ("Profiter des prochaines saisons : l'activité redescend en général dans les années qui suivent "
                       "un maximum." if level == "au-dessus" else
                       "Ne pas promettre plus que la moyenne : l'activité varie d'un facteur 3 au cours d'un cycle."))

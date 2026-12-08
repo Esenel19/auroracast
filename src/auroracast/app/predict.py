@@ -11,9 +11,9 @@ Pour chaque lieu et chaque heure, trois conditions doivent être réunies :
   ciel noir hauteur du Soleil <= -12° (astronomy)          oui / non
   ciel      nébulosité et brouillard prévus (MET Norway)    dégagé / partiel / couvert
 
-  vert   = activité forte  ET ciel noir ET dégagé           aurore probable
-  rouge  = activité faible OU pas noir  OU couvert          pas visible
-  orange = tous les autres cas                              incertain
+  vert   = activité forte  ET ciel noir ET dégagé           conditions favorables
+  rouge  = activité faible OU pas noir  OU couvert          conditions défavorables
+  orange = tous les autres cas                              conditions incertaines
 
 Écrit forecast.json, lu par la page web/index.html.
 """

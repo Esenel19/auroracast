@@ -135,7 +135,7 @@ footer { color: var(--muted); font-size: .78rem; border-top: 1px solid var(--lin
   </header>
 
   <section class="activity" aria-label="Activité solaire">
-    <div class="label">Belle aurore (Kp ≥ 4) : probabilité selon l'horizon</div>
+    <div class="label">Potentiel d'aurore (Kp ≥ 4 au moins une fois dans la fenêtre) : probabilité selon l'horizon</div>
     <div class="horizons" id="horizons"></div>
     <div class="solar">
       <div class="stat"><div class="label">Kp actuel</div><div class="v num" id="kpNow">–</div></div>
@@ -170,7 +170,7 @@ footer { color: var(--muted); font-size: .78rem; border-top: 1px solid var(--lin
 
 <script>
 const ZONES = { tromso: "Europe/Oslo", kiruna: "Europe/Stockholm", rovaniemi: "Europe/Helsinki" };
-const COLOR_TXT = { vert: "Aurore probable", orange: "Incertain", rouge: "Pas visible" };
+const COLOR_TXT = { vert: "Conditions favorables", orange: "Conditions incertaines", rouge: "Conditions défavorables" };
 const SKY_TXT = { degage: "Dégagé", partiel: "Partiellement nuageux", couvert: "Couvert", inconnu: "Prévision indisponible" };
 const LEVEL_TXT = { forte: "Activité forte", possible: "Activité possible", faible: "Activité faible" };
 let DATA = null, current = null, selHour = 0, SPAN = 24;
@@ -215,8 +215,8 @@ function renderPlaces() {
     const r = l.resume[SPAN + "h"], b = el("button", "place");
     b.setAttribute("aria-pressed", l.code === current.code);
     b.id = "place-" + l.code;
-    const sub = r.couleur === "rouge" ? `${r.heures_noires} h de nuit noire, rien de visible`
-      : `${r.heures_vertes} h probable · ${r.heures_orange} h incertain`;
+    const sub = r.couleur === "rouge" ? `${r.heures_noires} h de nuit noire, conditions défavorables`
+      : `${r.heures_vertes} h favorable(s) · ${r.heures_orange} h incertaine(s)`;
     b.append(el("span", "name", `<span class="dot ${r.couleur}"></span>${l.nom}`), el("span", "sub", sub));
     b.onclick = () => { location.hash = l.code; };
     nav.append(b);
@@ -234,7 +234,7 @@ function renderVerdict() {
     text = r.heures_noires === 0 ? `Aucune heure de nuit noire dans les ${SPAN} prochaines heures.`
       : `Pendant les ${r.heures_noires} heures de nuit noire : ${main.slice(0, 2).join(" et ") || "conditions défavorables"}.`;
   } else {
-    text = `Meilleur moment : ${fmtFull(r.meilleure_heure_utc, tz)}. ${r.heures_vertes} heure(s) probable(s), ${r.heures_orange} incertaine(s).`;
+    text = `Meilleur moment : ${fmtFull(r.meilleure_heure_utc, tz)}. ${r.heures_vertes} heure(s) favorable(s), ${r.heures_orange} incertaine(s).`;
   }
   v.innerHTML = `<div class="label">${l.nom} · prochaines ${SPAN} h</div><h2><span class="dot ${r.couleur}"></span>${COLOR_TXT[r.couleur]}</h2><p>${text}</p>`;
 }
@@ -295,12 +295,12 @@ function renderLegend() {
   const r = DATA.regles;
   document.getElementById("legend").innerHTML = `
     <div class="label">Comment lire les couleurs</div>
-    <div><span class="dot vert"></span><span><b>Vert, aurore probable</b> : activité forte, ciel noir (Soleil sous ${r.ciel_noir_soleil_deg}°) et nuages sous ${r.degage_max_pct} %.</span></div>
-    <div><span class="dot orange"></span><span><b>Orange, incertain</b> : nuit noire mais activité seulement possible ou ciel en partie nuageux.</span></div>
-    <div><span class="dot rouge"></span><span><b>Rouge, pas visible</b> : activité faible, jour ou crépuscule, ou ciel couvert (nuages ${r.couvert_min_pct} % ou plus, ou brouillard).</span></div>`;
+    <div><span class="dot vert"></span><span><b>Vert, conditions favorables</b> : activité forte, ciel noir (Soleil sous ${r.ciel_noir_soleil_deg}°) et nuages sous ${r.degage_max_pct} %.</span></div>
+    <div><span class="dot orange"></span><span><b>Orange, conditions incertaines</b> : nuit noire mais activité seulement possible ou ciel en partie nuageux.</span></div>
+    <div><span class="dot rouge"></span><span><b>Rouge, conditions défavorables</b> : activité faible, jour ou crépuscule, ou ciel couvert (nuages ${r.couvert_min_pct} % ou plus, ou brouillard).</span></div>`;
   const m = (DATA.modele || {})["24h"];
-  const perf = m && m.roc_auc_test ? `Modèle 24 h testé sur 2024-2026 : il détecte ${Math.round(m.rappel_test * 100)} % des belles aurores ; une alerte sur ${(1 / m.precision_test).toFixed(1).replace(".", ",")} se confirme. Modèles réentraînés chaque jour avec les nouvelles données. ` : "";
-  document.getElementById("footer").innerHTML = `<div>${perf}Prévision indicative : l'aurore reste un phénomène difficile à prévoir. <a href="analyse.html" style="color:var(--accent)">Quand et où voir les aurores →</a> · <a href="suivi.html" style="color:var(--accent)">Suivi des modèles dans le temps →</a></div><div>Sources : ${DATA.sources.join(" · ")}.</div>`;
+  const perf = m && m.roc_auc_test ? `Modèle 24 h testé sur 2024-2026 : il détecte ${Math.round(m.rappel_test * 100)} % des périodes où le Kp atteint 4 ; une alerte sur ${(1 / m.precision_test).toFixed(1).replace(".", ",")} est suivie d'un Kp ≥ 4. Modèles réentraînés chaque jour avec les nouvelles données. ` : "";
+  document.getElementById("footer").innerHTML = `<div>${perf}Prévision indicative d'un potentiel : elle ne garantit pas qu'une aurore sera vue. <a href="analyse.html" style="color:var(--accent)">Saisons et lieux favorables →</a> · <a href="suivi.html" style="color:var(--accent)">Suivi des modèles dans le temps →</a></div><div>Sources : ${DATA.sources.join(" · ")}.</div>`;
 }
 
 function select(code) {
