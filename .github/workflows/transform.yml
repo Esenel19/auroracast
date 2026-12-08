@@ -89,6 +89,7 @@ jobs:
     needs: transform
     if: needs.transform.result == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 10      # garde-fou C4 : publication des pages, quelques secondes en temps normal
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}

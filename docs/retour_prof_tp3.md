@@ -64,4 +64,17 @@ Légende : ✅ déjà fait (à lui montrer) · 🔧 à adapter · ⬜ à faire �
 3. **Test final (B)** : on garde **2024 → aujourd'hui** comme test final pour le moment. Toutes les
    décisions (variables, réglages, seuils, calibration) seront refaites sans le regarder.
 
+4. **Pas de vérité terrain sur les aurores** (vu avec Jérémie) : aucune donnée n'indique si une
+   aurore a réellement été vue. Le projet prédit donc un **potentiel** : l'événement est « Kp ≥ 4
+   au moins une fois dans la fenêtre » (activité géomagnétique suffisante), et l'application y
+   ajoute des **conditions favorables** (nuit noire, ciel dégagé). Aucune métrique ne mesure des
+   aurores observées. Les textes du projet doivent parler de potentiel ou de conditions favorables,
+   jamais d'aurore vue ou garantie (à reprendre à l'étape 6 et dans l'application).
+
 Énoncés TP5A à TP9 : à transmettre quand ils seront disponibles.
+
+## 5. Avancement
+
+| Étape | Date | Résultat | Preuves |
+| --- | --- | --- | --- |
+| 1 | 08/12 | C4 réécrit job par job ; un vrai défaut trouvé et corrigé (`transform.yml / application` sans limite) ; 10 tests de non-régression | `azure/preuves/c4/` |

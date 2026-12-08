@@ -49,8 +49,40 @@ CONSOLE = [
 ]
 
 
-def check(id_, libelle, ok, preuve, role):
-    return {"id": id_, "controle": libelle, "statut": "ok" if ok else "echec", "preuve": preuve, "responsable": role}
+def check(id_, libelle, ok, preuve):
+    # Projet individuel : chaque contrôle relève de la même personne (pas de rôles B4 / B5 partagés).
+    return {"id": id_, "controle": libelle, "statut": "ok" if ok else "echec", "preuve": preuve}
+
+
+MAX_TIMEOUT_MIN = 60     # au-delà, un job bloqué consommerait des minutes pour rien (GitHub : 360 par défaut)
+
+
+def job_timeouts(workflows: Path) -> list[dict]:
+    """Durée maximale de CHAQUE job de chaque workflow (lecture du YAML, pas du texte).
+
+    statut : ok (entier entre 1 et MAX_TIMEOUT_MIN), absent (limite par défaut de GitHub, 6 h),
+    trop_long, invalide (expression ou texte non vérifiable avant l'exécution),
+    non_applicable (job qui appelle un workflow réutilisable : sa limite est dans le workflow appelé).
+    """
+    import yaml
+
+    rows = []
+    for wf in sorted(Path(workflows).glob("*.y*ml")):
+        doc = yaml.safe_load(wf.read_text(encoding="utf-8")) or {}
+        for name, job in (doc.get("jobs") or {}).items():
+            t = job.get("timeout-minutes") if isinstance(job, dict) else None
+            if isinstance(job, dict) and "uses" in job:
+                status = "non_applicable"
+            elif t is None:
+                status = "absent"
+            elif isinstance(t, bool) or not isinstance(t, int):
+                status = "invalide"
+            elif not 1 <= t <= MAX_TIMEOUT_MIN:
+                status = "trop_long"
+            else:
+                status = "ok"
+            rows.append({"workflow": wf.name, "job": name, "timeout_minutes": t, "statut": status})
+    return rows
 
 
 def tracked_files(repo: Path) -> list[Path]:
@@ -106,66 +138,64 @@ def main(argv):
     # --- Dépôt
     secrets = scan_secrets(repo)
     checks.append(check("C1", "Aucune clé ni secret dans les fichiers suivis du dépôt", not secrets,
-                        secrets or f"{len(tracked_files(repo))} fichiers analysés, 0 motif trouvé", "partagé"))
+                        secrets or f"{len(tracked_files(repo))} fichiers analysés, 0 motif trouvé"))
     gi = (repo / ".gitignore").read_text(encoding="utf-8") if (repo / ".gitignore").exists() else ""
     checks.append(check("C2", "Le fichier .env est exclu de Git", bool(re.search(r"^\.env$", gi, re.MULTILINE)),
-                        ".gitignore contient '.env'" if ".env" in gi else ".gitignore sans .env", "partagé"))
+                        ".gitignore contient '.env'" if ".env" in gi else ".gitignore sans .env"))
     wf = sorted((repo / ".github" / "workflows").glob("*.yml"))
     bad_ref = [w.name for w in wf if re.search(r"(PASSWORD|SECRET|KEY|TOKEN)\s*:\s*['\"]?[A-Za-z0-9+/]{16,}",
                                                   w.read_text(encoding="utf-8"))]
     checks.append(check("C3", "Les workflows lisent les secrets par référence (${{ secrets.X }})", not bad_ref,
-                        bad_ref or [w.name for w in wf], "partagé"))
-    no_timeout = []
-    for w in wf:
-        t = w.read_text(encoding="utf-8")
-        jobs = len(re.findall(r"^\s{2}[a-z_-]+:\s*$\n(?:\s{4}.*\n)*?\s{4}runs-on:", t, re.MULTILINE))
-        if jobs and t.count("timeout-minutes") < jobs and "deploy-pages" not in t:
-            no_timeout.append(w.name)
-    checks.append(check("C4", "Durée maximale fixée sur les jobs (coût et blocage bornés)", not no_timeout,
-                        no_timeout or "timeout-minutes présent", "partagé"))
+                        bad_ref or [w.name for w in wf]))
+    jobs = job_timeouts(repo / ".github" / "workflows")
+    bad = [j for j in jobs if j["statut"] not in ("ok", "non_applicable")]
+    checks.append(check("C4", f"Durée maximale fixée sur CHAQUE job, entre 1 et {MAX_TIMEOUT_MIN} min (coût et blocage bornés)",
+                        bool(jobs) and not bad,
+                        {"jobs_verifies": len(jobs), "en_defaut": bad,
+                         "detail": [f"{j['workflow']} / {j['job']} : {j['timeout_minutes']} ({j['statut']})" for j in jobs]}))
 
     # --- Plan
     st = next((r for r in plan["ressources"] if r["type"] == "stockage"), {})
     checks.append(check("C5", "Stockage privé : accès public désactivé, TLS 1.2, pas de clé partagée",
                         st.get("acces_public_blob") is False and st.get("tls_min") == "TLS1_2"
-                        and st.get("acces_par_cle_partagee") is False, st, "B4"))
+                        and st.get("acces_par_cle_partagee") is False, st))
     ex = [r for r in plan["ressources"] if r["type"] == "execution"]
     ex_ok = bool(ex) and all(r.get("gpu") is False and r.get("duree_max_s", 1e9) <= 900
                              and r.get("declenchement") in {"manuel", "planifie"} and r.get("relances") == 0
                              for r in ex)
     checks.append(check("C6", "Calcul CPU seul, 900 s au plus, sans relance, déclenchement maîtrisé (manuel ou planifié)",
                         ex_ok, [{k: r.get(k) for k in ("nom_logique", "cpu", "gpu", "duree_max_s", "declenchement",
-                                                       "frequence", "relances")} for r in ex], "B5"))
+                                                       "frequence", "relances")} for r in ex]))
     ids = [r for r in plan["ressources"] if r["type"].startswith("identite")]
     ids_ok = bool(ids) and all(r.get("role") not in {"Owner", "Contributor"}
                                and "abonnement" not in r.get("portee", "") for r in ids)
     checks.append(check("C7", "Une identité par usage, rôles précis, portée limitée (ni Owner ni Contributor, jamais l'abonnement)",
-                        ids_ok, [{k: r.get(k) for k in ("nom_logique", "role", "portee")} for r in ids], "partagé"))
+                        ids_ok, [{k: r.get(k) for k in ("nom_logique", "role", "portee")} for r in ids]))
     lg = next((r for r in plan["ressources"] if r["type"] == "journaux"), {})
     checks.append(check("C8", "Journaux : rétention et plafond quotidien fixés",
-                        lg.get("retention_jours", 999) <= 30 and lg.get("plafond_quotidien_go", 99) <= 0.5, lg, "partagé"))
+                        lg.get("retention_jours", 999) <= 30 and lg.get("plafond_quotidien_go", 99) <= 0.5, lg))
     b = plan["budget"]
     budget_ok = (b.get("disponible") and b.get("montant_eur", 99) <= 10 and 100 in b.get("seuils_alerte_pct", [])) or \
                 (b.get("disponible") is False and bool(b.get("remplacement")))
     checks.append(check("C9", "Suivi des coûts (budget, ou relevé du crédit si l'offre n'a pas de budget), "
-                        "sans le confondre avec un arrêt automatique", budget_ok and b["arret_automatique"] is False, b, "partagé"))
+                        "sans le confondre avec un arrêt automatique", budget_ok and b["arret_automatique"] is False, b))
     expire = date.fromisoformat(plan["tags"]["expire-le"])
     checks.append(check("C10", "Date de fin étiquetée, procédure de suppression écrite et testée",
                         expire <= date.today().replace(year=date.today().year + 1)
                         and "az group delete" in script and "rg-auroracast-test" in script,
-                        {"expire-le": plan["tags"]["expire-le"], "test": "rg-auroracast-test créé puis supprimé"}, "partagé"))
+                        {"expire-le": plan["tags"]["expire-le"], "test": "rg-auroracast-test créé puis supprimé"}))
     checks.append(check("C11", "Offre sans carte et sans passage au payant",
                         plan["carte_bancaire"] is False and plan["passage_payant_autorise"] is False,
-                        {k: plan[k] for k in ("offre", "carte_bancaire", "comportement_fin_credit")}, "partagé"))
+                        {k: plan[k] for k in ("offre", "carte_bancaire", "comportement_fin_credit")}))
     checks.append(check("C12", "Région, service et limites documentés", bool(plan.get("region")) and bool(plan.get("region_justification")),
-                        {"region": plan["region"], "justification": plan["region_justification"]}, "partagé"))
+                        {"region": plan["region"], "justification": plan["region_justification"]}))
     checks.append(check("C13", "Script de déploiement : simulation par défaut, confirmation explicite, aucun secret écrit ni affiché",
                         'DRY_RUN="${DRY_RUN:-1}"' in script and 'read -r -p' in script and '"OUI"' in script
                         and 'read -r -s' in script and not re.search(SECRET_PATTERNS["cle_stockage_azure"], script),
-                        "simulation par défaut ; confirmation OUI avant création ; secret saisi sans écho", "partagé"))
+                        "simulation par défaut ; confirmation OUI avant création ; secret saisi sans écho"))
     bc = bicep_checks(bicep, plan) if bicep else {"main.bicep": "absent"}
     checks.append(check("C14", "Le modèle Bicep applique le plan (conteneurs, stockage privé, journaux, 900 s, rôles, HTTPS)",
-                        bool(bicep) and all(bc.values()), bc, "partagé"))
+                        bool(bicep) and all(bc.values()), bc))
 
     # --- Preuves console (remplies à la main après la démonstration)
     proofs_file = plan_path.parent / "preuves_console.json"

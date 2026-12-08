@@ -1,0 +1,12 @@
+Commande : python -m pytest -v tests/test_preflight.py   (2026-12-08T09:40Z)
+tests/test_preflight.py::test_every_job_is_checked_not_only_the_file PASSED [ 10%]
+tests/test_preflight.py::test_timeout_values[15-ok] PASSED               [ 20%]
+tests/test_preflight.py::test_timeout_values[60-ok] PASSED               [ 30%]
+tests/test_preflight.py::test_timeout_values[0-trop_long] PASSED         [ 40%]
+tests/test_preflight.py::test_timeout_values[360-trop_long] PASSED       [ 50%]
+tests/test_preflight.py::test_timeout_values[${{ inputs.limite }}-invalide] PASSED [ 60%]
+tests/test_preflight.py::test_timeout_values['15'-invalide] PASSED       [ 70%]
+tests/test_preflight.py::test_timeout_values[true-invalide] PASSED       [ 80%]
+tests/test_preflight.py::test_reusable_workflow_call_is_not_applicable PASSED [ 90%]
+tests/test_preflight.py::test_repository_workflows_all_have_a_limit PASSED [100%]
+============================= 10 passed in 0.32s ==============================

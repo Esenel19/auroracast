@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-20",
+  "date": "2026-12-08",
   "outil": "preflight_tp3.py (simulation locale, aucun appel Azure)",
   "depot": "github.com/Esenel19/auroracast",
   "controles_locaux": [
@@ -7,15 +7,13 @@
       "id": "C1",
       "controle": "Aucune clé ni secret dans les fichiers suivis du dépôt",
       "statut": "ok",
-      "preuve": "116 fichiers analysés, 0 motif trouvé",
-      "responsable": "partagé"
+      "preuve": "122 fichiers analysés, 0 motif trouvé"
     },
     {
       "id": "C2",
       "controle": "Le fichier .env est exclu de Git",
       "statut": "ok",
-      "preuve": ".gitignore contient '.env'",
-      "responsable": "partagé"
+      "preuve": ".gitignore contient '.env'"
     },
     {
       "id": "C3",
@@ -30,15 +28,28 @@
         "ghcnh-stations.yml",
         "train-model.yml",
         "transform.yml"
-      ],
-      "responsable": "partagé"
+      ]
     },
     {
       "id": "C4",
-      "controle": "Durée maximale fixée sur les jobs (coût et blocage bornés)",
+      "controle": "Durée maximale fixée sur CHAQUE job, entre 1 et 60 min (coût et blocage bornés)",
       "statut": "ok",
-      "preuve": "timeout-minutes présent",
-      "responsable": "partagé"
+      "preuve": {
+        "jobs_verifies": 10,
+        "en_defaut": [],
+        "detail": [
+          "azure-deploy.yml / image : 20 (ok)",
+          "azure-deploy.yml / azure : 10 (ok)",
+          "backfill.yml / backfill : 45 (ok)",
+          "ci.yml / tests : 15 (ok)",
+          "collect-ghcnh.yml / update : 15 (ok)",
+          "collect-noaa.yml / collect : 10 (ok)",
+          "ghcnh-stations.yml / stations : 20 (ok)",
+          "train-model.yml / train : 15 (ok)",
+          "transform.yml / transform : 20 (ok)",
+          "transform.yml / application : 10 (ok)"
+        ]
+      }
     },
     {
       "id": "C5",
@@ -59,8 +70,7 @@
           "rapports"
         ],
         "suppression_annulable_jours": 7
-      },
-      "responsable": "B4"
+      }
     },
     {
       "id": "C6",
@@ -112,8 +122,7 @@
           "frequence": "chaque dimanche à 11:43 UTC (lancement manuel aussi possible)",
           "relances": 0
         }
-      ],
-      "responsable": "B5"
+      ]
     },
     {
       "id": "C7",
@@ -145,8 +154,7 @@
           "role": "Container Apps Contributor + Container Apps Jobs Contributor",
           "portee": "groupe de ressources rg-auroracast-tp3 (changer l'image des apps ; aucun accès aux données ni aux secrets)"
         }
-      ],
-      "responsable": "partagé"
+      ]
     },
     {
       "id": "C8",
@@ -162,8 +170,7 @@
           "tâche terminée en échec (vérifiée toutes les heures)",
           "aucune transformation réussie depuis 12 h"
         ]
-      },
-      "responsable": "partagé"
+      }
     },
     {
       "id": "C9",
@@ -175,8 +182,7 @@
         "remplacement": "relevé mensuel du crédit (P2) + plafonds techniques (900 s par tâche, aucune relance, API à l'échelle zéro, journaux 0,1 Go/jour) + alertes e-mail sur échec",
         "arret_automatique": false,
         "note": "un budget Azure alerte seulement ; il n'arrête aucune ressource. Le modèle Bicep sait en créer un (deployBudget=true) si l'offre change"
-      },
-      "responsable": "partagé"
+      }
     },
     {
       "id": "C10",
@@ -185,8 +191,7 @@
       "preuve": {
         "expire-le": "2027-10-30",
         "test": "rg-auroracast-test créé puis supprimé"
-      },
-      "responsable": "partagé"
+      }
     },
     {
       "id": "C11",
@@ -196,8 +201,7 @@
         "offre": "Azure for Students (MS-AZR-0170P)",
         "carte_bancaire": false,
         "comportement_fin_credit": "abonnement désactivé (pas de facturation sans passage manuel au paiement à l'usage)"
-      },
-      "responsable": "partagé"
+      }
     },
     {
       "id": "C12",
@@ -206,15 +210,13 @@
       "preuve": {
         "region": "francecentral",
         "justification": "proche des utilisateurs ; données publiques sans donnée personnelle ; à confirmer dans la politique de régions autorisées de l'abonnement étudiant"
-      },
-      "responsable": "partagé"
+      }
     },
     {
       "id": "C13",
       "controle": "Script de déploiement : simulation par défaut, confirmation explicite, aucun secret écrit ni affiché",
       "statut": "ok",
-      "preuve": "simulation par défaut ; confirmation OUI avant création ; secret saisi sans écho",
-      "responsable": "partagé"
+      "preuve": "simulation par défaut ; confirmation OUI avant création ; secret saisi sans écho"
     },
     {
       "id": "C14",
@@ -231,8 +233,7 @@
         "aucun_role_large": true,
         "ingress_https_seulement": true,
         "federation_github_branche_main": true
-      },
-      "responsable": "partagé"
+      }
     }
   ],
   "controles_locaux_ok": "14/14",
