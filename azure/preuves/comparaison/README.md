@@ -28,6 +28,12 @@ ou abandonnés en période de forte charge : c'est un service « au mieux », pa
 
 Fichiers : `regularite_github.json`, `regularite_azure.json`.
 
+Statut des exécutions Azure de la tâche de collecte (`az containerapp job execution list`, relevé du
+08/12) : **100 réussies, 1 en échec**. Azure ne garde que les ~100 dernières exécutions, d'où un total
+inférieur aux 136 passages. Une exécution « en échec » n'est pas une collecte perdue : la tâche
+signale l'échec dès qu'une source ne répond pas, mais archive quand même tout ce qui a été collecté.
+Le manifeste de ce passage figure bien parmi les 136.
+
 ## 2. Critère par critère
 
 | Critère de Jérémie | GitHub Actions (planifié) | Container Apps Jobs | Preuve |
