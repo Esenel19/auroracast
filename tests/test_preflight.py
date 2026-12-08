@@ -69,3 +69,97 @@ def test_repository_workflows_all_have_a_limit():
     rows = pf.job_timeouts(ROOT / ".github" / "workflows")
     assert rows and all(r["statut"] in ("ok", "non_applicable") for r in rows), \
         [r for r in rows if r["statut"] not in ("ok", "non_applicable")]
+
+
+# ------------------------------------------------------------------ C15 : historique Git
+# Faux secrets assemblés à l'exécution : ce fichier de test ne contient lui-même aucun motif.
+FAKE_AWS = "AKIA" + "Z" * 16
+FAKE_PG = "postgresql://auroracast:" + "motdepasse123" + "@ep-exemple.neon.tech/db"
+
+
+def _git(repo, *args):
+    import subprocess
+    subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
+
+
+def _repo(tmp_path):
+    repo = tmp_path / "depot"
+    repo.mkdir()
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "t@example.com")
+    _git(repo, "config", "user.name", "t")
+    return repo
+
+
+def _commit(repo, msg):
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", msg)
+
+
+def test_secret_removed_from_files_is_still_found_in_history(tmp_path):
+    repo = _repo(tmp_path)
+    (repo / "config.py").write_text(f'URL = "{FAKE_PG}"\nCLE = "{FAKE_AWS}"\n', encoding="utf-8")
+    _commit(repo, "ajout avec secrets")
+    (repo / "config.py").write_text('URL = None\n', encoding="utf-8")
+    _commit(repo, "secret retiré")
+    assert pf.scan_secrets(repo) == []                       # C1 : les fichiers actuels sont propres…
+    hist = pf.scan_history(repo)
+    types = {s["type"] for s in hist["secrets"]}
+    assert types == {"url_postgres_avec_mot_de_passe", "cle_aws"}   # … mais l'historique les garde
+    assert hist["commits"] == 2 and all(s["introduit_par"] for s in hist["secrets"])
+
+
+def test_forbidden_file_committed_once_is_found(tmp_path):
+    repo = _repo(tmp_path)
+    (repo / ".env").write_text("DATABASE_URL=x\n", encoding="utf-8")
+    _commit(repo, "oubli du .env")
+    (repo / ".env").unlink()
+    (repo / ".gitignore").write_text(".env\n", encoding="utf-8")
+    _commit(repo, "correction")
+    hist = pf.scan_history(repo)
+    assert [f["fichier"] for f in hist["fichiers_interdits"]] == [".env"]
+
+
+def test_shallow_clone_cannot_prove_anything(tmp_path):
+    src = _repo(tmp_path)
+    for i in range(2):
+        (src / "a.txt").write_text(str(i), encoding="utf-8")
+        _commit(src, f"c{i}")
+    clone = tmp_path / "clone"
+    import subprocess
+    subprocess.run(["git", "clone", "-q", "--depth", "1", src.as_uri(), str(clone)], check=True, capture_output=True)
+    assert pf.scan_history(clone)["superficiel"] is True      # C15 échoue : historique incomplet
+
+
+def test_repository_history_is_clean():
+    hist = pf.scan_history(ROOT, ["HEAD"])
+    if hist["superficiel"]:
+        pytest.skip("clone superficiel : historique incomplet")
+    assert hist["secrets"] == [] and hist["fichiers_interdits"] == [], hist
+
+
+# ------------------------------------------------------------------ C16 : journaux et artefacts
+def test_log_exposure_is_detected(tmp_path):
+    d = _workflow(tmp_path, "fuite.yml", """
+  job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          set -x
+          printenv
+          echo "$NEON_DATABASE_URL"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u moi --password-stdin
+      - uses: actions/upload-artifact@v4
+        with:
+          path: .
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+""")
+    risks = sorted(i["risque"] for i in pf.workflow_exposure(d))
+    assert risks == ["affiche_environnement", "artefact_trop_large", "echo_secret", "trace_shell"]
+
+
+def test_repository_workflows_do_not_expose_secrets():
+    assert pf.workflow_exposure(ROOT / ".github" / "workflows") == []

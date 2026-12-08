@@ -7,7 +7,7 @@
       "id": "C1",
       "controle": "Aucune clé ni secret dans les fichiers suivis du dépôt",
       "statut": "ok",
-      "preuve": "122 fichiers analysés, 0 motif trouvé"
+      "preuve": "128 fichiers analysés, 0 motif trouvé"
     },
     {
       "id": "C2",
@@ -234,9 +234,27 @@
         "ingress_https_seulement": true,
         "federation_github_branche_main": true
       }
+    },
+    {
+      "id": "C15",
+      "controle": "Aucun secret ni fichier interdit dans TOUT l'historique Git (pas seulement les fichiers actuels)",
+      "statut": "ok",
+      "preuve": {
+        "references": [
+          "--all"
+        ],
+        "commits": 252,
+        "versions_de_fichiers_analysees": 1256
+      }
+    },
+    {
+      "id": "C16",
+      "controle": "Les workflows n'affichent aucun secret dans leurs journaux et ne publient pas d'artefact trop large",
+      "statut": "ok",
+      "preuve": "aucune commande à risque, artefacts limités à des dossiers précis"
     }
   ],
-  "controles_locaux_ok": "14/14",
+  "controles_locaux_ok": "16/16",
   "a_verifier_console": [
     {
       "id": "P1",
@@ -277,5 +295,5 @@
   ],
   "decision": "NO-GO cloud réel ; démonstration locale",
   "ecarts_locaux": [],
-  "justification": "14 contrôles locaux sur 14 au vert ; preuves fournisseur : 0/6. Condition incertaine = NO-GO pour le cloud réel ; la démonstration reste locale."
+  "justification": "16 contrôles locaux sur 16 au vert ; preuves fournisseur : 0/6. Condition incertaine = NO-GO pour le cloud réel ; la démonstration reste locale."
 }

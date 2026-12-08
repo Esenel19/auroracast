@@ -78,3 +78,4 @@ Légende : ✅ déjà fait (à lui montrer) · 🔧 à adapter · ⬜ à faire �
 | Étape | Date | Résultat | Preuves |
 | --- | --- | --- | --- |
 | 1 | 08/12 | C4 réécrit job par job ; un vrai défaut trouvé et corrigé (`transform.yml / application` sans limite) ; 10 tests de non-régression | `azure/preuves/c4/` |
+| 2 | 08/12 | C15 : secrets dans tout l'historique (251 commits, 6 branches : 0 secret) ; C16 : journaux et artefacts des workflows ; 6 tests de non-régression | `azure/preuves/secrets/` |

@@ -106,6 +106,95 @@ def scan_secrets(repo: Path) -> list[dict]:
     return found
 
 
+# Fichiers qui ne doivent JAMAIS être entrés dans Git, même une seule fois
+FORBIDDEN_NAMES = [r"(^|/)\.env$", r"\.json\.key$", r"service-account.*\.json$", r"(^|/)gha-creds-.*\.json$",
+                   r"(^|/)id_(rsa|ed25519|ecdsa)$", r"\.(pem|pfx|p12)$"]
+HISTORY_MAX_BYTES = 5_000_000          # au-delà : fichier de données, pas de configuration
+
+
+def _git(repo: Path, *args: str, data: bytes | None = None) -> bytes:
+    return subprocess.run(["git", "-C", str(repo), *args], input=data, capture_output=True, check=True).stdout
+
+
+def scan_history(repo: Path, refs: list[str] | None = None) -> dict:
+    """Cherche les secrets dans TOUTES les versions de fichiers de l'historique (C15).
+
+    Un secret supprimé par un commit reste lisible dans les commits précédents : l'analyse des
+    fichiers actuels (C1) ne le voit plus. On parcourt donc chaque contenu de fichier (blob) déjà
+    enregistré, une seule fois même s'il apparaît dans plusieurs commits.
+    """
+    refs = refs or ["--all"]
+    shallow = _git(repo, "rev-parse", "--is-shallow-repository").decode().strip() == "true"
+    commits = int(_git(repo, "rev-list", "--count", *refs).decode().strip() or 0)
+    paths: dict[str, str] = {}
+    forbidden = []
+    for line in _git(repo, "rev-list", "--objects", *refs).decode("utf-8", "replace").splitlines():
+        sha, _, path = line.partition(" ")
+        if not path:
+            continue                                   # commit ou arbre sans chemin
+        if any(re.search(p, path) for p in FORBIDDEN_NAMES):
+            forbidden.append({"fichier": path, "blob": sha[:10]})
+        if Path(path).suffix in TEXT_EXT or Path(path).name in {".env.example", ".gitignore"}:
+            paths.setdefault(sha, path)
+    sizes = _git(repo, "cat-file", "--batch-check=%(objectname) %(objecttype) %(objectsize)",
+                 data="\n".join(paths).encode()).decode().splitlines()
+    wanted = [s.split()[0] for s in sizes if s.split()[1:2] == ["blob"] and int(s.split()[2]) <= HISTORY_MAX_BYTES]
+    found = []
+    if wanted:
+        raw = _git(repo, "cat-file", "--batch", data="\n".join(wanted).encode())
+        pos = 0
+        while pos < len(raw):
+            header_end = raw.index(b"\n", pos)
+            sha, _, size = raw[pos:header_end].decode().split()
+            body = raw[header_end + 1: header_end + 1 + int(size)].decode("utf-8", "ignore")
+            pos = header_end + 1 + int(size) + 1
+            for name, pat in SECRET_PATTERNS.items():
+                for m in re.finditer(pat, body):
+                    first = _git(repo, "log", "--all", "--format=%h %ad", "--date=short", f"--find-object={sha}",
+                                 "--reverse").decode().splitlines()
+                    found.append({"fichier": paths[sha], "type": name, "ligne": body.count("\n", 0, m.start()) + 1,
+                                  "blob": sha[:10], "introduit_par": first[0] if first else None})
+    return {"superficiel": shallow, "references": refs, "commits": commits,
+            "versions_de_fichiers_analysees": len(wanted), "secrets": found, "fichiers_interdits": forbidden}
+
+
+# Commandes qui peuvent recopier un secret dans les journaux publics d'un workflow
+LOG_RISKS = {
+    "trace_shell": r"^\s*set\s+-[a-z]*x",                          # set -x : chaque commande est affichée
+    "affiche_environnement": r"^\s*(printenv|env)\s*$",
+    "echo_secret": r"echo\s+[^|\n]*(\$\{\{\s*secrets\.|\$\{?(NEON_DATABASE_URL|DATABASE_URL|[A-Z_]*PASSWORD|[A-Z_]*TOKEN)\b)",
+}
+
+
+def workflow_exposure(workflows: Path) -> list[dict]:
+    """Journaux et artefacts des workflows (C16) : aucune commande ne doit afficher un secret ou
+    tout l'environnement, et aucun artefact publié ne doit emporter un dossier entier ou un .env.
+
+    Un secret envoyé par un tube à « --password-stdin » n'est pas affiché : il est accepté.
+    GitHub masque aussi les secrets enregistrés, mais pas une valeur qui en est dérivée (extrait,
+    encodage) : on ne compte donc pas sur ce masquage.
+    """
+    import yaml
+
+    issues = []
+    for wf in sorted(Path(workflows).glob("*.y*ml")):
+        text = wf.read_text(encoding="utf-8")
+        for n, line in enumerate(text.splitlines(), 1):
+            for risk, pat in LOG_RISKS.items():
+                if re.search(pat, line) and "--password-stdin" not in line:
+                    issues.append({"workflow": wf.name, "ligne": n, "risque": risk, "texte": line.strip()[:120]})
+        doc = yaml.safe_load(text) or {}
+        for job_name, job in (doc.get("jobs") or {}).items():
+            for step in (job or {}).get("steps") or []:
+                uses = str(step.get("uses", ""))
+                if "upload-artifact" in uses or "upload-pages-artifact" in uses:
+                    path = str((step.get("with") or {}).get("path", ""))
+                    if path.strip() in ("", ".", "./", "*", "**") or ".env" in path:
+                        issues.append({"workflow": wf.name, "ligne": None, "risque": "artefact_trop_large",
+                                       "texte": f"{job_name} : {uses} path={path or '(vide)'}"})
+    return issues
+
+
 def bicep_checks(bicep: str, plan: dict) -> dict:
     """Le modèle Bicep applique-t-il vraiment le plan ? (lecture du texte, sans compilation)"""
     st = next(r for r in plan["ressources"] if r["type"] == "stockage")
@@ -196,6 +285,16 @@ def main(argv):
     bc = bicep_checks(bicep, plan) if bicep else {"main.bicep": "absent"}
     checks.append(check("C14", "Le modèle Bicep applique le plan (conteneurs, stockage privé, journaux, 900 s, rôles, HTTPS)",
                         bool(bicep) and all(bc.values()), bc))
+
+    # --- Historique, journaux et artefacts
+    hist = scan_history(repo)
+    checks.append(check("C15", "Aucun secret ni fichier interdit dans TOUT l'historique Git (pas seulement les fichiers actuels)",
+                        not hist["superficiel"] and not hist["secrets"] and not hist["fichiers_interdits"],
+                        hist if hist["secrets"] or hist["fichiers_interdits"] or hist["superficiel"] else
+                        {k: hist[k] for k in ("references", "commits", "versions_de_fichiers_analysees")}))
+    exposure = workflow_exposure(repo / ".github" / "workflows")
+    checks.append(check("C16", "Les workflows n'affichent aucun secret dans leurs journaux et ne publient pas d'artefact trop large",
+                        not exposure, exposure or "aucune commande à risque, artefacts limités à des dossiers précis"))
 
     # --- Preuves console (remplies à la main après la démonstration)
     proofs_file = plan_path.parent / "preuves_console.json"

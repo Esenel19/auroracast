@@ -30,6 +30,8 @@ jobs:
       - run: ruff check .
       - name: Vérifier le modèle d'infrastructure Azure (Bicep)
         run: az bicep build --file azure/main.bicep --stdout > /dev/null
+      - name: Récupérer tout l'historique de main (contrôle C15 des secrets dans l'historique)
+        run: git fetch --quiet --unshallow origin main || git fetch --quiet origin main
       - name: Prévol TP3 (garde-fous de sécurité et de coût, sans appel Azure)
         run: python azure/preflight_tp3.py . azure/plan_tp3.json azure/deploiement_azure.sh "$RUNNER_TEMP/rapport_prevol.json"
       - name: Refuser les marques de conflit Git oubliées
