@@ -37,17 +37,31 @@ Légende : ✅ déjà fait (à lui montrer) · 🔧 à adapter · ⬜ à faire �
 | 5 | TP3 | Analyse de l'interruption du 05/11 06:50 au 16/11 06:33 UTC : sources touchées, données récupérables, effet sur les variables et les horizons | 10 | ⬜ |
 | 6 | TP4A | Fiche scientifique des 3 modèles : instant de référence, fenêtre future (« au moins une fois », et non un instant précis), classes, variables, préparation, périodes, hyperparamètres | 1, 11, 17 | ⬜ |
 | 7 | TP4A | Tableau de disponibilité temporelle des 12 variables + zone d'exclusion (corrige A et C) | 18 | ⬜ |
-| 8 | TP4A | Modèle de référence V1 et baselines (classe majoritaire, fréquence historique, persistance, règle simple) ; toutes les métriques des événements rares ; artefacts + SHA-256 | 13, 15, 16 | ⬜ |
-| 9 | TP4B | Audit (intégrité, horizons, ordre des variables, reproductibilité) et 9 scénarios d'incident | 19 | ⬜ |
-| 10 | TP5A | Mathématiques de la régression logistique : sigmoïde, entropie croisée, gradient, L2, pondération des classes | 20 | ⬜ |
-| 11 | TP5B | Régression logistique écrite à la main par descente de gradient, instrumentée, comparée à scikit-learn | 21 | ⬜ |
-| 12 | TP6 | Candidats V1, V2-A à V2-D ; calibration sur données distinctes (corrige D) | 22, 23 | ⬜ |
-| 13 | TP7 | Matrice comparative 3 horizons × modèles, seuils de décision par horizon, test final intact (corrige B) | 14, 24 | ⬜ |
-| 14 | TP8 | États de fraîcheur DATA_OK, DATA_STALE, DATA_INCOMPLETE, PREDICTION_UNAVAILABLE ; API par horizon (probabilité, seuil, classe, version, fraîcheur, avertissements) ; un modèle absent ne bloque pas les autres | 25, 26 | ⬜ |
-| 15 | TP9 | Démonstration complète (prévisions, calibration, seuil, coupure de collecte, données périmées, restauration d'un modèle, nettoyage) | 27 | ⬜ |
+| 8 | TP4A | Export du jeu de données réel (vue `v_training_kp`) en CSV, avec provenance et SHA-256 | énoncé § 4 | ⬜ |
+| 9 | TP4A | `train_v1.py` autonome (Python seul, sans bibliothèque) : régression logistique par descente de gradient, séparation chronologique avec zone d'exclusion, probabilités, seuil choisi sur la validation, baselines (classe majoritaire, fréquence historique, persistance, règle simple), métriques des événements rares, `model.json` et `metrics.json` | 13, 15, 16 ; énoncé § 5-6 | ⬜ |
+| 10 | TP4A | Exécution réelle dans **Azure Cloud Shell** (session éphémère, 0 €), preuves et empreintes | énoncé § 3, 5 | ⬜ |
+| 11 | TP4A | 4 expériences adaptées : taux d'apprentissage, retrait d'une variable à risque de fuite, donnée invalide rejetée, autre baseline ; bilan | énoncé § 7 | ⬜ |
+| 12 | TP4B | `audit_cloud.py` adapté (audit, reproduce, incident, restore), 3 règles de validation métier, audit qui sait échouer | énoncé TP4B ; 19 | ⬜ |
+| 13 | TP4B | Les 9 scénarios d'incident de Jérémie (doublon, date incohérente, variable manquante, valeur non finie, coupure de collecte, donnée future, mauvais horizon, modification valide, changement de seuil) | 19 | ⬜ |
+| 14 | TP5A | Mathématiques de la régression logistique : sigmoïde, entropie croisée, gradient, L2, pondération des classes | 20 | ⬜ |
+| 15 | TP5B | Instrumenter la régression logistique de `train_v1.py` (coût, norme du gradient, coefficients, arrêt), la comparer à scikit-learn | 21 | ⬜ |
+| 16 | TP6 | Candidats V1, V2-A à V2-D ; calibration sur données distinctes (corrige D) | 22, 23 | ⬜ |
+| 17 | TP7 | Matrice comparative 3 horizons × modèles, seuils de décision par horizon, test final intact (corrige B) | 14, 24 | ⬜ |
+| 18 | TP8 | États de fraîcheur DATA_OK, DATA_STALE, DATA_INCOMPLETE, PREDICTION_UNAVAILABLE ; API par horizon (probabilité, seuil, classe, version, fraîcheur, avertissements) ; un modèle absent ne bloque pas les autres | 25, 26 | ⬜ |
+| 19 | TP9 | Démonstration complète (prévisions, calibration, seuil, coupure de collecte, données périmées, restauration d'un modèle, nettoyage) | 27 | ⬜ |
 
-## 4. Ce dont on a besoin de toi
+## 4. Réponses et décisions (08/12/2026)
 
-1. **Individualisation (§ 12)** : quelles parties as-tu faites seule, et y a-t-il des briques partagées avec d'autres étudiants ? Les mentions « B4 », « B5 » et « partagé » viennent du gabarit du prévol.
-2. **Les sujets des TP4A à TP9 (programme ORION)**, s'ils existent sous forme de fichiers, pour coller aux livrables attendus (noms, formats, SHA-256…).
-3. **Le test final (B)** : on garde la période actuelle 2024 → aujourd'hui comme test final et on refait les choix sans lui, ou on réserve une nouvelle période ?
+1. **Individualisation (§ 12)** : projet **entièrement individuel**, aucune brique partagée avec qui
+   que ce soit. Collecte, transformations, stockage, variables, entraînement, validation,
+   application et déploiement sont réalisés seule. Les mentions « B4 », « B5 » et « partagé » du
+   prévol viennent du gabarit du TP et seront retirées.
+2. **Énoncés reçus** : TP4A et TP4B (ORION, version 3). Les deux demandent une exécution réelle dans
+   **Azure Cloud Shell**, sans ressource payante, avec des scripts Python autonomes, des artefacts
+   JSON, des empreintes SHA-256 et des expériences guidées. Pour un projet personnel, ils demandent
+   d'adapter la cible, les validations et la méthode : ici, une **classification** par régression
+   logistique au lieu de la régression linéaire et de la MAE d'ORION.
+3. **Test final (B)** : on garde **2024 → aujourd'hui** comme test final pour le moment. Toutes les
+   décisions (variables, réglages, seuils, calibration) seront refaites sans le regarder.
+
+Énoncés TP5A à TP9 : à transmettre quand ils seront disponibles.
