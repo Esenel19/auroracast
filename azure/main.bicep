@@ -10,7 +10,7 @@
 //   secrets                      Key Vault (RBAC) : database-url
 //   calcul                       Container Apps Jobs CPU, 900 s au plus, sans relance ; API à l'échelle zéro
 //   journaux et alertes          Log Analytics (30 j, 0,1 Go/j), 2 alertes e-mail
-//   budget                       désactivé par défaut : Cost Management ne gère pas Azure for Students
+//   garde-fous financiers        groupe d'action et budget : azure/gardefous.bicep, déployé AVANT ce modèle
 //   base PostgreSQL (option)     Flexible Server B1ms, si la gratuité 750 h est confirmée
 //
 // Déploiement : azure/deploiement_azure.sh. Suppression : supprimer le groupe.
@@ -32,8 +32,6 @@ param image string = 'ghcr.io/esenel19/auroracast:latest'
 @description('Sujet OIDC exact envoyé par GitHub (branche main). GitHub y inclut les identifiants numériques du compte et du dépôt : le recopier depuis le journal de azure/login si Azure renvoie AADSTS700213')
 param githubSubject string = 'repo:Esenel19@79450710/auroracast@1434834270:ref:refs/heads/main'
 
-@description('Adresse e-mail des alertes')
-param alertEmail string
 
 @description('Contact envoyé dans le User-Agent des collectes (règles MET Norway et NOAA)')
 param contact string
@@ -54,15 +52,6 @@ param deployPostgres bool = false
 @description('Mot de passe administrateur PostgreSQL (hexadécimal, généré par le script)')
 @secure()
 param postgresPassword string = ''
-
-@description('Créer un budget Cost Management (indisponible avec Azure for Students)')
-param deployBudget bool = false
-
-@description('Budget mensuel, dans la devise de facturation')
-param budgetAmount int = 10
-
-@description('Premier jour du mois de départ du budget (AAAA-MM-01)')
-param budgetStart string = '${utcNow('yyyy-MM')}-01'
 
 @description('Durée maximale d\'une exécution de tâche, en secondes (TP3 : 900)')
 @maxValue(1800)
@@ -406,15 +395,9 @@ resource githubDeploy 'Microsoft.Authorization/roleAssignments@2022-04-01' = [fo
 }]
 
 // ------------------------------------------------------------------ alertes
-resource actionGroup 'Microsoft.Insights/actionGroups@2023-01-01' = {
+// Groupe d'action déjà déployé par azure/gardefous.bicep (avant les ressources de calcul)
+resource actionGroup 'Microsoft.Insights/actionGroups@2023-01-01' existing = {
   name: 'ag-auroracast'
-  location: 'global'
-  tags: tags
-  properties: {
-    groupShortName: 'auroracast'
-    enabled: true
-    emailReceivers: [ { name: 'responsable', emailAddress: alertEmail, useCommonAlertSchema: true } ]
-  }
 }
 
 // 1. une tâche a fini en échec (ligne écrite par auroracast.cloud.jobs)
@@ -469,22 +452,6 @@ resource alertStale 'Microsoft.Insights/scheduledQueryRules@2023-03-15-preview' 
     actions: { actionGroups: [ actionGroup.id ] }
   }
   dependsOn: [ env ]
-}
-
-// Un budget prévient, il n'arrête rien. Indisponible pour Azure for Students : relevé mensuel du crédit.
-resource budget 'Microsoft.Consumption/budgets@2023-11-01' = if (deployBudget) {
-  name: 'budget-auroracast'
-  properties: {
-    category: 'Cost'
-    amount: budgetAmount
-    timeGrain: 'Monthly'
-    timePeriod: { startDate: budgetStart }
-    notifications: {
-      reel50: { enabled: true, operator: 'GreaterThanOrEqualTo', threshold: 50, thresholdType: 'Actual', contactEmails: [ alertEmail ] }
-      reel80: { enabled: true, operator: 'GreaterThanOrEqualTo', threshold: 80, thresholdType: 'Actual', contactEmails: [ alertEmail ] }
-      reel100: { enabled: true, operator: 'GreaterThanOrEqualTo', threshold: 100, thresholdType: 'Actual', contactEmails: [ alertEmail ] }
-    }
-  }
 }
 
 output storageAccount string = storage.name

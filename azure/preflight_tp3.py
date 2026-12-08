@@ -195,6 +195,30 @@ def workflow_exposure(workflows: Path) -> list[dict]:
     return issues
 
 
+def _c13(script: str) -> tuple[bool, dict]:
+    """Le passage au réel ne repose pas sur DRY_RUN seul : l'ordre des étapes est vérifié."""
+    def pos(text):
+        i = script.find(text)
+        return i if i >= 0 else None
+
+    first_create = min((p for p in (pos("az group create"), pos("az deployment group create")) if p is not None),
+                       default=None)
+    decision1 = pos('garde_fous.py" "$TMP/contexte_avant_garde_fous.json"')
+    guards = pos('-f "$HERE/gardefous.bicep"')
+    decision2 = pos('garde_fous.py" "$TMP/contexte_avant_calcul.json"')
+    main_deploy = pos('-n auroracast -f "$TEMPLATE"')
+    detail = {
+        "simulation_par_defaut": 'DRY_RUN="${DRY_RUN:-1}"' in script,
+        "decision_avant_toute_creation": None not in (decision1, first_create) and decision1 < first_create,
+        "arret_si_no_go": '[ "$GO1" = true ] ||' in script,
+        "garde_fous_financiers_avant_calcul": None not in (guards, decision2, main_deploy) and guards < decision2 < main_deploy,
+        "confirmation_liee_a_l_abonnement": '"OUI ${SUB_ID: -4}"' in script,
+        "secret_saisi_sans_echo": "read -r -s" in script,
+        "aucune_cle_ecrite": not re.search(SECRET_PATTERNS["cle_stockage_azure"], script),
+    }
+    return all(detail.values()), detail
+
+
 def bicep_checks(bicep: str, plan: dict) -> dict:
     """Le modèle Bicep applique-t-il vraiment le plan ? (lecture du texte, sans compilation)"""
     st = next(r for r in plan["ressources"] if r["type"] == "stockage")
@@ -278,10 +302,9 @@ def main(argv):
                         {k: plan[k] for k in ("offre", "carte_bancaire", "comportement_fin_credit")}))
     checks.append(check("C12", "Région, service et limites documentés", bool(plan.get("region")) and bool(plan.get("region_justification")),
                         {"region": plan["region"], "justification": plan["region_justification"]}))
-    checks.append(check("C13", "Script de déploiement : simulation par défaut, confirmation explicite, aucun secret écrit ni affiché",
-                        'DRY_RUN="${DRY_RUN:-1}"' in script and 'read -r -p' in script and '"OUI"' in script
-                        and 'read -r -s' in script and not re.search(SECRET_PATTERNS["cle_stockage_azure"], script),
-                        "simulation par défaut ; confirmation OUI avant création ; secret saisi sans écho"))
+    checks.append(check("C13", "Script de déploiement : simulation par défaut, garde-fous GO/NO-GO avant toute création, "
+                        "garde-fous financiers avant le calcul, confirmation explicite, aucun secret écrit ni affiché",
+                        *_c13(script)))
     bc = bicep_checks(bicep, plan) if bicep else {"main.bicep": "absent"}
     checks.append(check("C14", "Le modèle Bicep applique le plan (conteneurs, stockage privé, journaux, 900 s, rôles, HTTPS)",
                         bool(bicep) and all(bc.values()), bc))

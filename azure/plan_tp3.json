@@ -23,7 +23,7 @@
   "budget": {
     "disponible": false,
     "raison": "Cost Management ne prend pas en charge l'offre Azure for Students",
-    "remplacement": "relevé mensuel du crédit (P2) + plafonds techniques (900 s par tâche, aucune relance, API à l'échelle zéro, journaux 0,1 Go/jour) + alertes e-mail sur échec",
+    "remplacement": "tentative de création à chaque déploiement (azure/gardefous.bicep), refus de l'offre constaté et enregistré ; limite de dépense active vérifiée (G3, spendingLimit = On) ; relevé mensuel du crédit (P2) ; plafonds techniques (900 s par tâche, aucune relance, API à l'échelle zéro, journaux 0,1 Go/jour) ; alertes e-mail sur échec",
     "arret_automatique": false,
     "note": "un budget Azure alerte seulement ; il n'arrête aucune ressource. Le modèle Bicep sait en créer un (deployBudget=true) si l'offre change"
   },
@@ -183,5 +183,24 @@
     "rapports": "rapport de qualité des données et rapport du modèle, datés"
   },
   "infrastructure_as_code": "azure/main.bicep",
-  "script_deploiement": "azure/deploiement_azure.sh (dépôt GitHub)"
+  "script_deploiement": "azure/deploiement_azure.sh (dépôt GitHub)",
+  "garde_fous_deploiement": {
+    "module": "azure/garde_fous.py",
+    "decisions": [
+      "avant_garde_fous (G1 à G8)",
+      "avant_calcul (G1 à G9)"
+    ],
+    "controles": {
+      "G1": "abonnement actif et attendu",
+      "G2": "offre Azure for Students (quotaId)",
+      "G3": "limite de dépense active",
+      "G4": "région autorisée par les politiques",
+      "G5": "droits suffisants (créer et attribuer les rôles)",
+      "G6": "groupe absent ou celui du projet",
+      "G7": "crédit relevé >= 10 $ et fin prévue avant la fin du crédit",
+      "G8": "prévol local au vert",
+      "G9": "destinataire des alertes vérifié et budget créé ou refus constaté"
+    },
+    "ordre": "lecture seule → décision 1 → confirmation liée à l'abonnement → groupe → garde-fous financiers → décision 2 → ressources de calcul"
+  }
 }

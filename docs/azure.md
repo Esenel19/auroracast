@@ -104,7 +104,7 @@ python azure/preflight_tp3.py . azure/plan_tp3.json azure/deploiement_azure.sh a
 | C10 | Suppression écrite et testée | Étiquette `expire-le=2027-10-30` (fin du crédit) ; test sur `rg-auroracast-test` ; `--supprimer` |
 | C11 | Pas de passage au payant | Offre sans carte bancaire |
 | C12 | Région et limites documentées | `azure/plan_tp3.json` |
-| C13 | Script sans risque | Simulation par défaut, confirmation « OUI », secret saisi sans écho |
+| C13 | Script sans risque | Simulation par défaut ; 9 garde-fous GO/NO-GO (`azure/garde_fous.py`) avant toute création ; garde-fous financiers déployés et vérifiés avant le calcul ; confirmation liée à l’abonnement ; secret saisi sans écho |
 | C14 | Le code applique le plan | Lecture de `main.bicep` : conteneurs, stockage privé, journaux, 900 s, aucun rôle large, HTTPS, OIDC limité à main |
 
 Évolution par rapport à la première version du TP3 : les tâches sont **planifiées** et non
@@ -143,8 +143,9 @@ Si une transformation dépasse 900 s, l'alerte « prévisions non mises à jour 
 2. **Azure Cloud Shell (Bash)**, sur portal.azure.com :
    ```bash
    git clone https://github.com/Esenel19/auroracast && cd auroracast
-   bash azure/deploiement_azure.sh            # simulation : rien n'est créé
-   DRY_RUN=0 bash azure/deploiement_azure.sh  # réel : demande OUI, puis l'adresse Neon (masquée)
+   EXPECTED_SUBSCRIPTION=<id de l'abonnement> CREDIT_RESTANT=88.5 FIN_CREDIT=2027-10-30      bash azure/deploiement_azure.sh            # simulation : décision GO/NO-GO, rien n'est créé
+   DRY_RUN=0 EXPECTED_SUBSCRIPTION=… CREDIT_RESTANT=… FIN_CREDIT=… bash azure/deploiement_azure.sh
+   # réel seulement si les garde-fous rendent GO (voir azure/preuves/deploiement/README.md)
    ```
 3. **GitHub** : créer les 4 variables affichées à la fin (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`,
    `AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`). Chaque push sur `main` met alors à jour

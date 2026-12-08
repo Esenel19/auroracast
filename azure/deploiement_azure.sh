@@ -4,7 +4,14 @@
 #
 #   git clone https://github.com/Esenel19/auroracast && cd auroracast
 #   bash azure/deploiement_azure.sh                  # SIMULATION (par défaut) : rien n'est créé
-#   DRY_RUN=0 bash azure/deploiement_azure.sh        # déploiement réel, après confirmation « OUI »
+#   DRY_RUN=0 bash azure/deploiement_azure.sh        # déploiement réel, SI les garde-fous rendent GO
+#
+# Avant de créer quoi que ce soit, le script lit (sans rien modifier) l'abonnement, ses politiques,
+# vos droits et le groupe, demande les relevés du portail (crédit restant, fin du crédit), lance le
+# prévol, puis azure/garde_fous.py décide GO ou NO-GO (G1 à G8). Les garde-fous financiers
+# (azure/gardefous.bicep : destinataire des alertes, budget) sont déployés en premier ; une seconde
+# décision (G9) les vérifie avant toute ressource de calcul. Les décisions sont enregistrées dans
+# azure/preuves/deploiement/.
 #   DRY_RUN=0 bash azure/deploiement_azure.sh --supprimer   # tout supprimer en fin de projet (P6)
 #
 # Le déploiement applique azure/main.bicep dans un seul groupe de ressources en France Central :
@@ -38,19 +45,25 @@ existe() { "$@" > /dev/null 2>&1; }
 vide() { [ "$(az storage blob list --account-name "$ST" -c "$1" ${2:+--prefix "$2"} --auth-mode login \
                 --num-results 1 --query 'length(@)' -o tsv 2> /dev/null || echo 0)" = "0" ]; }
 
-# ----------------------------------------------------------------------------- 0. garde-fous
+# ----------------------------------------------------------------------------- 0. contexte (lecture seule)
+# Rien n'est créé tant que azure/garde_fous.py ne rend pas GO. DRY_RUN=0 ne suffit jamais à lui seul.
+PREUVES="$HERE/preuves/deploiement"; mkdir -p "$PREUVES"
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+SUB_ID=$(az account show --query id -o tsv)
+ME=$(az ad signed-in-user show --query id -o tsv)
+STAMP=$(date -u +%Y%m%dT%H%MZ)
 etape "0. Abonnement utilisé (preuve P1)"
 az account show --query "{abonnement:name, etat:state, id:id}" -o table
-OFFRE=$(az account show --query name -o tsv)
-echo
-echo "Région : $LOC · groupe : $RG · stockage : $ST · Key Vault : $KV · expiration : $EXPIRE_LE"
-echo "Mode : $([ "$DRY_RUN" = "0" ] && echo "RÉEL" || echo "simulation (DRY_RUN=0 pour déployer)")"
+echo "Région : $LOC · groupe : $RG · stockage : $ST · Key Vault : $KV · fin prévue : $EXPIRE_LE"
+echo "Mode : $([ "$DRY_RUN" = "0" ] && echo "RÉEL (sous réserve des garde-fous)" || echo "simulation : rien n'est créé")"
 
 # ----------------------------------------------------------------------------- suppression
 if [ "${1:-}" = "--supprimer" ]; then
+  TAG=$(az group show -n "$RG" --query "tags.projet" -o tsv 2> /dev/null || true)
+  [ "$TAG" = "auroracast" ] || { echo "Le groupe $RG n'existe pas ou n'est pas celui du projet : rien n'est supprimé."; exit 1; }
   [ "$DRY_RUN" = "0" ] || { echo "Simulation : az group delete -n $RG --yes ; az keyvault purge -n $KV"; exit 0; }
-  read -r -p "Taper OUI pour SUPPRIMER le groupe $RG et toutes ses données : " OK
-  [ "$OK" = "OUI" ] || { echo "Abandon, rien n'a été supprimé."; exit 1; }
+  read -r -p "Taper OUI ${SUB_ID: -4} pour SUPPRIMER le groupe $RG et toutes ses données : " OK
+  [ "$OK" = "OUI ${SUB_ID: -4}" ] || { echo "Abandon, rien n'a été supprimé."; exit 1; }
   az group delete -n "$RG" --yes
   # Key Vault reste 7 jours en corbeille : purge pour libérer le nom
   az keyvault purge -n "$KV" -l "$LOC" 2> /dev/null || true
@@ -58,43 +71,98 @@ if [ "${1:-}" = "--supprimer" ]; then
   exit 0
 fi
 
-etape "0b. Politiques de l'abonnement (régions autorisées : preuve P3)"
-az policy assignment list --query "[].{politique:displayName}" -o table || true
-
-etape "0c. Compilation du modèle Bicep"
-az bicep build --file "$TEMPLATE" --stdout > /dev/null && echo "azure/main.bicep : OK"
-
+etape "0b. Relevés à faire sur le portail (preuve P2) et paramètres"
+[ -n "${EXPECTED_SUBSCRIPTION:-}" ] || read -r -p "Identifiant de l'abonnement attendu (Portail > Abonnements) : " EXPECTED_SUBSCRIPTION
+[ -n "${CREDIT_RESTANT:-}" ] || read -r -p "Crédit restant en dollars (Microsoft Azure Sponsorships), par ex. 88.5 : " CREDIT_RESTANT
+[ -n "${FIN_CREDIT:-}" ] || read -r -p "Date de fin du crédit (AAAA-MM-JJ) : " FIN_CREDIT
 [ -n "${ALERT_EMAIL:-}" ] || read -r -p "Adresse e-mail des alertes : " ALERT_EMAIL
 [ -n "${CONTACT:-}" ] || read -r -p "Contact du User-Agent des collectes (e-mail) : " CONTACT
-ME=$(az ad signed-in-user show --query id -o tsv)
-PARAMS=(location="$LOC" expireLe="$EXPIRE_LE" alertEmail="$ALERT_EMAIL" contact="$CONTACT"
-        deployerPrincipalId="$ME")
+
+etape "0c. Lecture de l'abonnement, des politiques, des droits et du groupe (lecture seule)"
+az rest --method get --url "https://management.azure.com/subscriptions/$SUB_ID?api-version=2022-12-01" -o json > "$TMP/abonnement.json"
+az policy assignment list --disable-scope-strict-match --query "[].{nom:displayName, parameters:parameters}" -o json > "$TMP/politiques.json" || echo "[]" > "$TMP/politiques.json"
+az role assignment list --assignee "$ME" --scope "/subscriptions/$SUB_ID" --include-inherited --query "[].roleDefinitionName" -o json > "$TMP/roles.json"
+az group show -n "$RG" -o json > "$TMP/groupe.json" 2> /dev/null || echo "null" > "$TMP/groupe.json"
+az account show -o json > "$TMP/compte.json"
+az policy assignment list --disable-scope-strict-match --query "[].{politique:displayName}" -o table || true
+
+etape "0d. Prévol local et compilation des modèles Bicep"
+python3 -c "import yaml" 2> /dev/null || python3 -m pip install --quiet --user pyyaml
+if python3 "$HERE/preflight_tp3.py" "$HERE/.." "$HERE/plan_tp3.json" "$0" "$TMP/prevol.json" > /dev/null; then PREVOL=true; else PREVOL=false; fi
+echo "Prévol local : $PREVOL (rapport : $TMP/prevol.json)"
+az bicep build --file "$HERE/gardefous.bicep" --stdout > /dev/null && az bicep build --file "$TEMPLATE" --stdout > /dev/null \
+  && echo "azure/gardefous.bicep et azure/main.bicep : OK"
+
+# contexte.json : réponses d'Azure + relevés, sans aucun secret ; garde_fous.py décide
+contexte() {   # $1 = phase, $2 = fichier des garde-fous financiers (ou vide)
+  python3 - "$TMP" "$1" "${2:-}" <<PY
+import json, sys
+from pathlib import Path
+tmp, phase, fin = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+load = lambda n: json.loads((tmp / n).read_text() or "null")
+ctx = {"compte": load("compte.json"), "abonnement": load("abonnement.json"), "politiques": load("politiques.json"),
+       "roles": load("roles.json"), "groupe": load("groupe.json"),
+       "prevol_ok": "$PREVOL" == "true",
+       "garde_fous_financiers": json.loads(Path(fin).read_text()) if fin else None,
+       "parametres": {"phase": phase, "abonnement_attendu": "$EXPECTED_SUBSCRIPTION", "region": "$LOC",
+                      "credit_restant_usd": float("$CREDIT_RESTANT".replace(",", ".")) if "$CREDIT_RESTANT" else None,
+                      "fin_credit": "$FIN_CREDIT", "expire_le": "$EXPIRE_LE", "email_alertes": "$ALERT_EMAIL"}}
+(tmp / f"contexte_{phase}.json").write_text(json.dumps(ctx, ensure_ascii=False, indent=2))
+PY
+}
+
+etape "0e. Décision 1 : peut-on créer le groupe et les garde-fous financiers ?"
+contexte avant_garde_fous
+if python3 "$HERE/garde_fous.py" "$TMP/contexte_avant_garde_fous.json" "$PREUVES/decision_${STAMP}_1_avant_garde_fous.json"; then GO1=true; else GO1=false; fi
 
 if [ "$DRY_RUN" != "0" ]; then
-  if existe az group show -n "$RG"; then
+  if [ "$(cat "$TMP/groupe.json")" != "null" ]; then
     etape "Changements prévus (what-if), rien n'est appliqué"
-    az deployment group what-if -g "$RG" -f "$TEMPLATE" -p "${PARAMS[@]}" useExistingDbSecret=true \
-      --result-format ResourceIdOnly
-  else
-    etape "Le groupe $RG n'existe pas encore : tout serait créé (voir azure/plan_tp3.json)"
+    az deployment group what-if -g "$RG" -f "$TEMPLATE" -p location="$LOC" expireLe="$EXPIRE_LE" contact="$CONTACT" \
+      deployerPrincipalId="$ME" useExistingDbSecret=true --result-format ResourceIdOnly
   fi
-  echo; echo "Simulation terminée, rien n'a été créé. Déploiement réel : DRY_RUN=0 bash azure/deploiement_azure.sh"
+  echo; echo "Simulation terminée, rien n'a été créé (décision : $([ "$GO1" = true ] && echo GO || echo NO-GO))."
+  echo "Décision enregistrée : $PREUVES/decision_${STAMP}_1_avant_garde_fous.json"
   exit 0
 fi
+[ "$GO1" = true ] || { echo "NO-GO : rien n'a été créé. Corriger les contrôles en échec puis relancer."; exit 1; }
 
-read -r -p "Taper OUI pour créer ces ressources dans l'abonnement « $OFFRE » : " OK
-[ "$OK" = "OUI" ] || { echo "Abandon, rien n'a été créé."; exit 1; }
+read -r -p "GO. Taper OUI suivi des 4 derniers caractères de l'abonnement (OUI ${SUB_ID: -4}) pour créer : " OK
+[ "$OK" = "OUI ${SUB_ID: -4}" ] || { echo "Abandon, rien n'a été créé."; exit 1; }
 
-etape "0d. Fournisseurs de ressources"
+etape "1. Fournisseurs de ressources et groupe"
 for p in Microsoft.Storage Microsoft.ManagedIdentity Microsoft.KeyVault Microsoft.OperationalInsights \
-         Microsoft.App Microsoft.Insights Microsoft.DBforPostgreSQL; do
+         Microsoft.App Microsoft.Insights Microsoft.DBforPostgreSQL Microsoft.Consumption; do
   az provider register -n "$p" --wait --only-show-errors
 done
 az extension add --name containerapp --upgrade --only-show-errors -y
-
-# ----------------------------------------------------------------------------- 1. groupe
-etape "1. Groupe de ressources"
 az group create -n "$RG" -l "$LOC" --tags "${TAGS[@]}" -o none
+az group show -n "$RG" -o json > "$TMP/groupe.json"
+
+etape "1b. Garde-fous financiers AVANT toute ressource de calcul : destinataire des alertes et budget"
+GF=(alertEmail="$ALERT_EMAIL" expireLe="$EXPIRE_LE")
+if az deployment group create -g "$RG" -n gardefous -f "$HERE/gardefous.bicep" -p "${GF[@]}" deployBudget=true -o none 2> "$TMP/budget.err"; then
+  BUDGET=cree; MSG="budget mensuel créé"
+else
+  MSG=$(tr '\n' ' ' < "$TMP/budget.err" | cut -c1-400)
+  if grep -qiE "budget|consumption|offer|not supported|subscription type" "$TMP/budget.err"; then
+    BUDGET=non_pris_en_charge
+    echo "Budget refusé par l'offre : $MSG"
+    az deployment group create -g "$RG" -n gardefous -f "$HERE/gardefous.bicep" -p "${GF[@]}" deployBudget=false -o none
+  else
+    BUDGET=echec
+  fi
+fi
+DEST=$(az monitor action-group show -n ag-auroracast -g "$RG" --query "emailReceivers[0].emailAddress" -o tsv 2> /dev/null || true)
+python3 -c "import json,sys; print(json.dumps({'budget': sys.argv[1], 'destinataire_alertes': sys.argv[2], 'message': sys.argv[3]}))" \
+  "$BUDGET" "$DEST" "$MSG" > "$TMP/garde_fous_financiers.json"
+echo "Destinataire des alertes vérifié dans Azure : $DEST · budget : $BUDGET"
+
+etape "1c. Décision 2 : peut-on créer les ressources de calcul ?"
+contexte avant_calcul "$TMP/garde_fous_financiers.json"
+python3 "$HERE/garde_fous.py" "$TMP/contexte_avant_calcul.json" "$PREUVES/decision_${STAMP}_2_avant_calcul.json" \
+  || { echo "NO-GO : garde-fous financiers incomplets, aucune ressource de calcul créée."; exit 1; }
+PARAMS=(location="$LOC" expireLe="$EXPIRE_LE" contact="$CONTACT" deployerPrincipalId="$ME")
 
 # ----------------------------------------------------------------------------- 2. adresse de la base
 etape "2. Adresse de la base (Key Vault $KV)"
@@ -132,7 +200,6 @@ out() { az deployment group show -g "$RG" -n auroracast --query "properties.outp
 # ----------------------------------------------------------------------------- 4. amorçage
 etape "4. Copie initiale de l'historique brut et des modèles"
 echo "Attente de la propagation des droits sur le stockage (60 s)…"; sleep 60
-TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 if vide raw; then
   git clone --quiet --depth 1 --branch raw-data --single-branch "https://github.com/${GITHUB_REPO}" "$TMP/raw"
   rm -rf "$TMP/raw/.git"

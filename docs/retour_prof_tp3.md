@@ -79,3 +79,4 @@ Légende : ✅ déjà fait (à lui montrer) · 🔧 à adapter · ⬜ à faire �
 | --- | --- | --- | --- |
 | 1 | 08/12 | C4 réécrit job par job ; un vrai défaut trouvé et corrigé (`transform.yml / application` sans limite) ; 10 tests de non-régression | `azure/preuves/c4/` |
 | 2 | 08/12 | C15 : secrets dans tout l'historique (251 commits, 6 branches : 0 secret) ; C16 : journaux et artefacts des workflows ; 6 tests de non-régression | `azure/preuves/secrets/` |
+| 3 | 08/12 | Script de déploiement : 9 garde-fous GO/NO-GO (`garde_fous.py`) avant toute création, garde-fous financiers (`gardefous.bicep`) déployés et vérifiés avant le calcul, confirmation liée à l'abonnement ; C13 vérifie l'ordre ; 25 tests | `azure/preuves/deploiement/` |
