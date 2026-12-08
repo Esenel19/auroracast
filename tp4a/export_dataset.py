@@ -178,6 +178,10 @@ def main(argv: list[str] | None = None) -> int:
     csv_path, prov_path = out / CSV_NAME, out / PROV_NAME
 
     if args.verifier:
+        if not (csv_path.exists() and prov_path.exists()):
+            print(f"Rien à vérifier : {csv_path} ou {prov_path.name} absent (l'export n'a pas encore réussi).",
+                  file=sys.stderr)
+            return 1
         prov = json.loads(prov_path.read_text(encoding="utf-8"))
         rows = read_csv(csv_path)
         report = check(rows, prov["coupure_exclue"])

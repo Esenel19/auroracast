@@ -66,3 +66,8 @@ def test_verifier_detecte_un_fichier_modifie(tmp_path):
     with (tmp_path / ex.CSV_NAME).open("a", encoding="utf-8") as f:
         f.write(",".join(rows[-1]) + "\n")                     # une ligne en double
     assert ex.main(["--verifier", "--out", str(tmp_path)]) == 1
+
+
+def test_verifier_sans_export_message_clair(tmp_path, capsys):
+    assert ex.main(["--verifier", "--out", str(tmp_path)]) == 1
+    assert "Rien à vérifier" in capsys.readouterr().err
