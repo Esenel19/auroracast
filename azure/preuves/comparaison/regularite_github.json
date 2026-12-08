@@ -1,0 +1,18 @@
+{
+  "source": "github",
+  "periode": [
+    "2026-11-21",
+    "2026-12-07"
+  ],
+  "passages_observes": 39,
+  "passages_prevus": 136,
+  "taux": 0.287,
+  "retard_min": {
+    "mediane": 100,
+    "p90": 158,
+    "max": 179
+  },
+  "plus_long_trou_h": 26.0,
+  "trous_plus_de_6h": 38,
+  "trous_plus_de_20h": 3
+}
