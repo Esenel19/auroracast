@@ -1,0 +1,18 @@
+{
+  "source": "azure",
+  "periode": [
+    "2026-11-21",
+    "2026-12-07"
+  ],
+  "passages_observes": 136,
+  "passages_prevus": 136,
+  "taux": 1.0,
+  "retard_min": {
+    "mediane": 1,
+    "p90": 1,
+    "max": 4
+  },
+  "plus_long_trou_h": 3.1,
+  "trous_plus_de_6h": 0,
+  "trous_plus_de_20h": 0
+}
