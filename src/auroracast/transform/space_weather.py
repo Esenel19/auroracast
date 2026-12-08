@@ -185,6 +185,10 @@ def rtsw_hourly(raw_dir: Path) -> tuple[pd.DataFrame, dict]:
         p.loc[p["n_plasma"] < MIN_MINUTES_PER_HOUR, ["speed", "density", "speed_max"]] = np.nan
         parts.append(p)
     df = pd.concat(parts, axis=1).reset_index()
+    # resample() crée aussi les heures sans AUCUNE mesure : on les retire, pour que la grille horaire
+    # de solar_wind_hourly les marque « absent » (sinon un trou paraît venir de la NOAA)
+    counts = [c for c in ("n_mag", "n_plasma") if c in df]
+    df = df[df[counts].fillna(0).sum(axis=1) > 0]
     df["source"] = "noaa_rtsw"
     return df, {"rtsw_minutes_mag": len(mag), "rtsw_minutes_plasma": len(plasma)}
 

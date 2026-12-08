@@ -245,7 +245,8 @@ ORDER BY ordre;
 --               dans les 6, 24 ou 48 h suivantes : 2, 8 ou 16 tranches)
 --   Kp          kp, kp_mean_24h, kp_max_24h, kp_max_24h_27d (rotation solaire : 27 jours avant)
 --   vent        bz_mean_3h, bz_min_6h, bt_mean_3h, speed_mean_6h, density_mean_6h
---   Soleil      f107 (valeur de la veille ou d'avant, 4 jours au plus : mesurée à 20 h UTC)
+--   Soleil      f107 (valeur datée de 2 à 5 jours avant la tranche : mesurée à 20 h UTC le jour J,
+--               publiée par le GFZ au plus tôt dans la nuit, voir docs/disponibilite_variables.md)
 --   saison      doy_sin, doy_cos
 DROP VIEW IF EXISTS v_training_kp;
 CREATE VIEW v_training_kp AS
@@ -258,10 +259,12 @@ WITH kp AS (
            max(kp) OVER n48   AS kp_max_next_48h,  count(kp) OVER n48 AS n48
     FROM fact_kp
     WHERE time_utc >= '2009-11-01'
-    WINDOW w24 AS (ORDER BY time_utc ROWS BETWEEN 7 PRECEDING AND CURRENT ROW),
-           n6  AS (ORDER BY time_utc ROWS BETWEEN 1 FOLLOWING AND 2 FOLLOWING),
-           n24 AS (ORDER BY time_utc ROWS BETWEEN 1 FOLLOWING AND 8 FOLLOWING),
-           n48 AS (ORDER BY time_utc ROWS BETWEEN 1 FOLLOWING AND 16 FOLLOWING)
+    -- fenêtres en HEURES (RANGE), pas en lignes : si des tranches manquent, la fenêtre ne
+    -- déborde pas au-delà de l'horizon, et le compte (n6, n24, n48) rend la cible NULL
+    WINDOW w24 AS (ORDER BY time_utc RANGE BETWEEN INTERVAL '21 hours' PRECEDING AND CURRENT ROW),
+           n6  AS (ORDER BY time_utc RANGE BETWEEN INTERVAL '3 hours' FOLLOWING AND INTERVAL '6 hours' FOLLOWING),
+           n24 AS (ORDER BY time_utc RANGE BETWEEN INTERVAL '3 hours' FOLLOWING AND INTERVAL '24 hours' FOLLOWING),
+           n48 AS (ORDER BY time_utc RANGE BETWEEN INTERVAL '3 hours' FOLLOWING AND INTERVAL '48 hours' FOLLOWING)
 ),
 sw AS (                                 -- vent solaire horaire, fenêtres glissantes
     SELECT time_utc,
@@ -292,7 +295,7 @@ LEFT JOIN kp k27 ON k27.time_utc = k.time_utc - INTERVAL '27 days'
 LEFT JOIN sw s   ON s.time_utc = k.time_utc + INTERVAL '2 hours'      -- dernière heure de la tranche
 LEFT JOIN LATERAL (
     SELECT f107_obs FROM fact_solar_daily d
-    WHERE d.time_utc <= k.time_utc - INTERVAL '1 day' AND d.time_utc > k.time_utc - INTERVAL '5 days'
+    WHERE d.time_utc <= k.time_utc - INTERVAL '2 days' AND d.time_utc > k.time_utc - INTERVAL '6 days'
       AND d.f107_obs IS NOT NULL
     ORDER BY d.time_utc DESC LIMIT 1
 ) f ON true

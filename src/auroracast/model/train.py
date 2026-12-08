@@ -94,12 +94,22 @@ def known(df: pd.DataFrame, tgt: str) -> pd.DataFrame:
     return out
 
 
+def horizon_of(tgt: str) -> int:
+    """« aurora_kp4_24h » -> 24."""
+    return int(tgt.rsplit("_", 1)[1].rstrip("h"))
+
+
 def split(df: pd.DataFrame, tgt: str) -> dict[str, pd.DataFrame]:
-    """Découpage temporel, sur les tranches dont la cible est connue."""
+    """Découpage temporel, sur les tranches dont la cible est connue, avec une zone d'exclusion.
+
+    La cible d'une tranche t porte sur les tranches qui commencent de t + 3 h à t + h. Les
+    tranches des h dernières heures avant chaque coupure ont donc leur cible dans la période
+    suivante : elles sont retirées (comme dans la validation glissante de tune.py)."""
     known_ = known(df, tgt)
+    gap = pd.Timedelta(hours=horizon_of(tgt))
     return {
-        "train": known_[known_.index < VALIDATION_START],
-        "validation": known_[(known_.index >= VALIDATION_START) & (known_.index < TEST_START)],
+        "train": known_[known_.index < VALIDATION_START - gap],
+        "validation": known_[(known_.index >= VALIDATION_START) & (known_.index < TEST_START - gap)],
         "test": known_[known_.index >= TEST_START],
     }
 

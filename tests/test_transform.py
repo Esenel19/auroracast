@@ -112,6 +112,28 @@ def test_rtsw_hourly_uses_active_satellite_only(raw):
     assert meta["rtsw_minutes_mag"] == 21
 
 
+def test_rtsw_hour_without_any_measure_is_absent(tmp_path):
+    """Étape 5 : une heure sans aucune minute RTSW doit apparaître « absent », pas « noaa_rtsw »."""
+    import json
+
+    def minutes(start, n):
+        t0 = pd.Timestamp(start)
+        return [{"time_tag": (t0 + pd.Timedelta(minutes=i)).strftime("%Y-%m-%dT%H:%M:%S"), "active": True,
+                 "bt": 5.0, "by_gsm": 1.0, "bz_gsm": -2.0, "proton_speed": 400.0, "proton_density": 3.0}
+                for i in range(n)]
+    for src in ("solar_wind_mag", "solar_wind_plasma"):
+        d = tmp_path / "noaa" / src / "2026" / "11" / "05"
+        d.mkdir(parents=True)
+        (d / f"{src}_20261105T020000Z.json").write_text(json.dumps(minutes("2026-11-05T00:00", 120)))
+        (d / f"{src}_20261105T060000Z.json").write_text(json.dumps(minutes("2026-11-05T05:00", 60)))
+    df, _ = sw.rtsw_hourly(tmp_path)
+    assert df["time"].dt.hour.tolist() == [0, 1, 5]          # 02:00 à 04:00 : aucune mesure, pas de ligne
+    (tmp_path / "omni").mkdir()
+    wind, _ = sw.solar_wind_hourly(tmp_path)
+    src = wind.set_index(wind["time"].dt.hour)["source"]
+    assert (src[[2, 3, 4]] == "absent").all() and src[5] == "noaa_rtsw"   # 3 h : trop long pour interpoler
+
+
 def test_interpolate_short_gaps_only():
     t = pd.date_range("2026-01-01", periods=8, freq="1h", tz="UTC")
     s = [1.0, np.nan, 3.0, np.nan, np.nan, np.nan, 7.0, np.nan]

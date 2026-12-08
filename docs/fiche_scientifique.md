@@ -30,7 +30,7 @@ Sources de vérité : vue `v_training_kp` ([sql/schema.sql](../sql/schema.sql)),
 - **Instant de référence (émission)** : la fin de la tranche, `issued_at = time_utc + 3 h`. Une ligne de la vue correspond à une tranche de 3 h, alignée sur les tranches officielles du Kp (00, 03, …, 21 h UTC).
 - **Fenêtre future** : les 2, 8 ou 16 tranches qui suivent l'émission, soit 6, 24 ou 48 h. La cible ne vise **pas un instant précis** : elle porte sur le **maximum** du Kp dans toute la fenêtre (`max(kp) ≥ 4`).
 - **Cible manquante** : si la fenêtre n'est pas entièrement connue (`count(kp) < n`), la cible est vide. C'est le cas des dernières tranches, gardées pour la prévision du jour.
-- ⚠️ **Problème E** : la vue compte les tranches en **lignes** et non en heures. Si des tranches de Kp manquent, la fenêtre déborde au-delà de l'horizon (26 cibles concernées lors de la coupure de novembre, voir [azure/preuves/coupure/](../azure/preuves/coupure/README.md)). Correction prévue à l'étape 7.
+- ✅ **Problème E (corrigé à l'étape 7)** : la vue comptait les tranches en **lignes** et non en heures. Quand des tranches de Kp manquaient, la fenêtre débordait au-delà de l'horizon (26 cibles lors de la coupure de novembre, voir [azure/preuves/coupure/](../azure/preuves/coupure/README.md)). Les fenêtres sont maintenant en heures, et une fenêtre incomplète rend la cible NULL.
 
 ## 3. Classes
 
@@ -48,15 +48,15 @@ Sources de vérité : vue `v_training_kp` ([sql/schema.sql](../sql/schema.sql)),
 | Variable | Définition | Fenêtre, par rapport à l'émission | Source |
 | --- | --- | --- | --- |
 | `kp` | Kp de la tranche | dernière tranche | GFZ, puis NOAA |
-| `kp_mean_24h`, `kp_max_24h` | moyenne et maximum du Kp | 8 dernières tranches ⚠️ E | GFZ, puis NOAA |
+| `kp_mean_24h`, `kp_max_24h` | moyenne et maximum du Kp | 24 dernières heures (`t − 21 h` à `t`) | GFZ, puis NOAA |
 | `kp_max_24h_27d` | `kp_max_24h` 27 jours plus tôt (rotation du Soleil) | il y a 27 jours | GFZ, puis NOAA |
 | `bz_mean_3h`, `bt_mean_3h` | moyenne de Bz (GSM) et de Bt | 3 dernières heures | OMNI, puis NOAA RTSW |
 | `bz_min_6h` | minimum de Bz | 6 dernières heures | OMNI, puis NOAA RTSW |
 | `speed_mean_6h`, `density_mean_6h` | vitesse et densité moyennes du vent solaire | 6 dernières heures | OMNI, puis NOAA RTSW |
-| `f107` | flux radio solaire F10.7 observé | dernière valeur datée de 1 à moins de 5 jours avant la tranche | GFZ |
+| `f107` | flux radio solaire F10.7 observé | dernière valeur datée de 2 à 5 jours avant la tranche (délai de publication, étape 7) | GFZ |
 | `doy_sin`, `doy_cos` | saison : sinus et cosinus du jour de l'année | calcul | — |
 
-- **Disponibilité réelle (problème C)** : l'historique utilise le Kp **définitif** du GFZ et le vent solaire **OMNI** retraité, publiés plusieurs jours ou semaines plus tard. En temps réel, on ne dispose que du Kp provisoire NOAA et du vent solaire RTSW. Le tableau de disponibilité et la mesure de l'écart sont prévus à l'étape 7.
+- **Disponibilité réelle (problème C)** : l'historique utilise le Kp **définitif** du GFZ et le vent solaire **OMNI** retraité, publiés plusieurs jours ou semaines plus tard. En temps réel, on ne dispose que du Kp provisoire NOAA et du vent solaire RTSW. Tableau de disponibilité et écart mesuré : [disponibilite_variables.md](disponibilite_variables.md). Le Kp NOAA dépasse le Kp définitif de 0,21 en moyenne (écart absolu moyen 0,30). L'écart OMNI / RTSW reste à mesurer.
 - **`f107`** est vide depuis le 31/10/2026 : le GFZ n'est collecté qu'à la main (étape 5).
 - La configuration en service garde les 12 variables pour les 3 horizons. L'optimisation (`tune.py`) teste aussi une élimination descendante : elle retire les variables dont l'absence coûte moins de 0,002 de PR AUC sur la validation. Le réglage adopté le 20/11 garde les 12 variables.
 
@@ -84,7 +84,7 @@ Le pipeline scikit-learn est le même à l'apprentissage et à la prévision :
 | Test | 01/01/2024 → dernière cible connue (07/12 12:00, 06/12 18:00, 05/12 18:00 selon l'horizon) | 8 543 / 8 537 / 8 529 | mesure finale |
 | Production | 2010 → dernière cible connue | 49 447 / 49 441 / 49 433 | modèle en service, réappris chaque jour avec les mêmes réglages |
 
-- ⚠️ **Problème A** : aucune zone d'exclusion entre les périodes. La cible des dernières tranches de 2021 déborde sur 2022, et de même entre 2023 et 2024. Correction prévue à l'étape 7.
+- ✅ **Problème A (corrigé à l'étape 7)** : il n'y avait aucune zone d'exclusion entre les périodes. Les tranches des H dernières heures avant le 01/01/2022 et avant le 01/01/2024 sont maintenant retirées : leur cible tombait dans la période suivante. Les effectifs du § 6 datent d'avant cette correction.
 - ⚠️ **Problème B** : le test 2024+ a servi à garder la régression logistique à 6 h. Il n'est donc plus totalement « final ». Décision du 08/12 : on garde 2024 → aujourd'hui comme test, et toutes les décisions seront refaites sans le regarder (étape 17).
 - Le modèle en service est appris sur toutes les données, **test compris**. Les notes du test décrivent donc le modèle 2010-2021 aux mêmes réglages, et non exactement le modèle en service.
 
@@ -119,10 +119,10 @@ PR AUC, avec le score de Brier entre parenthèses (plus bas = meilleur). Les chi
 
 | Limite | Correction | Étape |
 | --- | --- | --- |
-| A : pas de zone d'exclusion entre les périodes | retirer les H dernières heures avant chaque coupure | 7 |
+| A : pas de zone d'exclusion entre les périodes | ✅ H dernières heures retirées avant chaque coupure | 7 (fait) |
 | B : test déjà consulté | décisions sur la validation glissante uniquement | 17 |
-| C : Kp définitif et OMNI au lieu des données disponibles en temps réel | tableau de disponibilité, mesure de l'écart | 7 |
+| C : Kp définitif et OMNI au lieu des données disponibles en temps réel | ✅ tableau et écart Kp mesurés ; écart OMNI / RTSW à mesurer | 7 (en partie) |
 | D : calibration non vérifiée | calibration sigmoïde ou isotone sur une période distincte | 16 |
-| E : fenêtres de la vue comptées en lignes | fenêtres en heures ou grille continue | 7 |
+| E : fenêtres de la vue comptées en lignes | ✅ fenêtres en heures, cible NULL si la fenêtre est incomplète | 7 (fait) |
 | Imputation silencieuse pendant une coupure | états DATA_OK, DATA_STALE, DATA_INCOMPLETE, PREDICTION_UNAVAILABLE | 18 |
 | Pas de vérité terrain sur les aurores | on prédit un potentiel ; textes de l'application reformulés | 6 (fait) |

@@ -134,3 +134,29 @@ def test_training_view_has_no_leak(clean_dir):
     assert all(r[2] is None for r in rows[-8:]) and rows[-9][2] is not None        # futur inconnu : cible NULL
     assert [r[4] for r in rows[6:10]] == [False, True, True, False]               # 6 h = 2 tranches suivantes
     assert rows[0][5] is True and all(r[5] is None for r in rows[4:])            # 48 h = 16 tranches suivantes
+
+
+@pytest.mark.skipif(not os.getenv("TEST_DATABASE_URL"), reason="pas de base PostgreSQL de test (TEST_DATABASE_URL)")
+def test_training_view_hole_never_stretches_the_horizon(clean_dir):
+    """Problème E : avec des tranches de Kp manquantes, la fenêtre reste de 6, 24 ou 48 h.
+    Une cible dont la fenêtre n'est pas complète est NULL, au lieu de sauter par-dessus le trou."""
+    import psycopg
+
+    times = list(pd.date_range(T0, periods=40, freq="3h"))
+    kp = [1.0] * 40
+    kp[20] = 6.0                                                # orage après le trou
+    keep = [i for i in range(40) if not 10 <= i < 15]           # 5 tranches absentes (15 h)
+    pd.DataFrame({"time": [times[i] for i in keep], "kp": [kp[i] for i in keep], "ap": 0.0,
+                  "status": "definitive", "source": "gfz"}).to_parquet(clean_dir / "kp_3h.parquet", index=False)
+    url = os.environ["TEST_DATABASE_URL"]
+    wh.load(clean_dir, url)
+    with psycopg.connect(url) as conn:
+        rows = {r[0]: r[1:] for r in conn.execute(
+            "SELECT time_utc, aurora_kp4_6h, aurora_kp4_24h, kp_max_24h FROM v_training_kp").fetchall()}
+    at = {i: rows[times[i]] for i in keep}
+    assert at[7][0] is False and at[8][0] is None and at[9][0] is None   # 6 h : complète, puis trouée
+    assert all(at[i][1] is None for i in range(2, 10))           # 24 h : toute fenêtre touchant le trou
+    assert at[1][1] is False                                     # 24 h avant le trou : complète, sans orage
+    assert at[9][1] is None                                      # avant : sautait jusqu'à l'orage (problème E)
+    assert at[15][2] == pytest.approx(1.0) and at[20][2] == pytest.approx(6.0)
+    assert at[27][2] == pytest.approx(6.0) and at[28][2] == pytest.approx(1.0)   # passé : 24 h exactement

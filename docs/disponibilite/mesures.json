@@ -1,0 +1,86 @@
+{
+  "kp_noaa": {
+    "collectes": 93,
+    "du": "2026-10-26T19:45:14+00:00",
+    "au": "2026-12-08T10:57:51+00:00",
+    "age_derniere_tranche_a_la_collecte": {
+      "n": 93,
+      "min_h": 0.16,
+      "mediane_h": 1.91,
+      "p90_h": 2.79,
+      "max_h": 3.14
+    },
+    "premiere_apparition_apres_fin_de_tranche": {
+      "n": 310,
+      "min_h": 0.16,
+      "mediane_h": 5.7,
+      "p90_h": 78.86,
+      "max_h": 171.56
+    },
+    "revisions": {
+      "tranches_vues_plusieurs_fois": 366,
+      "valeur_modifiee": 0,
+      "part_modifiee": 0.0,
+      "franchit_le_seuil_4": 0,
+      "ecart_absolu_max": 0.0
+    }
+  },
+  "vent_solaire_rtsw": {
+    "solar_wind_mag": {
+      "n": 91,
+      "min_h": 0.04,
+      "mediane_h": 0.08,
+      "p90_h": 0.12,
+      "max_h": 0.55
+    },
+    "solar_wind_plasma": {
+      "n": 91,
+      "min_h": 0.06,
+      "mediane_h": 0.09,
+      "p90_h": 0.13,
+      "max_h": 0.56
+    }
+  },
+  "gfz": {
+    "collecte": "2026-12-08T13:28:48+00:00",
+    "derniere_tranche": "2026-12-07T21:00:00+00:00",
+    "age_derniere_tranche_h": 13.5,
+    "derniere_tranche_definitive": "2026-10-31T21:00:00+00:00",
+    "retard_du_definitif_jours": 37.7,
+    "dernier_f107": "2026-12-07",
+    "age_f107_jours": 1.6
+  },
+  "omni": {
+    "collecte": "2026-10-27T10:02:10+00:00",
+    "derniere_heure_valide": "2026-10-13T00:00:00+00:00",
+    "retard_jours": 14.4
+  },
+  "ecart_kp_noaa_gfz": {
+    "definitive": {
+      "n": 104,
+      "du": "2026-10-19T00:00:00+00:00",
+      "au": "2026-10-31T21:00:00+00:00",
+      "ecart_moyen_noaa_moins_gfz": 0.209,
+      "ecart_absolu_moyen": 0.299,
+      "ecart_absolu_max": 2.0,
+      "kp4_gfz": 7,
+      "kp4_noaa": 7,
+      "kp4_accord": 6,
+      "kp4_noaa_seul": 1,
+      "kp4_gfz_seul": 1
+    },
+    "preliminary": {
+      "n": 266,
+      "du": "2026-11-01T00:00:00+00:00",
+      "au": "2026-12-07T21:00:00+00:00",
+      "ecart_moyen_noaa_moins_gfz": 0.199,
+      "ecart_absolu_moyen": 0.27,
+      "ecart_absolu_max": 1.33,
+      "kp4_gfz": 5,
+      "kp4_noaa": 5,
+      "kp4_accord": 5,
+      "kp4_noaa_seul": 0,
+      "kp4_gfz_seul": 0
+    }
+  }
+}
