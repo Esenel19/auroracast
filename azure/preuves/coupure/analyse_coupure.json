@@ -1,0 +1,61 @@
+{
+  "periode": {
+    "debut": "2026-11-05T06:00:00+00:00",
+    "fin": "2026-11-16T06:00:00+00:00",
+    "tranches_3h": 88
+  },
+  "kp": {
+    "tranches_absentes": {
+      "nombre": 30,
+      "du": "2026-11-05T06:00:00+00:00",
+      "au": "2026-11-08T21:00:00+00:00"
+    },
+    "derniere_tranche_gfz": "2026-10-26T21:00:00+00:00"
+  },
+  "vent_solaire": {
+    "heures": 264,
+    "heures_sans_bz": {
+      "nombre": 239,
+      "du": "2026-11-05T07:00:00+00:00",
+      "au": "2026-11-15T05:00:00+00:00"
+    },
+    "sources_des_heures_vides": {
+      "noaa_rtsw": 239
+    },
+    "derniere_heure_omni": "2026-10-13T00:00:00+00:00"
+  },
+  "variables_vides_sur_les_tranches": {
+    "bz_mean_3h": 79,
+    "bz_min_6h": 78,
+    "bt_mean_3h": 79,
+    "speed_mean_6h": 78,
+    "density_mean_6h": 78
+  },
+  "f107_derniere_valeur": "2026-10-26",
+  "cibles_hors_horizon": {
+    "6h": {
+      "nombre": 2,
+      "du": "2026-11-05T00:00:00+00:00",
+      "au": "2026-11-05T03:00:00+00:00",
+      "portee_max_h": 96.0
+    },
+    "24h": {
+      "nombre": 8,
+      "du": "2026-11-04T06:00:00+00:00",
+      "au": "2026-11-05T03:00:00+00:00",
+      "portee_max_h": 114.0
+    },
+    "48h": {
+      "nombre": 16,
+      "du": "2026-11-03T06:00:00+00:00",
+      "au": "2026-11-05T03:00:00+00:00",
+      "portee_max_h": 138.0
+    }
+  },
+  "kp_mean_24h_plus_de_24h": {
+    "nombre": 7,
+    "du": "2026-11-09T00:00:00+00:00",
+    "au": "2026-11-09T18:00:00+00:00",
+    "portee_max_h": 114.0
+  }
+}
