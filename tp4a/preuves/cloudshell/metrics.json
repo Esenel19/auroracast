@@ -1,0 +1,189 @@
+{
+  "fichier": "tp4a/data/auroracast_kp.csv",
+  "sha256_input": "9cdbdb3b9e80f3baceb3d20a82de807bcced4195d6b15afa9127b0e19cdaf6c8",
+  "cible": "aurora_kp4_24h",
+  "horizon_h": 24,
+  "train_rows": 35056,
+  "validation_rows": 5832,
+  "test_rows": null,
+  "cibles_inconnues_ecartees": 13,
+  "split_date": "2022-01-01",
+  "test_date": "2024-01-01",
+  "zone_exclusion_h": 24,
+  "reglages": {
+    "taux_apprentissage": 0.5,
+    "iterations_max": 400,
+    "l2": 0.001,
+    "tolerance": 1e-05
+  },
+  "convergence": {
+    "iterations_faites": 400,
+    "arret": "nombre maximal d'itérations",
+    "historique": [
+      {
+        "iteration": 1,
+        "cout": 0.599171,
+        "norme_gradient": 0.47035823
+      },
+      {
+        "iteration": 50,
+        "cout": 0.357106,
+        "norme_gradient": 0.01407522
+      },
+      {
+        "iteration": 100,
+        "cout": 0.355698,
+        "norme_gradient": 0.0036492
+      },
+      {
+        "iteration": 150,
+        "cout": 0.35553,
+        "norme_gradient": 0.00184506
+      },
+      {
+        "iteration": 200,
+        "cout": 0.355476,
+        "norme_gradient": 0.0011829
+      },
+      {
+        "iteration": 250,
+        "cout": 0.355451,
+        "norme_gradient": 0.00084723
+      },
+      {
+        "iteration": 300,
+        "cout": 0.355437,
+        "norme_gradient": 0.0006409
+      },
+      {
+        "iteration": 350,
+        "cout": 0.35543,
+        "norme_gradient": 0.00049658
+      },
+      {
+        "iteration": 400,
+        "cout": 0.355425,
+        "norme_gradient": 0.00038857
+      }
+    ]
+  },
+  "seuil_alerte": 0.24,
+  "modele": {
+    "apprentissage": {
+      "n": 35056,
+      "taux_positifs": 0.175319,
+      "log_loss": 0.355048,
+      "brier": 0.106441,
+      "roc_auc": 0.810148,
+      "pr_auc": 0.573191,
+      "seuil": 0.24,
+      "precision": 0.481311,
+      "rappel": 0.628539,
+      "f1": 0.545159,
+      "balanced_accuracy": 0.74227,
+      "vp": 3863,
+      "fp": 4163,
+      "fn": 2283,
+      "vn": 24747
+    },
+    "validation": {
+      "n": 5832,
+      "taux_positifs": 0.280178,
+      "log_loss": 0.509162,
+      "brier": 0.162799,
+      "roc_auc": 0.749679,
+      "pr_auc": 0.597527,
+      "seuil": 0.24,
+      "precision": 0.494086,
+      "rappel": 0.664627,
+      "f1": 0.566806,
+      "balanced_accuracy": 0.699869,
+      "vp": 1086,
+      "fp": 1112,
+      "fn": 548,
+      "vn": 3086
+    }
+  },
+  "references": {
+    "validation": {
+      "classe_majoritaire": {
+        "n": 5832,
+        "taux_positifs": 0.280178,
+        "seuil": 0.5,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0,
+        "balanced_accuracy": 0.5,
+        "vp": 0,
+        "fp": 0,
+        "fn": 1634,
+        "vn": 4198
+      },
+      "frequence_historique": {
+        "n": 5832,
+        "taux_positifs": 0.280178,
+        "log_loss": 0.626583,
+        "brier": 0.212674,
+        "roc_auc": 0.5,
+        "pr_auc": 0.280178,
+        "seuil": 0.5,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0,
+        "balanced_accuracy": 0.5,
+        "vp": 0,
+        "fp": 0,
+        "fn": 1634,
+        "vn": 4198
+      },
+      "climatologie_mensuelle": {
+        "n": 5832,
+        "taux_positifs": 0.280178,
+        "log_loss": 0.626319,
+        "brier": 0.211629,
+        "roc_auc": 0.546096,
+        "pr_auc": 0.315138,
+        "seuil": 0.175319,
+        "precision": 0.305939,
+        "rappel": 0.542228,
+        "f1": 0.39117,
+        "balanced_accuracy": 0.531714,
+        "vp": 886,
+        "fp": 2010,
+        "fn": 748,
+        "vn": 2188
+      },
+      "persistance_kp_max_24h": {
+        "n": 5832,
+        "taux_positifs": 0.280178,
+        "seuil": 0.5,
+        "precision": 0.483242,
+        "rappel": 0.485312,
+        "f1": 0.484275,
+        "balanced_accuracy": 0.641656,
+        "vp": 793,
+        "fp": 848,
+        "fn": 841,
+        "vn": 3350
+      },
+      "regle_kp3_et_bz_sud": {
+        "n": 5832,
+        "taux_positifs": 0.280178,
+        "seuil": 0.5,
+        "precision": 0.572957,
+        "rappel": 0.360465,
+        "f1": 0.442524,
+        "balanced_accuracy": 0.627946,
+        "vp": 589,
+        "fp": 439,
+        "fn": 1045,
+        "vn": 3759
+      }
+    }
+  },
+  "test_evalue": false,
+  "duree_s": 39.2,
+  "python": "3.12.16",
+  "machine": "Linux-6.1.158.2-microsoft-standard-x86_64-with-glibc2.38",
+  "execute_le": "2026-12-08T15:19:01+00:00"
+}

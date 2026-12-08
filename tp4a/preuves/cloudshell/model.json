@@ -1,0 +1,126 @@
+{
+  "modele": "régression logistique, descente de gradient (Python seul)",
+  "cible": "aurora_kp4_24h",
+  "horizon_h": 24,
+  "evenement": "Kp >= 4.0 au moins une fois dans les 24 h après issued_at (potentiel)",
+  "variables": [
+    "kp",
+    "kp_mean_24h",
+    "kp_max_24h",
+    "kp_max_24h_27d",
+    "bz_mean_3h",
+    "bz_min_6h",
+    "bt_mean_3h",
+    "speed_mean_6h",
+    "density_mean_6h",
+    "f107",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "variables_retirees": [],
+  "constante_w0": -1.966867189802734,
+  "poids": {
+    "kp": 0.43538375035883464,
+    "kp_mean_24h": 0.28797642117714733,
+    "kp_max_24h": -0.034044949197648285,
+    "kp_max_24h_27d": 0.229139597688621,
+    "bz_mean_3h": -0.19573368683185874,
+    "bz_min_6h": 0.010255329433251645,
+    "bt_mean_3h": 0.4446456931606172,
+    "speed_mean_6h": 0.20974516140627908,
+    "density_mean_6h": 0.37556002197461796,
+    "f107": 0.05128151206859912,
+    "doy_sin": -0.04246092696614319,
+    "doy_cos": -0.04134104547032985
+  },
+  "preparation": {
+    "kp": {
+      "mediane": 1.333,
+      "moyenne": 1.5688795926517574,
+      "ecart_type": 1.2299915578542642,
+      "manquantes_apprentissage": 0
+    },
+    "kp_mean_24h": {
+      "mediane": 1.375,
+      "moyenne": 1.5687453075079871,
+      "ecart_type": 0.9869062598752275,
+      "manquantes_apprentissage": 0
+    },
+    "kp_max_24h": {
+      "mediane": 2.667,
+      "moyenne": 2.6574936387494295,
+      "ecart_type": 1.3104489457975526,
+      "manquantes_apprentissage": 0
+    },
+    "kp_max_24h_27d": {
+      "mediane": 2.333,
+      "moyenne": 2.649553428799635,
+      "ecart_type": 1.314365643987857,
+      "manquantes_apprentissage": 0
+    },
+    "bz_mean_3h": {
+      "mediane": -0.1,
+      "moyenne": -0.06553498436786856,
+      "ecart_type": 2.3613857270042855,
+      "manquantes_apprentissage": 74
+    },
+    "bz_min_6h": {
+      "mediane": -1.8,
+      "moyenne": -1.9712393503822456,
+      "ecart_type": 2.480322281718814,
+      "manquantes_apprentissage": 59
+    },
+    "bt_mean_3h": {
+      "mediane": 4.666667,
+      "moyenne": 5.287322031806252,
+      "ecart_type": 2.546965189994514,
+      "manquantes_apprentissage": 66
+    },
+    "speed_mean_6h": {
+      "mediane": 392.166667,
+      "moyenne": 412.9106272828046,
+      "ecart_type": 90.35835407048019,
+      "manquantes_apprentissage": 51
+    },
+    "density_mean_6h": {
+      "mediane": 5.0,
+      "moyenne": 6.203780710948197,
+      "ecart_type": 4.409514155187841,
+      "manquantes_apprentissage": 186
+    },
+    "f107": {
+      "mediane": 85.6,
+      "moyenne": 96.7505476951164,
+      "ecart_type": 29.423819488347682,
+      "manquantes_apprentissage": 0
+    },
+    "doy_sin": {
+      "mediane": -0.004301,
+      "moyenne": 5.404837973527576e-06,
+      "ecart_type": 0.7071875476312861,
+      "manquantes_apprentissage": 0
+    },
+    "doy_cos": {
+      "mediane": 0.001075,
+      "moyenne": -0.00022823642172523846,
+      "ecart_type": 0.7070260141850104,
+      "manquantes_apprentissage": 0
+    }
+  },
+  "seuil_alerte": 0.24,
+  "periodes": {
+    "apprentissage": [
+      "2010-01-01T00:00:00+00:00",
+      "2021-12-30T21:00:00+00:00"
+    ],
+    "validation": [
+      "2022-01-01T00:00:00+00:00",
+      "2023-12-30T21:00:00+00:00"
+    ],
+    "test": [
+      "2024-01-01T00:00:00+00:00",
+      "2026-12-07T06:00:00+00:00"
+    ]
+  },
+  "zone_exclusion_h": 24
+}

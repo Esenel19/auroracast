@@ -2,3 +2,7 @@
 *.py text eol=lf
 *.xlsx binary
 *.sh text eol=lf
+# jeu de données TP4A : octets figés (le SHA-256 de la provenance doit rester valable)
+tp4a/data/*.csv -text
+tp4a/data/*.json -text
+tp4a/preuves/**/*.json -text

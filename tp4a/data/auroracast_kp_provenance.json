@@ -1,0 +1,146 @@
+{
+  "jeu": "AuroraCast — Kp >= 4 au moins une fois dans les 6, 24 ou 48 h (potentiel d'aurore)",
+  "extrait_le": "2026-12-08T15:18:11Z",
+  "source": {
+    "base": "entrepôt PostgreSQL Neon du projet (adresse non publiée)",
+    "vue": "v_training_kp",
+    "requete": "SELECT time_utc, issued_at, kp, kp_mean_24h, kp_max_24h, kp_max_24h_27d, bz_mean_3h, bz_min_6h, bt_mean_3h, speed_mean_6h, density_mean_6h, f107, doy_sin, doy_cos, aurora_kp4_6h, aurora_kp4_24h, aurora_kp4_48h FROM v_training_kp WHERE time_utc >= '2010-01-01' AND time_utc < '2026-12-08T00:00:00Z' ORDER BY time_utc",
+    "sha256_definition_vue": "80eb9a74fb508255de05a8d590b9a2c2b69703a55ea3036eaf6bc77d9e220319"
+  },
+  "coupure_exclue": "2026-12-08T00:00:00Z",
+  "code": {
+    "commit_git": "c0129c0334aa31952c3d0ac6d6d271b6a5cd5e17",
+    "sha256_sql_schema": "eafe48509a713b229f934b585f2272d3a0a173eb07f5a93978f69aebcd1c0604"
+  },
+  "donnees_amont": {
+    "kp": "GFZ Potsdam (CC BY 4.0), complété par NOAA SWPC (domaine public) pour les jours récents",
+    "vent_solaire": "OMNIWeb NASA/GSFC, complété par NOAA SWPC RTSW",
+    "f107": "GFZ Potsdam (CC BY 4.0)"
+  },
+  "granularite": "une ligne par tranche de 3 h (time_utc = début de tranche, UTC) ; prévision émise à issued_at = time_utc + 3 h",
+  "colonnes": {
+    "time_utc": "début de la tranche de 3 h (ISO 8601, UTC)",
+    "issued_at": "instant d'émission de la prévision (fin de la tranche)",
+    "kp": "indice 0-9 ; connue à issued_at (voir docs/disponibilite_variables.md)",
+    "kp_mean_24h": "indice 0-9 ; connue à issued_at (voir docs/disponibilite_variables.md)",
+    "kp_max_24h": "indice 0-9 ; connue à issued_at (voir docs/disponibilite_variables.md)",
+    "kp_max_24h_27d": "indice 0-9 ; connue à issued_at (voir docs/disponibilite_variables.md)",
+    "bz_mean_3h": "nT ; connue à issued_at (voir docs/disponibilite_variables.md)",
+    "bz_min_6h": "nT ; connue à issued_at (voir docs/disponibilite_variables.md)",
+    "bt_mean_3h": "nT ; connue à issued_at (voir docs/disponibilite_variables.md)",
+    "speed_mean_6h": "km/s ; connue à issued_at (voir docs/disponibilite_variables.md)",
+    "density_mean_6h": "particules/cm³ ; connue à issued_at (voir docs/disponibilite_variables.md)",
+    "f107": "sfu ; connue à issued_at (voir docs/disponibilite_variables.md)",
+    "doy_sin": "sans unité ; connue à issued_at (voir docs/disponibilite_variables.md)",
+    "doy_cos": "sans unité ; connue à issued_at (voir docs/disponibilite_variables.md)",
+    "aurora_kp4_6h": "1 si Kp >= 4 au moins une fois dans les 6h après issued_at, 0 sinon, vide si la fenêtre n'est pas entièrement connue",
+    "aurora_kp4_24h": "1 si Kp >= 4 au moins une fois dans les 24h après issued_at, 0 sinon, vide si la fenêtre n'est pas entièrement connue",
+    "aurora_kp4_48h": "1 si Kp >= 4 au moins une fois dans les 48h après issued_at, 0 sinon, vide si la fenêtre n'est pas entièrement connue"
+  },
+  "controles": {
+    "lignes": 49450,
+    "premiere_tranche": "2010-01-01T00:00:00Z",
+    "derniere_tranche": "2026-12-07T21:00:00Z",
+    "trous_de_la_serie": {
+      "nombre": 1,
+      "tranches_manquantes": 30,
+      "plus_long_h": 93.0,
+      "exemples": [
+        {
+          "apres": "2026-11-05T03:00:00Z",
+          "avant": "2026-11-09T00:00:00Z",
+          "ecart_h": 93.0
+        }
+      ]
+    },
+    "valeurs_manquantes_par_variable": {
+      "kp": 0,
+      "kp_mean_24h": 0,
+      "kp_max_24h": 0,
+      "kp_max_24h_27d": 30,
+      "bz_mean_3h": 456,
+      "bz_min_6h": 407,
+      "bt_mean_3h": 448,
+      "speed_mean_6h": 353,
+      "density_mean_6h": 488,
+      "f107": 266,
+      "doy_sin": 0,
+      "doy_cos": 0
+    },
+    "valeurs_non_finies": {
+      "kp": 0,
+      "kp_mean_24h": 0,
+      "kp_max_24h": 0,
+      "kp_max_24h_27d": 0,
+      "bz_mean_3h": 0,
+      "bz_min_6h": 0,
+      "bt_mean_3h": 0,
+      "speed_mean_6h": 0,
+      "density_mean_6h": 0,
+      "f107": 0,
+      "doy_sin": 0,
+      "doy_cos": 0
+    },
+    "valeurs_hors_bornes": {
+      "kp": 0,
+      "kp_mean_24h": 0,
+      "kp_max_24h": 0,
+      "kp_max_24h_27d": 0,
+      "bz_mean_3h": 0,
+      "bz_min_6h": 0,
+      "bt_mean_3h": 0,
+      "speed_mean_6h": 0,
+      "density_mean_6h": 0,
+      "f107": 0,
+      "doy_sin": 0,
+      "doy_cos": 0
+    },
+    "cibles": {
+      "aurora_kp4_6h": {
+        "connues": 49448,
+        "inconnues": 2,
+        "positifs": 4800,
+        "taux_positifs": 0.0971,
+        "valeurs_invalides": 0
+      },
+      "aurora_kp4_24h": {
+        "connues": 49437,
+        "inconnues": 13,
+        "positifs": 10513,
+        "taux_positifs": 0.2127,
+        "valeurs_invalides": 0
+      },
+      "aurora_kp4_48h": {
+        "connues": 49421,
+        "inconnues": 29,
+        "positifs": 15930,
+        "taux_positifs": 0.3223,
+        "valeurs_invalides": 0
+      }
+    },
+    "controles_bloquants": {
+      "au_moins_30_lignes_et_10_dates": true,
+      "aucun_doublon_time_utc": true,
+      "ordre_chronologique": true,
+      "tranches_alignees_sur_3h": true,
+      "issued_at_egal_time_utc_plus_3h": true,
+      "aucune_valeur_non_finie": true,
+      "aucune_valeur_hors_bornes": true,
+      "cibles_0_1_ou_vides": true,
+      "rien_apres_la_coupure": true,
+      "vue_a_jour_fenetres_en_heures": true
+    },
+    "tous_les_controles_passent": true
+  },
+  "fichier": {
+    "nom": "auroracast_kp.csv",
+    "octets": 6582757,
+    "sha256": "9cdbdb3b9e80f3baceb3d20a82de807bcced4195d6b15afa9127b0e19cdaf6c8"
+  },
+  "limites": [
+    "Le Kp historique est le Kp définitif du GFZ, alors que le temps réel utilise le Kp estimé NOAA (écart mesuré : docs/disponibilite_variables.md).",
+    "Le vent solaire historique est OMNI (retraité), le temps réel est RTSW.",
+    "Aucune vérité terrain sur les aurores observées : la cible est un potentiel géomagnétique.",
+    "SHA-256 prouve l'identité du fichier, pas l'exactitude des données."
+  ]
+}
