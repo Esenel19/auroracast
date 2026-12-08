@@ -33,6 +33,24 @@ Les décisions sont enregistrées ici : `decision_<horodatage>_1_avant_garde_fou
 | G8 | prévol local au vert | `preflight_tp3.py` | les 16 contrôles du dépôt, du plan et des modèles |
 | G9 | destinataire des alertes enregistré dans Azure = celui saisi ; budget créé **ou** refus de l'offre constaté | `az monitor action-group show`, résultat du déploiement du budget | les garde-fous financiers existent avant de consommer du crédit |
 
+## Simulation réelle du 08/12/2026 (Azure Cloud Shell, rien n'est créé)
+
+| Garde-fou | Résultat |
+| --- | --- |
+| G1 abonnement actif et attendu | ok |
+| G2 offre Azure for Students | ok |
+| G3 limite de dépense active | ok |
+| G4 région autorisée | ok |
+| G5 droits suffisants | ok |
+| G6 groupe absent ou celui du projet | ok |
+| G7 crédit relevé et dates | ok |
+| G8 prévol local | ok |
+| G9 garde-fous financiers | échec attendu : pas encore déployés à ce stade, ne bloque que la phase de calcul |
+| **Décision 1** | **GO** |
+
+Les commandes réelles d'Azure (offre, limite de dépense, politiques, rôles) répondent donc dans le
+format attendu par `garde_fous.py`.
+
 ## Ce que ça ne garantit pas
 
 - Le crédit restant reste un **relevé manuel** : l'API ne l'expose pas pour Azure for Students.
