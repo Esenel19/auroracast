@@ -143,3 +143,15 @@ def test_taux_trop_grand_signale(dataset, tmp_path, capsys):
 
 def test_sigmoid_stable():
     assert tv.sigmoid(1000) == 1.0 and tv.sigmoid(-1000) == 0.0 and math.isclose(tv.sigmoid(0), 0.5)
+
+
+def test_experience_d_reference_kp(dataset, tmp_path):
+    spec_d = importlib.util.spec_from_file_location("baseline_kp", ROOT / "tp4a" / "experiences" / "baseline_kp.py")
+    bk = importlib.util.module_from_spec(spec_d)
+    spec_d.loader.exec_module(bk)
+    out = tmp_path / "d.json"
+    assert bk.main([str(dataset), "--out", str(out)]) == 0
+    res = json.loads(out.read_text(encoding="utf-8"))
+    freqs = [v["frequence"] for v in res["table_frequence_par_kp"].values()]
+    assert freqs == sorted(freqs)                           # plus le Kp actuel est haut, plus l'événement est fréquent
+    assert res["validation_rows"] > 0 and 0 <= res["validation"]["brier"] <= 1

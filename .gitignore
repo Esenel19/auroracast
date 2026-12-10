@@ -31,3 +31,7 @@ Thumbs.db
 # Application (générée dans le cloud)
 site/
 mlflow.db
+# sorties des scripts TP4A lancés à la racine (preuves rangées à la main dans tp4a/preuves/)
+/outputs/
+/experiences/
+/experiences.tar.gz
