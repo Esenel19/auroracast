@@ -215,7 +215,12 @@ def solar_wind_hourly(raw_dir: Path) -> tuple[pd.DataFrame, dict]:
     rtsw, m2 = rtsw_hourly(raw_dir)
     last_omni = omni["time"].max() if len(omni) else None
     recent = rtsw[rtsw["time"] > last_omni] if last_omni is not None and len(rtsw) else rtsw
-    df = pd.concat([omni, recent], ignore_index=True).sort_values("time")
+    df = pd.concat([omni, recent], ignore_index=True)
+    # OMNI vide : sous pandas 3, ses colonnes vides imposent le type « object » à la concaténation
+    df["time"] = pd.to_datetime(df["time"], utc=True)
+    num = [c for c in (*WIND_COLS, "bz_min", "speed_max") if c in df]
+    df[num] = df[num].astype(float)
+    df = df.sort_values("time")
     before = len(df)
     df = df.drop_duplicates("time", keep="first")
     duplicates = before - len(df)

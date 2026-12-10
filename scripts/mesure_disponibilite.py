@@ -32,7 +32,7 @@ def _q(s: pd.Series) -> dict:
     s = s.dropna()
     if s.empty:
         return {"n": 0}
-    return {"n": int(len(s)), "min_h": round(float(s.min()), 2), "mediane_h": round(float(s.median()), 2),
+    return {"n": len(s), "min_h": round(float(s.min()), 2), "mediane_h": round(float(s.median()), 2),
             "p90_h": round(float(s.quantile(0.9)), 2), "max_h": round(float(s.max()), 2)}
 
 
@@ -69,7 +69,7 @@ def kp_revisions(coll: pd.DataFrame) -> dict:
     seen = n[n > 1].index
     changed = (first[seen] != last[seen])
     crossed = ((first[seen] >= KP_EVENT) != (last[seen] >= KP_EVENT))
-    return {"tranches_vues_plusieurs_fois": int(len(seen)), "valeur_modifiee": int(changed.sum()),
+    return {"tranches_vues_plusieurs_fois": len(seen), "valeur_modifiee": int(changed.sum()),
             "part_modifiee": round(float(changed.mean()), 3) if len(seen) else None,
             "franchit_le_seuil_4": int(crossed.sum()),
             "ecart_absolu_max": round(float((last[seen] - first[seen]).abs().max()), 2) if len(seen) else None}
@@ -128,7 +128,7 @@ def kp_gap(coll: pd.DataFrame, fresh: Path) -> dict:
         a, b = noaa[common], ref[common]
         ea, eb = a >= KP_EVENT, b >= KP_EVENT
         out[status] = {
-            "n": int(len(common)), "du": common.min().isoformat(), "au": common.max().isoformat(),
+            "n": len(common), "du": common.min().isoformat(), "au": common.max().isoformat(),
             "ecart_moyen_noaa_moins_gfz": round(float((a - b).mean()), 3),
             "ecart_absolu_moyen": round(float((a - b).abs().mean()), 3),
             "ecart_absolu_max": round(float((a - b).abs().max()), 2),
@@ -144,7 +144,7 @@ def omni_status(raw: Path) -> dict:
     from auroracast.transform.common import collected_at
     from auroracast.transform.space_weather import omni_hourly
 
-    df, meta = omni_hourly(raw)
+    df, _meta = omni_hourly(raw)
     files = sorted((raw / "omni" / "manifests").glob("**/run_*Z.jsonl"))  # date de la dernière collecte
     at = max(collected_at(p) for p in files) if files else None
     last = df["time"].max() if len(df) else None

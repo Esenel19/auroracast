@@ -171,11 +171,14 @@ def build_model(horizon: int | None = None, config: dict | None = None) -> Pipel
 
 
 def _logistic(cfg: dict) -> LogisticRegression:
-    """L1 ou L2 ; scikit-learn >= 1.8 remplace « penalty » par « l1_ratio » (0 = L2, 1 = L1)."""
+    """L1 ou L2. scikit-learn 1.8 a déprécié « penalty » au profit de « l1_ratio » (0 = L2,
+    1 = L1), et scikit-learn 1.10 l'a SUPPRIMÉ : on n'utilise « penalty » que s'il existe encore
+    et n'est pas déprécié (échec du 09/12/2026 : KeyError 'penalty')."""
     l1 = cfg["penalty"] == "l1"
     kw = {"C": cfg["C"], "class_weight": cfg["class_weight"], "max_iter": 1000,
           "solver": "liblinear" if l1 else "lbfgs"}
-    if inspect.signature(LogisticRegression).parameters["penalty"].default == "deprecated":
+    params = inspect.signature(LogisticRegression).parameters
+    if "penalty" not in params or params["penalty"].default == "deprecated":
         kw["l1_ratio"] = 1.0 if l1 else 0.0
     else:
         kw["penalty"] = cfg["penalty"]

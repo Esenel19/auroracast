@@ -28,7 +28,7 @@ import math
 import platform
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 # ------------------------------------------------------------------ réglages
@@ -37,8 +37,8 @@ LEARNING_RATE = 0.5                # taille du pas de la descente de gradient
 EPOCHS = 400                       # nombre de mises à jour des poids (lot complet)
 L2 = 0.001                         # pénalité L2 (jamais appliquée à la constante w0)
 TOLERANCE = 1e-5                   # arrêt anticipé si la norme du gradient passe dessous
-VALIDATION_START = datetime(2022, 1, 1, tzinfo=timezone.utc)
-TEST_START = datetime(2024, 1, 1, tzinfo=timezone.utc)
+VALIDATION_START = datetime(2022, 1, 1, tzinfo=UTC)
+TEST_START = datetime(2024, 1, 1, tzinfo=UTC)
 
 FEATURES = ["kp", "kp_mean_24h", "kp_max_24h", "kp_max_24h_27d",
             "bz_mean_3h", "bz_min_6h", "bt_mean_3h", "speed_mean_6h", "density_mean_6h",
@@ -57,7 +57,7 @@ class DataError(ValueError):
 
 # ------------------------------------------------------------------ lecture et contrôles
 def parse_time(text):
-    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+    return datetime.fromisoformat(text)
 
 
 def load(path, horizon):
@@ -368,7 +368,7 @@ def main(argv=None):
         "test_evalue": bool(args.test and test),
         "duree_s": round(time.time() - started, 1),
         "python": platform.python_version(), "machine": platform.platform(),
-        "execute_le": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "execute_le": datetime.now(UTC).isoformat(timespec="seconds"),
     }
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

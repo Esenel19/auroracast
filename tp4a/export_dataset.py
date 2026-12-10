@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -96,8 +97,8 @@ def check(rows: list[list[str]], cutoff: str) -> dict:
     """Contrôles de qualité. « bloquant » : l'export est refusé si l'un d'eux échoue."""
     idx = {c: i for i, c in enumerate(COLUMNS)}
     times = [r[0] for r in rows]
-    parsed = [datetime.fromisoformat(t.replace("Z", "+00:00")) for t in times]
-    steps = [(b - a).total_seconds() / 3600 for a, b in zip(parsed, parsed[1:], strict=False)]
+    parsed = [datetime.fromisoformat(t) for t in times]
+    steps = [(b - a).total_seconds() / 3600 for a, b in itertools.pairwise(parsed)]
     holes = [(times[i], times[i + 1], s) for i, s in enumerate(steps) if s != 3]
 
     out_of_bounds, not_finite, missing = {}, {}, {}
@@ -119,7 +120,7 @@ def check(rows: list[list[str]], cutoff: str) -> dict:
                       "valeurs_invalides": sum(v not in ("", "0", "1") for v in vals)}
 
     issued_ok = all(
-        datetime.fromisoformat(r[1].replace("Z", "+00:00")) - p == timedelta(hours=3)
+        datetime.fromisoformat(r[1]) - p == timedelta(hours=3)
         for r, p in zip(rows, parsed, strict=True))
     last = parsed[-1] if parsed else None
     bloquants = {
@@ -240,8 +241,8 @@ def main(argv: list[str] | None = None) -> int:
         },
         "controles": report,
         "fichier": {"nom": CSV_NAME, "octets": csv_path.stat().st_size, "sha256": sha256(csv_path)},
-        "limites": ["Le Kp historique est le Kp définitif du GFZ, alors que le temps réel utilise le Kp estimé "
-                    "NOAA (écart mesuré : docs/disponibilite_variables.md).",
+        "limites": [("Le Kp historique est le Kp définitif du GFZ, alors que le temps réel utilise le Kp estimé "
+                    "NOAA (écart mesuré : docs/disponibilite_variables.md)."),
                     "Le vent solaire historique est OMNI (retraité), le temps réel est RTSW.",
                     "Aucune vérité terrain sur les aurores observées : la cible est un potentiel géomagnétique.",
                     "SHA-256 prouve l'identité du fichier, pas l'exactitude des données."],

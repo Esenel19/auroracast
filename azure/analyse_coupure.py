@@ -70,6 +70,10 @@ def _span(ts) -> dict:
             "au": ts[-1].isoformat() if ts else None}
 
 
+def _overreach(r: pd.DataFrame) -> dict:
+    return {**_span(r["time"]), "portee_max_h": None if r.empty else float(r["portee_h"].max())}
+
+
 def analyse(raw: Path, start: pd.Timestamp, end: pd.Timestamp) -> dict:
     from auroracast.transform import space_weather as sw
 
@@ -97,13 +101,8 @@ def analyse(raw: Path, start: pd.Timestamp, end: pd.Timestamp) -> dict:
         },
         "variables_vides_sur_les_tranches": {c: int(feats[c].isna().sum()) for c in feats},
         "f107_derniere_valeur": None if pd.isna(f107) else str(f107.date()),
-        "cibles_hors_horizon": {
-            h: {**_span(r["time"]), "portee_max_h": None if r.empty else float(r["portee_h"].max())}
-            for h, n in HORIZONS.items() for r in [horizon_overreach(recent, n)]
-        },
-        "kp_mean_24h_plus_de_24h": (lambda r: {**_span(r["time"]),
-                                               "portee_max_h": None if r.empty else float(r["portee_h"].max())}
-                                    )(window_overreach(recent)),
+        "cibles_hors_horizon": {h: _overreach(horizon_overreach(recent, n)) for h, n in HORIZONS.items()},
+        "kp_mean_24h_plus_de_24h": _overreach(window_overreach(recent)),
     }
 
 
