@@ -49,5 +49,5 @@ Cette table de 9 cases, sans aucun calcul de gradient, atteint déjà une PR AUC
 
 ## Fichiers
 
-Archive téléchargée depuis Cloud Shell : `experiences.tar.gz`, SHA-256 `a6626d0d7a2577f3650aa2edbf1f37b3b7080300a6e1a043d1218003bd250330`
+Archive téléchargée depuis Cloud Shell : [`experiences.tar.gz`](experiences.tar.gz) (1,2 Mo, empreinte vérifiée après téléchargement), SHA-256 `a6626d0d7a2577f3650aa2edbf1f37b3b7080300a6e1a043d1218003bd250330`
 (tous les `metrics.json` et `model.json`, le CSV invalide, le message d'erreur, les empreintes avant et après).
