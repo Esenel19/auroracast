@@ -15,7 +15,7 @@ Légende : ✅ déjà fait (à lui montrer) · 🔧 à adapter · ⬜ à faire �
 | 5 | OIDC limité au dépôt et à la branche ; secret Neon distinct | ✅ fédération limitée à `main` ; l'identité GitHub n'a aucun accès aux données ni aux secrets ; Neon seulement dans Key Vault |
 | 7 | Corriger C4 (`timeout-minutes`) | ✅ corrigé dans `ci.yml` (15 min) ; ✅ le contrôle vérifie désormais **chaque job** (étape 1) |
 | 2-3 | Provisionnement réel | ✅ fait le 20/11, avec P5 et P6 ; ⬜ captures P1 à P4 à joindre |
-| 11, 16 | Métriques adaptées aux événements rares | ✅ PR AUC, Brier, F1, balanced accuracy, log-loss (étape 9), diagrammes de fiabilité et ECE (étapes 16-17) ; ⬜ **courbes PR** non tracées |
+| 11, 16 | Métriques adaptées aux événements rares | ✅ PR AUC, Brier, F1, balanced accuracy, log-loss (étape 9), diagrammes de fiabilité et ECE (étapes 16-17) ; ✅ courbes PR sur le test, avec le seuil figé placé (`tp7/courbes_pr.py`) |
 
 ## 2. Problèmes de méthode à corriger chez nous
 

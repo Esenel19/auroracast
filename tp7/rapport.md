@@ -148,3 +148,32 @@ décision à valider avant de la faire.
 - Le seuil maximise le F1, qui donne autant de poids aux fausses alertes qu'aux événements manqués.
   Un autre coût (par exemple « ne rien manquer » pour un observateur prêt à sortir) donnerait un
   autre seuil, à partir des mêmes probabilités.
+
+## 7. Courbes précision-rappel (ajout du 11/12, sans nouvelle décision)
+
+[`courbes_pr.py`](courbes_pr.py) relit le test avec la **décision figée**. Il vérifie le même garde-fou
+que `test_final.py` (décision committée et inchangée), et contrôle que l'aire sous chaque courbe redonne
+la PR AUC publiée au § 4 (0,721 / 0,723 / 0,743 : identiques). Rien n'est réglé à partir de ces courbes.
+Graphiques : [`courbe_pr_6h.png`](graphiques/courbe_pr_6h.png), [`24h`](graphiques/courbe_pr_24h.png),
+[`48h`](graphiques/courbe_pr_48h.png).
+
+Chaque point de la courbe correspond à un seuil d'alerte : rappel = part des événements Kp ≥ 4
+signalés, précision = part des alertes justes. La ligne pointillée est le **hasard** : sa précision
+est égale au taux de positifs, quel que soit le rappel.
+
+| Horizon | Seuil 0,10 : rappel / précision / alertes | **Seuil figé** | Seuil 0,50 |
+| --- | --- | --- | --- |
+| 6 h | 0,91 / 0,37 / 3 333 | **0,31 : 0,66 / 0,61 / 1 465** | 0,47 / 0,79 / 813 |
+| 24 h | 0,97 / 0,37 / 7 128 | **0,26 : 0,76 / 0,56 / 3 695** | 0,47 / 0,76 / 1 703 |
+| 48 h | 1,00 / 0,46 / 8 504 | **0,30 : 0,82 / 0,57 / 5 658** | 0,46 / 0,76 / 2 342 |
+
+**Lecture**
+- La forêt est **au-dessus de la référence « fréquence sachant le Kp » sur presque toute la courbe**,
+  pas seulement en moyenne. La référence est en escalier, car elle ne donne que 10 probabilités
+  possibles (une par valeur entière du Kp).
+- **Le seuil figé se place dans le « coude »** : à 24 h, passer de 0,26 à 0,50 ferait gagner 20 points
+  de précision, mais perdre 29 points de rappel (une nuit d'activité sur deux manquée). Descendre à
+  0,10 doublerait le nombre d'alertes pour 21 points de rappel en plus.
+- **Le choix du F1 favorise le rappel**, ce qui convient à l'usage : manquer une nuit d'activité coûte
+  plus cher qu'une sortie pour rien. Un autre usage (alerte rare, très fiable) prendrait un point plus
+  à gauche **de la même courbe**, sans changer de modèle.
