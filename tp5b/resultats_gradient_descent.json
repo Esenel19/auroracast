@@ -1,0 +1,114 @@
+{
+  "premiers_essais_30_mises_a_jour": [
+    {
+      "alpha": 0.01,
+      "facteur_1_moins_2alpha": 0.98,
+      "w_final": 1.3635470418526883,
+      "cout_final": 2.6779782842290873,
+      "comportement": "converge sans oscillation",
+      "lignes_de_donnees": 31
+    },
+    {
+      "alpha": 0.1,
+      "facteur_1_moins_2alpha": 0.8,
+      "w_final": 2.996286179882144,
+      "cout_final": 1.3792459867793054e-05,
+      "comportement": "converge sans oscillation",
+      "lignes_de_donnees": 31
+    },
+    {
+      "alpha": 0.5,
+      "facteur_1_moins_2alpha": 0.0,
+      "w_final": 3.0,
+      "cout_final": 0.0,
+      "comportement": "converge en une mise à jour",
+      "lignes_de_donnees": 31
+    },
+    {
+      "alpha": 0.9,
+      "facteur_1_moins_2alpha": -0.8,
+      "w_final": 2.996286179882144,
+      "cout_final": 1.3792459867793054e-05,
+      "comportement": "converge en oscillant",
+      "lignes_de_donnees": 31
+    },
+    {
+      "alpha": 1.1,
+      "facteur_1_moins_2alpha": -1.2,
+      "w_final": -709.1289413993122,
+      "cout_final": 507127.62917850504,
+      "comportement": "diverge",
+      "lignes_de_donnees": 31
+    }
+  ],
+  "essais_avec_arret_1000": [
+    {
+      "alpha": 0.01,
+      "statut": "CONVERGE",
+      "message": "|gradient| < 1e-06 à l'itération 773",
+      "iterations": 773,
+      "w_final": 2.9999995046892374,
+      "cout_final": 2.4533275157423855e-13
+    },
+    {
+      "alpha": 0.1,
+      "statut": "CONVERGE",
+      "message": "|gradient| < 1e-06 à l'itération 70",
+      "iterations": 70,
+      "w_final": 2.9999995063486327,
+      "cout_final": 2.4369167247591506e-13
+    },
+    {
+      "alpha": 0.5,
+      "statut": "CONVERGE",
+      "message": "|gradient| < 1e-06 à l'itération 1",
+      "iterations": 1,
+      "w_final": 3.0,
+      "cout_final": 0.0
+    },
+    {
+      "alpha": 0.9,
+      "statut": "CONVERGE",
+      "message": "|gradient| < 1e-06 à l'itération 70",
+      "iterations": 70,
+      "w_final": 2.9999995063486327,
+      "cout_final": 2.4369167247591506e-13
+    },
+    {
+      "alpha": 1.1,
+      "statut": "LIMITE",
+      "message": "1000 mises à jour sans |gradient| < 1e-06 (ce n'est pas forcément une divergence)",
+      "iterations": 1000,
+      "w_final": -4.553730267517574e+79,
+      "cout_final": 2.0736459349305673e+159
+    },
+    {
+      "alpha": 2.0,
+      "statut": "NON_FINI",
+      "message": "arrêt numérique à l'itération 323 : dépassement en calculant (w − 3)², w = 3.866e+154",
+      "iterations": 322,
+      "w_final": -1.2887398992905214e+154,
+      "cout_final": 1.6608505280233433e+308
+    }
+  ],
+  "depart_w_5": [
+    [
+      0,
+      5.0,
+      4.0,
+      4.0
+    ],
+    [
+      1,
+      4.6,
+      2.5599999999999987,
+      3.1999999999999993
+    ],
+    [
+      2,
+      4.279999999999999,
+      1.6383999999999983,
+      2.5599999999999987
+    ]
+  ]
+}
