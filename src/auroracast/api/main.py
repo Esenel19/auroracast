@@ -85,13 +85,22 @@ def site_file(name: str) -> bytes | None:
     return _cached(f"site:{name}", lambda: _site().read_bytes(name))
 
 
+LOAD_ERRORS: dict[int, str] = {}
+
+
 def bundles() -> dict[int, dict]:
+    """Modèles lisibles ; un fichier illisible (INC-014, fichier tronqué) est écarté et noté, sans
+    faire tomber les autres horizons ni les routes de l'API (étape 19)."""
     def load():
         out = {}
+        LOAD_ERRORS.clear()
         for h in HORIZONS:
             raw = _models().read_bytes(model_file(h))
             if raw:
-                out[h] = joblib.load(io.BytesIO(raw))
+                try:
+                    out[h] = joblib.load(io.BytesIO(raw))
+                except Exception as e:  # noqa: BLE001 — toute erreur de lecture reste confinée à son horizon
+                    LOAD_ERRORS[h] = f"{type(e).__name__} : {e}"
         return out
     return _cached("models", load)
 
@@ -149,6 +158,7 @@ def health():
     states = {str(b["horizon_h"]): b["etat"] for b in forecasts()}
     ok = bool(loaded) and raw is not None and all(v == fr.DATA_OK for v in states.values())
     return {"statut": "ok" if ok else "degrade", "modeles_horizons_h": loaded, "etats": states,
+            "modeles_illisibles": {str(h): e for h, e in LOAD_ERRORS.items()},
             "prevision_disponible": raw is not None, "prevision_age_h": age,
             "stockage": "azure-blob" if account_name() else "local"}
 

@@ -75,3 +75,14 @@ def test_predict_rejects_bad_input(client):
     assert client.post("/api/predict", json={"horizon_h": 12, "mesures": {}}).status_code == 422
     assert client.post("/api/predict", json={"horizon_h": 6, "mesures": {}}).status_code == 503
     assert client.post("/api/predict", json={"horizon_h": 24, "mesures": {"kp": 12}}).status_code == 422
+
+
+def test_corrupted_model_file_does_not_break_the_api(client, tmp_path):
+    (tmp_path / "models" / "kp4_6h.joblib").write_bytes(b"fichier tronque")
+    api._cache.clear()
+    h = client.get("/api/health").json()
+    assert h["modeles_horizons_h"] == [24] and "6" in h["modeles_illisibles"]
+    assert client.get("/api/models").status_code == 200
+    r = client.post("/api/predict", json={"horizon_h": 6, "mesures": {"kp": 5}})
+    assert r.status_code == 503
+    assert client.post("/api/predict", json={"horizon_h": 24, "mesures": {"kp": 5}}).status_code == 200

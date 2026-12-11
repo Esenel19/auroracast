@@ -1,0 +1,79 @@
+
+=== A. Prévisions : 3 forêts de production servies par la vraie API
+  [OK] les 3 horizons servis par /api/previsions
+        attendu : DATA_OK × 3, une probabilité chacun
+        obtenu  : {6: ('DATA_OK', 0.0099), 24: ('DATA_OK', 0.0516), 48: ('DATA_OK', 0.1461)}
+  [OK] modèles en service (/api/models)
+        attendu : forêts, seuils 0,31 / 0,26 / 0,30
+        obtenu  : {6: 0.31, 24: 0.26, 48: 0.3}
+  [OK] version servie avec chaque horizon
+        attendu : algorithme foret_aleatoire + empreinte du fichier
+        obtenu  : {6: 'foret_aleatoire', 24: 'foret_aleatoire', 48: 'foret_aleatoire'}
+  [OK] prédiction à la demande (6 h) : tempête / calme
+        attendu : alerte / pas d'alerte
+        obtenu  : tempête 0.96 (alerte True), calme 0.00 (alerte False)
+
+=== B. Calibration
+  [OK] ECE de la forêt sur le test 2024+ (lu une fois, étape 17)
+        attendu : ≤ 0,05 aux 3 horizons
+        obtenu  : {'6': 0.0183, '24': 0.0285, '48': 0.0496}
+  [OK] diagramme de fiabilité 24 h, classe la plus éloignée (n ≥ 100)
+        attendu : écart < 0,10
+        obtenu  : [0.7 ; 0.8[ : annoncé 0.75, observé 0.85
+  [OK] dérive des 90 derniers jours (calculée à l'entraînement)
+        attendu : écart < 5 points, pas d'alerte
+        obtenu  : {6: (-0.0015, False), 24: (-0.0158, False), 48: (-0.0131, False)}
+
+=== C. Seuil d'alerte
+  [OK] seuils de production = décision figée (commit 46c0f33)
+        attendu : identiques
+        obtenu  : {'6': (0.31, 0.31), '24': (0.26, 0.26), '48': (0.3, 0.3)}
+  [OK] seuil 24 h retouché à 0,5 à la main
+        attendu : détecté (test_seuil_fige échouerait)
+        obtenu  : ['24']
+  [OK] conséquence du seuil 0,26 sur le test 24 h
+        attendu : rappel > précision (on préfère ne pas manquer)
+        obtenu  : précision 0.56, rappel 0.76, F1 0.65
+
+=== D. Coupure réelle du 05 au 16/11/2026, rejouée
+  [OK] 07/11 15:00, aucune tranche depuis le 04/11 (épisode Kp 5,33 non vu)
+        attendu : PREDICTION_UNAVAILABLE × 3 (probabilité que l'ancienne version affichait sans rien dire : brute)
+        obtenu  : tranche 05/11 03:00 → 6 h PREDICTION_UNAVAILABLE (brute 0.0044), 24 h PREDICTION_UNAVAILABLE (brute 0.0906), 48 h PREDICTION_UNAVAILABLE (brute 0.214)
+  [OK] 10/11 03:00, Kp revenu, vent solaire toujours absent
+        attendu : DATA_INCOMPLETE × 3 (probabilité que l'ancienne version affichait sans rien dire : brute)
+        obtenu  : tranche 10/11 00:00 → 6 h DATA_INCOMPLETE (brute 0.069), 24 h DATA_INCOMPLETE (brute 0.1881), 48 h DATA_INCOMPLETE (brute 0.3212)
+
+=== E. Données périmées
+  [OK] prévision du 08/12 01:00 relue aujourd'hui par l'API réelle
+        attendu : PREDICTION_UNAVAILABLE × 3 (plus de 48 h), aucune probabilité
+        obtenu  : {6: ('PREDICTION_UNAVAILABLE', None, 85.43), 24: ('PREDICTION_UNAVAILABLE', None, 85.43), 48: ('PREDICTION_UNAVAILABLE', None, 85.43)}
+  [OK] /api/health
+        attendu : statut dégradé
+        obtenu  : degrade
+  [OK] vieillissement selon l'âge des données (6 / 24 / 48 h)
+        attendu : {'âge 1 h': ['DATA_OK', 'DATA_OK', 'DATA_OK'], 'âge 5 h': ['DATA_STALE', 'DATA_STALE', 'DATA_STALE'], 'âge 7 h': ['PREDICTION_UNAVAILABLE', 'DATA_STALE', 'DATA_STALE'], 'âge 30 h': ['PREDICTION_UNAVAILABLE', 'PREDICTION_UNAVAILABLE', 'DATA_STALE'], 'âge 50 h': ['PREDICTION_UNAVAILABLE', 'PREDICTION_UNAVAILABLE', 'PREDICTION_UNAVAILABLE']}
+        obtenu  : {'âge 1 h': ['DATA_OK', 'DATA_OK', 'DATA_OK'], 'âge 5 h': ['DATA_STALE', 'DATA_STALE', 'DATA_STALE'], 'âge 7 h': ['PREDICTION_UNAVAILABLE', 'DATA_STALE', 'DATA_STALE'], 'âge 30 h': ['PREDICTION_UNAVAILABLE', 'PREDICTION_UNAVAILABLE', 'DATA_STALE'], 'âge 50 h': ['PREDICTION_UNAVAILABLE', 'PREDICTION_UNAVAILABLE', 'PREDICTION_UNAVAILABLE']}
+
+=== F. Restauration d'un modèle
+  [OK] modèle 24 h corrompu
+        attendu : 24 h PREDICTION_UNAVAILABLE ; 6 h et 48 h DATA_OK ; API en vie
+        obtenu  : {6: 'DATA_OK', 24: 'PREDICTION_UNAVAILABLE', 48: 'DATA_OK', 'illisibles': ['24']}
+  [OK] restauration depuis la sauvegarde
+        attendu : même SHA-256 ; mêmes probabilités qu'avant la panne
+        obtenu  : SHA identique : True ; probabilités [0.0099, 0.0516, 0.1461]
+
+=== G. Nettoyage
+  [OK] serveurs arrêtés et ports libérés
+        attendu : aucun processus, aucun port ouvert
+        obtenu  : []
+  [OK] dossier temporaire supprimé
+        attendu : absent
+        obtenu  : False
+  [OK] aucun fichier parasite dans le dépôt
+        attendu : rien de nouveau (hors tp9/demo.json écrit à la fin)
+        obtenu  : []
+  [OK] aucune ressource cloud
+        attendu : aucun appel à Azure ni à Neon (stockage local, CSV)
+        obtenu  : AZURE_STORAGE_ACCOUNT absent, aucune connexion à une base
+
+BILAN : 21 contrôles conformes sur 21 (52 s)
