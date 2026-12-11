@@ -1,0 +1,3 @@
+TEST  6 h  V2-C  PR AUC 0.721  Brier 0.0771  ECE 0.018  F1 0.638 (seuil 0.31)  |  références PR AUC frequence_historique 0.158, frequence_sachant_kp 0.580
+TEST 24 h  V2-C  PR AUC 0.723  Brier 0.1516  ECE 0.029  F1 0.648 (seuil 0.26)  |  références PR AUC frequence_historique 0.319, frequence_sachant_kp 0.604
+TEST 48 h  V2-C  PR AUC 0.743  Brier 0.2027  ECE 0.050  F1 0.671 (seuil 0.3)  |  références PR AUC frequence_historique 0.458, frequence_sachant_kp 0.648
