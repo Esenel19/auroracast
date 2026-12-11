@@ -25,10 +25,16 @@ ne repose pas sur une alerte de budget.
 | `tp4b/train_cloud.py` | `179b51ac6111b801fc3db11d2a334636189f77732704563d2c60869e15793be0` |
 | `tp4b/audit_cloud.py` | `04ff655548ff59d76019f8a9b7933b3b87759f463a7b0ad3680b299d8e89aac3` |
 | `outputs/model.json` (avant, reproductions, après restauration) | `18a4109ddd98b886578d22141a7632f2da01133840f1ab4e1222ab342cb0c597` |
-| `tp4b_preuves.tar.gz` (archive téléchargée) | `8e318fb2b014340b9c5fc9be9f60d7beb8f2e83c7031ba425f5e3148c133cc35` |
+| `tp4b_preuves.tar.gz` du 10/12 (session expirée avant le téléchargement, non conservée) | `8e318fb2b014340b9c5fc9be9f60d7beb8f2e83c7031ba425f5e3148c133cc35` |
+| [`tp4b_preuves.tar.gz`](tp4b_preuves.tar.gz) du 11/12 (relance identique, **archive conservée**, empreinte vérifiée après téléchargement) | `f027a566013712906362c3f3964e09d2fa4963e5df59414158cc6b7b0af1752f` |
 
-`model.json` a **la même empreinte qu'à l'étape 10** (08/12, autre session Cloud Shell) : même
-CSV, même code, même Python, même résultat à l'octet près, deux jours plus tard.
+**Relance du 11/12 (08:47 UTC, nouvelle session Cloud Shell)** : la session du 10/12 a expiré avant
+le téléchargement de l'archive ; `lancer.sh` a donc été relancé tel quel. Mêmes résultats : prévol
+GO, audits 10/10 (code 0), 3 incidents refusés, source inchangée, restauration identique, audit en
+échec sur CSV modifié (code 2). L'archive diffère (dates d'exécution), pas le calcul.
+
+`model.json` a **la même empreinte qu'à l'étape 10** (08/12) et le 11/12 : trois sessions Cloud Shell
+différentes, même CSV, même code, même Python, même résultat à l'octet près.
 
 ## 3. Résultats
 
