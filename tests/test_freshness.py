@@ -5,12 +5,17 @@ from datetime import UTC, datetime, timedelta
 
 import pandas as pd
 import pytest
-from tests.test_app_predict import NOW, FakeModel, bundles, inputs
 
 from auroracast.app import freshness as fr
 from auroracast.app import predict as ap
 from auroracast.model import train as tm
 from auroracast.model.train import FEATURES
+from test_app_predict import (  # même dossier, ajouté au chemin par pytest
+    NOW,
+    FakeModel,
+    bundles,
+    inputs,
+)
 
 EMIS = NOW - timedelta(hours=3)                   # fixture : tranche 09:00 → émise 12:00, lue à 15:00
 
