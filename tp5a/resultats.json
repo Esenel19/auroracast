@@ -1,0 +1,425 @@
+{
+  "exercices": {
+    "ex1_3": {
+      "base": {
+        "n": 5,
+        "erreurs": [
+          -2,
+          5,
+          -3,
+          1,
+          -12
+        ],
+        "erreur_moyenne_signee": -2.2,
+        "somme_abs": 23,
+        "somme_carres": 183,
+        "mae": 4.6,
+        "mse": 36.6,
+        "rmse": 6.049793,
+        "demi_mse": 18.3,
+        "huber": 7.3,
+        "delta": 2.0
+      },
+      "prevision_extreme": {
+        "n": 5,
+        "erreurs": [
+          -2,
+          5,
+          -3,
+          1,
+          -40
+        ],
+        "erreur_moyenne_signee": -7.8,
+        "somme_abs": 51,
+        "somme_carres": 1639,
+        "mae": 10.2,
+        "mse": 327.8,
+        "rmse": 18.105248,
+        "demi_mse": 163.9,
+        "huber": 18.5,
+        "delta": 2.0
+      },
+      "variation_absolue": {
+        "mae": 5.6,
+        "mse": 291.2,
+        "rmse": 12.055454
+      },
+      "variation_relative_pct": {
+        "mae": 121.739,
+        "mse": 795.628,
+        "rmse": 199.271
+      }
+    },
+    "ex4_huber": {
+      "lignes_delta_2": [
+        {
+          "erreur": -2,
+          "abs": 2,
+          "branche": "quadratique",
+          "huber": 2.0,
+          "e2_sur_2": 2.0
+        },
+        {
+          "erreur": 5,
+          "abs": 5,
+          "branche": "linéaire",
+          "huber": 8.0,
+          "e2_sur_2": 12.5
+        },
+        {
+          "erreur": -3,
+          "abs": 3,
+          "branche": "linéaire",
+          "huber": 4.0,
+          "e2_sur_2": 4.5
+        },
+        {
+          "erreur": 1,
+          "abs": 1,
+          "branche": "quadratique",
+          "huber": 0.5,
+          "e2_sur_2": 0.5
+        },
+        {
+          "erreur": -12,
+          "abs": 12,
+          "branche": "linéaire",
+          "huber": 22.0,
+          "e2_sur_2": 72.0
+        }
+      ],
+      "delta_1": {
+        "base": 4.1,
+        "extreme": 9.7
+      },
+      "delta_2": {
+        "base": 7.3,
+        "extreme": 18.5
+      },
+      "delta_5": {
+        "base": 13.4,
+        "extreme": 41.4
+      },
+      "demi_mse": {
+        "base": 18.3,
+        "extreme": 163.9
+      }
+    },
+    "ex5_pentes": [
+      {
+        "x": 3,
+        "B": [
+          3,
+          9
+        ],
+        "pente": 5.0
+      },
+      {
+        "x": 2.5,
+        "B": [
+          2.5,
+          6.25
+        ],
+        "pente": 4.5
+      },
+      {
+        "x": 2.1,
+        "B": [
+          2.1,
+          4.41
+        ],
+        "pente": 4.1
+      },
+      {
+        "x": 2.01,
+        "B": [
+          2.01,
+          4.0401
+        ],
+        "pente": 4.01
+      }
+    ],
+    "ex6_derivees_en_2": {
+      "f(w) = 7": {
+        "a_la_main": 0,
+        "differences_finies": 0.0
+      },
+      "f(w) = 3w² + 4w + 2": {
+        "a_la_main": 16,
+        "differences_finies": 16.0
+      },
+      "f(w) = w³ − 2w² + 5": {
+        "a_la_main": 4,
+        "differences_finies": 4.0
+      },
+      "J(w) = (2w − 6)²": {
+        "a_la_main": -8,
+        "differences_finies": -8.0
+      }
+    },
+    "ex7_cout_modele": [
+      {
+        "w": 1,
+        "J": 18.666667,
+        "J_factorise": 18.666667,
+        "J_prime": -18.666667,
+        "J_prime_numerique": -18.666667,
+        "direction": "augmenter w"
+      },
+      {
+        "w": 3,
+        "J": 0.0,
+        "J_factorise": 0.0,
+        "J_prime": 0.0,
+        "J_prime_numerique": 0.0,
+        "direction": "minimum"
+      },
+      {
+        "w": 5,
+        "J": 18.666667,
+        "J_factorise": 18.666667,
+        "J_prime": 18.666667,
+        "J_prime_numerique": 18.666667,
+        "direction": "diminuer w"
+      }
+    ],
+    "ex8_gradient_une_obs": {
+      "p": 3,
+      "e": -4,
+      "J": 16,
+      "dJ_dw": -16,
+      "dJ_db": -8
+    },
+    "ex8_gradient_trois_obs": {
+      "tableau": [
+        {
+          "x": 1,
+          "y": 3,
+          "p": 2,
+          "e": -1,
+          "e2": 1,
+          "e_x": -1
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "p": 3,
+          "e": -3,
+          "e2": 9,
+          "e_x": -6
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "p": 4,
+          "e": -5,
+          "e2": 25,
+          "e_x": -15
+        }
+      ],
+      "dJ_dw": -14.666667,
+      "dJ_db": -6.0,
+      "J": 11.666667
+    },
+    "ex9_penalites": [
+      {
+        "lambda": 0,
+        "L1": 0,
+        "L2": 0,
+        "cout_L1": 5,
+        "cout_L2": 5,
+        "gradient_L2_2lw": [
+          0,
+          0,
+          0
+        ],
+        "gradient_L1_l_signe": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "lambda": 0.2,
+        "L1": 1.8,
+        "L2": 5.8,
+        "cout_L1": 6.8,
+        "cout_L2": 10.8,
+        "gradient_L2_2lw": [
+          0.8,
+          -1.2,
+          1.6
+        ],
+        "gradient_L1_l_signe": [
+          0.2,
+          -0.2,
+          0.2
+        ]
+      },
+      {
+        "lambda": 0.5,
+        "L1": 4.5,
+        "L2": 14.5,
+        "cout_L1": 9.5,
+        "cout_L2": 19.5,
+        "gradient_L2_2lw": [
+          2.0,
+          -3.0,
+          4.0
+        ],
+        "gradient_L1_l_signe": [
+          0.5,
+          -0.5,
+          0.5
+        ]
+      }
+    ],
+    "ex10_sigmoide": {
+      "-2": 0.119203,
+      "0": 0.5,
+      "2": 0.880797
+    },
+    "ex10_entropie": {
+      "lignes": [
+        {
+          "y": 1,
+          "p": 0.9,
+          "expression": "-ln(0.9)",
+          "perte": 0.105361
+        },
+        {
+          "y": 0,
+          "p": 0.2,
+          "expression": "-ln(1 - 0.2)",
+          "perte": 0.223144
+        },
+        {
+          "y": 1,
+          "p": 0.7,
+          "expression": "-ln(0.7)",
+          "perte": 0.356675
+        },
+        {
+          "y": 0,
+          "p": 0.8,
+          "expression": "-ln(1 - 0.8)",
+          "perte": 1.609438
+        }
+      ],
+      "moyenne": 0.573654,
+      "moyenne_derniere_a_0_99": 1.322587,
+      "perte_derniere_0_8": 1.609438,
+      "perte_derniere_0_99": 4.60517,
+      "accuracy_seuil_0_5": 0.75
+    },
+    "multiclasse": {
+      "probas": [
+        0.1,
+        0.7,
+        0.2
+      ],
+      "somme": 1.0,
+      "classe_3": 1.609438,
+      "classe_2": 0.356675
+    }
+  },
+  "application_v1": {
+    "modele": "tp4a/preuves/cloudshell/model.json",
+    "cible": "aurora_kp4_24h",
+    "horizon_h": 24,
+    "fonction_optimisee": "J(w) = -1/n Σ [y ln p + (1-y) ln(1-p)] + 0,001/2 × Σ_{j>=1} w_j²  (tp4a/train_v1.py, train_gd, lignes 174 à 196)",
+    "gradient": "∂J/∂w_j = 1/n Σ (p_i - y_i) x_ij + 0,001 × w_j (j >= 1) ; ∂J/∂w0 = 1/n Σ (p_i - y_i)",
+    "apprentissage": {
+      "periode": [
+        "2010-01-01T00:00:00+00:00",
+        "2021-12-30T21:00:00+00:00"
+      ],
+      "n": 35056,
+      "entropie_croisee": 0.355048,
+      "penalite_L2": 0.00037673,
+      "cout_total": 0.355425,
+      "norme_gradient": 0.00038669
+    },
+    "verification_gradient": {
+      "constante_w0": {
+        "analytique": 7.893e-06,
+        "differences_finies": 7.893e-06,
+        "ecart": 1e-12
+      },
+      "kp": {
+        "analytique": -7.396e-06,
+        "differences_finies": -7.396e-06,
+        "ecart": 1e-12
+      },
+      "bz_mean_3h": {
+        "analytique": 1.5719e-05,
+        "differences_finies": 1.5719e-05,
+        "ecart": 1e-12
+      }
+    },
+    "validation": {
+      "periode": [
+        "2022-01-01T00:00:00+00:00",
+        "2023-12-30T21:00:00+00:00"
+      ],
+      "n": 5832,
+      "taux_positifs": 0.280178,
+      "log_loss": 0.509162,
+      "log_loss_reference_frequence": 0.626583,
+      "brier": 0.162799,
+      "accuracy_seuil_0_5": 0.775377,
+      "accuracy_seuil_0.24": 0.715364
+    },
+    "pertes_les_plus_fortes_validation": [
+      {
+        "time_utc": "2023-04-24T09:00:00+00:00",
+        "y": 0,
+        "p": 0.9963,
+        "perte": 5.587
+      },
+      {
+        "time_utc": "2022-01-08T03:00:00+00:00",
+        "y": 1,
+        "p": 0.0195,
+        "perte": 3.937
+      },
+      {
+        "time_utc": "2022-01-07T21:00:00+00:00",
+        "y": 1,
+        "p": 0.0214,
+        "perte": 3.845
+      },
+      {
+        "time_utc": "2022-01-08T00:00:00+00:00",
+        "y": 1,
+        "p": 0.0223,
+        "perte": 3.805
+      },
+      {
+        "time_utc": "2022-01-07T18:00:00+00:00",
+        "y": 1,
+        "p": 0.0227,
+        "perte": 3.784
+      },
+      {
+        "time_utc": "2022-09-14T21:00:00+00:00",
+        "y": 0,
+        "p": 0.9771,
+        "perte": 3.779
+      },
+      {
+        "time_utc": "2022-02-09T18:00:00+00:00",
+        "y": 1,
+        "p": 0.024,
+        "perte": 3.729
+      },
+      {
+        "time_utc": "2022-02-09T15:00:00+00:00",
+        "y": 1,
+        "p": 0.0242,
+        "perte": 3.72
+      }
+    ],
+    "part_du_cout_des_1pct_pires": 0.0657
+  }
+}
