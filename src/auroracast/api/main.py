@@ -12,6 +12,9 @@ Routes :
     GET  /suivi_modeles.json     historique des modèles
     GET  /api/health             état : modèles chargés, prévision disponible et son âge
     GET  /api/models             modèles en service : seuils, notes sur le test
+    GET  /api/previsions         prévision de chaque horizon : probabilité, seuil, classe, version,
+                                 état de fraîcheur recalculé à la lecture, avertissements
+    GET  /api/previsions/{h}     un seul horizon (6, 24 ou 48) ; toujours 200 avec son état, même indisponible
     POST /api/predict            probabilité de Kp >= 4 dans 6, 24 ou 48 h pour des mesures données
 
 Sources des fichiers : le stockage Blob (conteneurs « site » et « models/latest ») si
@@ -37,6 +40,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
+from auroracast.app import freshness as fr
+from auroracast.app.predict import with_state
 from auroracast.cloud.storage import BlobStore, LocalStore, account_name, store
 from auroracast.model.train import (
     FEATURES,
@@ -141,10 +146,49 @@ def health():
         made = json.loads(raw).get("genere_utc")
         if made:
             age = round((datetime.now(UTC) - pd.Timestamp(made).to_pydatetime()).total_seconds() / 3600, 1)
-    ok = bool(loaded) and raw is not None
-    return {"statut": "ok" if ok else "degrade", "modeles_horizons_h": loaded,
+    states = {str(b["horizon_h"]): b["etat"] for b in forecasts()}
+    ok = bool(loaded) and raw is not None and all(v == fr.DATA_OK for v in states.values())
+    return {"statut": "ok" if ok else "degrade", "modeles_horizons_h": loaded, "etats": states,
             "prevision_disponible": raw is not None, "prevision_age_h": age,
             "stockage": "azure-blob" if account_name() else "local"}
+
+
+def _unavailable(h: int, reason: str, now: datetime) -> dict:
+    return {"horizon_h": h, "etat": fr.PREDICTION_UNAVAILABLE, "probabilite": None, "seuil_alerte": None,
+            "niveau": "inconnue", "alerte": None, "version": None, "avertissements": [reason],
+            "fraicheur": {"emise_utc": None, "age_donnees_h": None,
+                          "evaluee_utc": now.isoformat().replace("+00:00", "Z")}}
+
+
+def forecasts(now: datetime | None = None) -> list[dict]:
+    """Un bloc par horizon, état recalculé MAINTENANT : une prévision qui vieillit se dégrade toute seule."""
+    now = now or datetime.now(UTC)
+    raw = site_file("forecast.json")
+    if raw is None:
+        return [_unavailable(h, "prévision pas encore calculée (tâche transform)", now) for h in HORIZONS]
+    blocks = {b.get("horizon_h"): b for b in json.loads(raw).get("activite", {}).get("horizons", [])}
+    out = []
+    for h in HORIZONS:
+        b = blocks.get(h)
+        if b is None or "entrees" not in b:
+            out.append(_unavailable(h, f"horizon {h} h absent de forecast.json (ancien format ou non calculé)", now))
+            continue
+        b = with_state(h, now, b)
+        out.append({k: b[k] for k in ("horizon_h", "etat", "probabilite", "seuil_alerte", "niveau", "alerte",
+                                      "version", "fraicheur", "avertissements")})
+    return out
+
+
+@app.get("/api/previsions")
+def previsions():
+    return forecasts()
+
+
+@app.get("/api/previsions/{horizon_h}")
+def prevision(horizon_h: int):
+    if horizon_h not in HORIZONS:
+        raise HTTPException(404, f"horizon {horizon_h} h inconnu (choix : {list(HORIZONS)})")
+    return next(b for b in forecasts() if b["horizon_h"] == horizon_h)
 
 
 @app.get("/api/models")

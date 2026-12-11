@@ -58,6 +58,9 @@ h1 span { color: var(--accent); }
 .chip.forte { background: var(--vert-soft); color: var(--vert); }
 .chip.possible { background: var(--orange-soft); color: var(--orange); }
 .chip.faible { background: var(--rouge-soft); color: var(--rouge); }
+.chip.inconnue { background: var(--night); color: var(--ink); }
+.etat { font-size: .78rem; color: var(--muted, var(--ink)); opacity: .85; }
+.etat.alerte { color: var(--orange); opacity: 1; font-weight: 600; }
 
 /* choix du lieu */
 .places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -172,9 +175,11 @@ footer { color: var(--muted); font-size: .78rem; border-top: 1px solid var(--lin
 const ZONES = { tromso: "Europe/Oslo", kiruna: "Europe/Stockholm", rovaniemi: "Europe/Helsinki" };
 const COLOR_TXT = { vert: "Conditions favorables", orange: "Conditions incertaines", rouge: "Conditions défavorables" };
 const SKY_TXT = { degage: "Dégagé", partiel: "Partiellement nuageux", couvert: "Couvert", inconnu: "Prévision indisponible" };
-const LEVEL_TXT = { forte: "Activité forte", possible: "Activité possible", faible: "Activité faible" };
+const LEVEL_TXT = { forte: "Activité forte", possible: "Activité possible", faible: "Activité faible", inconnue: "Activité inconnue" };
+const STATE_TXT = { DATA_OK: "Données à jour", DATA_INCOMPLETE: "Données incomplètes", DATA_STALE: "Données en retard",
+  PREDICTION_UNAVAILABLE: "Prévision indisponible" };
 let DATA = null, current = null, selHour = 0, SPAN = 24;
-const hzOf = h => DATA.activite.horizons.find(a => a.horizon_h === h.horizon_h) || DATA.activite.horizons[0];
+const hzOf = h => DATA.activite.horizons.find(a => a.horizon_h === h.horizon_h && a.probabilite != null) || null;
 
 const pct = v => v == null ? "–" : Math.round(v) + " %";
 const fmtHour = (iso, tz) => new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", timeZone: tz }).format(new Date(iso));
@@ -189,6 +194,7 @@ function reasons(h, level = h.activite) {
   if (h.ciel === "couvert") r.push("ciel couvert");
   if (h.ciel === "partiel") r.push("ciel partiellement nuageux");
   if (level === "possible") r.push("activité seulement possible");
+  if (level === "inconnue") r.push("activité inconnue (prévision indisponible)");
   if (h.ciel === "inconnu") r.push("pas de prévision météo");
   return r;
 }
@@ -196,11 +202,18 @@ function reasons(h, level = h.activite) {
 function renderActivity() {
   const a = DATA.activite, box = document.getElementById("horizons"); box.innerHTML = "";
   a.horizons.forEach(z => {
-    const p = z.probabilite * 100, d = el("div", "hz");
-    d.innerHTML = `<div class="label">Dans les ${z.horizon_h} h</div>
-      <div class="big num">${p < 1 ? "< 1" : Math.round(p)} %</div>
-      <div><span class="chip ${z.niveau}">${LEVEL_TXT[z.niveau]}</span></div>
-      <div class="gauge" aria-hidden="true"><i style="width:${Math.min(100, p)}%"></i><b style="left:${z.seuil_alerte * 100}%"></b></div>`;
+    const d = el("div", "hz"), etat = z.etat || "DATA_OK", warn = (z.avertissements || []).join(" · ");
+    const stateLine = `<div class="etat${etat === "DATA_OK" ? "" : " alerte"}" title="${warn}">${STATE_TXT[etat] || etat}${warn ? " : " + warn : ""}</div>`;
+    if (z.probabilite == null) {
+      d.innerHTML = `<div class="label">Dans les ${z.horizon_h} h</div><div class="big num">–</div>
+        <div><span class="chip inconnue">${LEVEL_TXT.inconnue}</span></div>${stateLine}`;
+    } else {
+      const p = z.probabilite * 100;
+      d.innerHTML = `<div class="label">Dans les ${z.horizon_h} h</div>
+        <div class="big num">${p < 1 ? "< 1" : Math.round(p)} %</div>
+        <div><span class="chip ${z.niveau}">${LEVEL_TXT[z.niveau]}</span></div>
+        <div class="gauge" aria-hidden="true"><i style="width:${Math.min(100, p)}%"></i><b style="left:${z.seuil_alerte * 100}%"></b></div>${stateLine}`;
+    }
     box.append(d);
   });
   document.getElementById("kpNow").textContent = a.kp_actuel ?? "–";
@@ -273,12 +286,12 @@ function renderGrid() {
 function renderDetail() {
   const l = current, h = l.heures[selHour], tz = ZONES[l.code] || "UTC", a = hzOf(h);
   const d = document.getElementById("detail"); d.innerHTML = "";
-  const okAct = h.activite === "forte" ? "vert" : h.activite === "possible" ? "orange" : "rouge";
+  const okAct = h.activite === "forte" ? "vert" : (h.activite === "possible" || h.activite === "inconnue") ? "orange" : "rouge";
   const okDark = h.ciel_noir ? "vert" : "rouge";
   const okSky = { degage: "vert", partiel: "orange", couvert: "rouge", inconnu: "orange" }[h.ciel];
   const phase = { day: "jour", civil: "crépuscule civil", nautical: "crépuscule nautique", astronomical: "crépuscule astronomique", night: "nuit noire" }[h.phase] || "–";
   const cards = [
-    ["Activité aurorale", okAct, LEVEL_TXT[h.activite], `Modèle ${a.horizon_h} h : ${Math.round(a.probabilite * 100)} % de chances de Kp ≥ 4 (seuil d'alerte ${Math.round(a.seuil_alerte * 100)} %)` + (h.kp_noaa != null ? ` · Kp prévu par la NOAA : ${h.kp_noaa.toFixed(1)}` : "")],
+    ["Activité aurorale", okAct, LEVEL_TXT[h.activite], (a ? `Modèle ${a.horizon_h} h : ${Math.round(a.probabilite * 100)} % de chances de Kp ≥ 4 (seuil d'alerte ${Math.round(a.seuil_alerte * 100)} %)` : "Aucun modèle disponible pour cette heure") + (h.kp_noaa != null ? ` · Kp prévu par la NOAA : ${h.kp_noaa.toFixed(1)}` : "")],
     ["Ciel noir", okDark, h.ciel_noir ? "Oui" : "Non", `Soleil à ${h.soleil_deg ?? "–"}° (${phase}) ; il faut −12° ou moins`],
     ["Météo", okSky, SKY_TXT[h.ciel], `Nuages ${pct(h.nuages_pct)} dont bas ${pct(h.nuages_bas_pct)} · brouillard ${pct(h.brouillard_pct)}`],
   ];

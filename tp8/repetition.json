@@ -1,0 +1,312 @@
+{
+ "entrainement": {
+  "6": {
+   "algorithme": "foret_aleatoire",
+   "seuil": 0.31,
+   "seuil_origine": "fige_config",
+   "derive_recente": {
+    "jours": 90,
+    "debut": "2026-09-08T21:00:00+00:00",
+    "fin": "2026-12-07T21:00:00+00:00",
+    "n": 689,
+    "p_moyenne": 0.0682,
+    "taux_observe": 0.0697,
+    "ecart": -0.0015,
+    "seuil_alerte_ecart": 0.05,
+    "alerte": false
+   }
+  },
+  "24": {
+   "algorithme": "foret_aleatoire",
+   "seuil": 0.26,
+   "seuil_origine": "fige_config",
+   "derive_recente": {
+    "jours": 90,
+    "debut": "2026-09-08T06:00:00+00:00",
+    "fin": "2026-12-07T06:00:00+00:00",
+    "n": 683,
+    "p_moyenne": 0.1877,
+    "taux_observe": 0.2035,
+    "ecart": -0.0158,
+    "seuil_alerte_ecart": 0.05,
+    "alerte": false
+   }
+  },
+  "48": {
+   "algorithme": "foret_aleatoire",
+   "seuil": 0.3,
+   "seuil_origine": "fige_config",
+   "derive_recente": {
+    "jours": 90,
+    "debut": "2026-09-07T06:00:00+00:00",
+    "fin": "2026-12-06T06:00:00+00:00",
+    "n": 675,
+    "p_moyenne": 0.3232,
+    "taux_observe": 0.3363,
+    "ecart": -0.0131,
+    "seuil_alerte_ecart": 0.05,
+    "alerte": false
+   }
+  }
+ },
+ "scenarios": {
+  "1. nominal (dernière tranche réelle, lue 1 h après émission)": {
+   "6": {
+    "etat": "DATA_OK",
+    "probabilite": 0.0099,
+    "niveau": "faible",
+    "avertissements": [
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "24": {
+    "etat": "DATA_OK",
+    "probabilite": 0.0516,
+    "niveau": "faible",
+    "avertissements": [
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "48": {
+    "etat": "DATA_OK",
+    "probabilite": 0.1461,
+    "niveau": "faible",
+    "avertissements": [
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   }
+  },
+  "2. collecte arrêtée depuis 8 h": {
+   "6": {
+    "etat": "PREDICTION_UNAVAILABLE",
+    "probabilite": null,
+    "niveau": "inconnue",
+    "avertissements": [
+     "données vieilles de 8.0 h : la fenêtre prévue (6 h) est écoulée",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "24": {
+    "etat": "DATA_STALE",
+    "probabilite": 0.0516,
+    "niveau": "faible",
+    "avertissements": [
+     "dernière tranche de Kp émise il y a 8.0 h (attendu : moins de 4 h)",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "48": {
+    "etat": "DATA_STALE",
+    "probabilite": 0.1461,
+    "niveau": "faible",
+    "avertissements": [
+     "dernière tranche de Kp émise il y a 8.0 h (attendu : moins de 4 h)",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   }
+  },
+  "3. collecte arrêtée depuis 30 h": {
+   "6": {
+    "etat": "PREDICTION_UNAVAILABLE",
+    "probabilite": null,
+    "niveau": "inconnue",
+    "avertissements": [
+     "données vieilles de 30.0 h : la fenêtre prévue (6 h) est écoulée",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "24": {
+    "etat": "PREDICTION_UNAVAILABLE",
+    "probabilite": null,
+    "niveau": "inconnue",
+    "avertissements": [
+     "données vieilles de 30.0 h : la fenêtre prévue (24 h) est écoulée",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "48": {
+    "etat": "DATA_STALE",
+    "probabilite": 0.1461,
+    "niveau": "faible",
+    "avertissements": [
+     "dernière tranche de Kp émise il y a 30.0 h (attendu : moins de 4 h)",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   }
+  },
+  "4. vent solaire absent (coupure RTSW)": {
+   "6": {
+    "etat": "DATA_INCOMPLETE",
+    "probabilite": 0.0062,
+    "niveau": "faible",
+    "avertissements": [
+     "5 variable(s) absente(s), remplacée(s) par la médiane : bz_mean_3h, bz_min_6h, bt_mean_3h, speed_mean_6h, density_mean_6h",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "24": {
+    "etat": "DATA_INCOMPLETE",
+    "probabilite": 0.069,
+    "niveau": "faible",
+    "avertissements": [
+     "5 variable(s) absente(s), remplacée(s) par la médiane : bz_mean_3h, bz_min_6h, bt_mean_3h, speed_mean_6h, density_mean_6h",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "48": {
+    "etat": "DATA_INCOMPLETE",
+    "probabilite": 0.2045,
+    "niveau": "possible",
+    "avertissements": [
+     "5 variable(s) absente(s), remplacée(s) par la médiane : bz_mean_3h, bz_min_6h, bt_mean_3h, speed_mean_6h, density_mean_6h",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   }
+  },
+  "5. Kp absent": {
+   "6": {
+    "etat": "PREDICTION_UNAVAILABLE",
+    "probabilite": null,
+    "niveau": "inconnue",
+    "avertissements": [
+     "variable indispensable absente : kp",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "24": {
+    "etat": "PREDICTION_UNAVAILABLE",
+    "probabilite": null,
+    "niveau": "inconnue",
+    "avertissements": [
+     "variable indispensable absente : kp",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "48": {
+    "etat": "PREDICTION_UNAVAILABLE",
+    "probabilite": null,
+    "niveau": "inconnue",
+    "avertissements": [
+     "variable indispensable absente : kp",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   }
+  },
+  "6. modèle 24 h absent": {
+   "6": {
+    "etat": "DATA_OK",
+    "probabilite": 0.0099,
+    "niveau": "faible",
+    "avertissements": [
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "24": {
+    "etat": "PREDICTION_UNAVAILABLE",
+    "probabilite": null,
+    "niveau": "inconnue",
+    "avertissements": [
+     "modèle 24 h indisponible : fichier du modèle absent",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "48": {
+    "etat": "DATA_OK",
+    "probabilite": 0.1461,
+    "niveau": "faible",
+    "avertissements": [
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   }
+  },
+  "7. fichier du modèle 48 h corrompu": {
+   "6": {
+    "etat": "DATA_OK",
+    "probabilite": 0.0099,
+    "niveau": "faible",
+    "avertissements": [
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "24": {
+    "etat": "DATA_OK",
+    "probabilite": 0.0516,
+    "niveau": "faible",
+    "avertissements": [
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "48": {
+    "etat": "PREDICTION_UNAVAILABLE",
+    "probabilite": null,
+    "niveau": "inconnue",
+    "avertissements": [
+     "modèle 48 h indisponible : KeyError : 102",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   }
+  },
+  "8. aucun modèle": {
+   "6": {
+    "etat": "PREDICTION_UNAVAILABLE",
+    "probabilite": null,
+    "niveau": "inconnue",
+    "avertissements": [
+     "modèle 6 h indisponible : dossier models vide",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "24": {
+    "etat": "PREDICTION_UNAVAILABLE",
+    "probabilite": null,
+    "niveau": "inconnue",
+    "avertissements": [
+     "modèle 24 h indisponible : dossier models vide",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   },
+   "48": {
+    "etat": "PREDICTION_UNAVAILABLE",
+    "probabilite": null,
+    "niveau": "inconnue",
+    "avertissements": [
+     "modèle 48 h indisponible : dossier models vide",
+     "f107 absent (variable lente, effet faible ; collecte GFZ à la main)"
+    ]
+   }
+  }
+ },
+ "api_relecture": {
+  "+0 h": {
+   "6": "DATA_OK",
+   "24": "DATA_OK",
+   "48": "DATA_OK"
+  },
+  "+5 h": {
+   "6": "PREDICTION_UNAVAILABLE",
+   "24": "DATA_STALE",
+   "48": "DATA_STALE"
+  },
+  "+8 h": {
+   "6": "PREDICTION_UNAVAILABLE",
+   "24": "DATA_STALE",
+   "48": "DATA_STALE"
+  },
+  "+30 h": {
+   "6": "PREDICTION_UNAVAILABLE",
+   "24": "PREDICTION_UNAVAILABLE",
+   "48": "DATA_STALE"
+  },
+  "+50 h": {
+   "6": "PREDICTION_UNAVAILABLE",
+   "24": "PREDICTION_UNAVAILABLE",
+   "48": "PREDICTION_UNAVAILABLE"
+  }
+ },
+ "etats_possibles": [
+  "DATA_OK",
+  "DATA_INCOMPLETE",
+  "DATA_STALE",
+  "PREDICTION_UNAVAILABLE"
+ ]
+}

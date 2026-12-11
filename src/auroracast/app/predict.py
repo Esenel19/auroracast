@@ -15,12 +15,18 @@ Pour chaque lieu et chaque heure, trois conditions doivent être réunies :
   rouge  = activité faible OU pas noir  OU couvert          conditions défavorables
   orange = tous les autres cas                              conditions incertaines
 
-Écrit forecast.json, lu par la page web/index.html.
+Chaque horizon porte un état de fraîcheur (DATA_OK, DATA_INCOMPLETE, DATA_STALE,
+PREDICTION_UNAVAILABLE, voir freshness.py), sa version de modèle et ses avertissements. Un modèle
+absent ou illisible rend SON horizon indisponible sans bloquer les autres ; les heures qu'il
+couvrait prennent l'horizon disponible le plus proche, ou une activité « inconnue » (jamais verte).
+
+Écrit forecast.json, lu par la page web/index.html et par l'API (/api/previsions).
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from datetime import UTC, datetime, timedelta
@@ -29,6 +35,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
+from auroracast.app import freshness as fr
 from auroracast.model.train import (
     FEATURES,
     HORIZONS,
@@ -74,10 +81,15 @@ def color(act: str, dark: bool, sky_state: str) -> str:
 COLOR_RANK = {"rouge": 0, "orange": 1, "vert": 2}
 
 
-def horizon_for(hour_ahead: int, available) -> int:
-    """Plus court horizon disponible qui couvre l'heure (0 = l'heure en cours)."""
+def horizon_for(hour_ahead: int, available) -> int | None:
+    """Plus court horizon disponible qui couvre l'heure (0 = l'heure en cours) ; None si aucun."""
+    if not available:
+        return None
     covering = [h for h in sorted(available) if hour_ahead < h]
     return covering[0] if covering else max(available)
+
+
+UNKNOWN_ACTIVITY = {"horizon_h": None, "niveau": "inconnue"}
 
 
 # ------------------------------------------------------------------------- données
@@ -116,18 +128,63 @@ def _num(v, nd=1):
     return None if v is None or pd.isna(v) else round(float(v), nd)
 
 
-def build_forecast(inputs: dict, bundles: dict, now: datetime, metrics: dict | None = None) -> dict:
-    """bundles : {horizon_h: {"model", "threshold"}} (au moins un horizon)."""
+def _utc(ts) -> str:
+    return pd.Timestamp(ts).tz_convert("UTC").isoformat().replace("+00:00", "Z")
+
+
+def horizon_block(h: int, now: datetime, x: pd.DataFrame | None, emitted, bundle: dict | None,
+                  info: dict | None = None, load_error: str | None = None) -> dict:
+    """Prévision d'UN horizon avec son état ; une erreur ici n'atteint jamais les autres horizons."""
+    info = info or {}
+    p, error = None, load_error
+    if bundle is not None and x is not None:
+        try:
+            p = float(bundle["model"].predict_proba(x)[0, 1])
+            if not 0 <= p <= 1:
+                raise ValueError(f"probabilité hors de [0, 1] : {p}")
+        except Exception as e:  # noqa: BLE001 — voulu : toute panne d'un modèle reste confinée à son horizon (INC-014)
+            p, error = None, f"{type(e).__name__} : {e}"
+    absent = [] if x is None else fr.missing(x.iloc[0].to_dict())
+    entrees = {"tranche_emise_utc": None if emitted is None else _utc(emitted), "variables_absentes": absent,
+               "modele_disponible": p is not None, "erreur_modele": error,
+               "modele_entraine_utc": info.get("entraine_utc"), "derive": info.get("derive")}
+    return with_state(h, now, {
+        "horizon_h": h, "probabilite_brute": None if p is None else round(p, 4),
+        "seuil_alerte": None if bundle is None else float(bundle["threshold"]),
+        "version": {"entraine_utc": info.get("entraine_utc"), "sha256_modele": info.get("sha256"),
+                    "algorithme": info.get("algorithme")},
+        "entrees": entrees})
+
+
+def with_state(h: int, now: datetime, block: dict) -> dict:
+    """(Re)calcule l'état à l'instant `now` : appelé à la génération, puis à chaque lecture par l'API."""
+    e = block["entrees"]
+    emitted = pd.Timestamp(e["tranche_emise_utc"]).to_pydatetime() if e["tranche_emise_utc"] else None
+    trained = pd.Timestamp(e["modele_entraine_utc"]).to_pydatetime() if e.get("modele_entraine_utc") else None
+    st = fr.assess(h, now, emitted, e["variables_absentes"], e["modele_disponible"], e.get("erreur_modele"),
+                   trained, e.get("derive"))
+    served = st["etat"] != fr.PREDICTION_UNAVAILABLE
+    p, t = block["probabilite_brute"], block["seuil_alerte"]
+    return {**block, "etat": st["etat"], "avertissements": st["avertissements"],
+            "probabilite": p if served else None,
+            "niveau": activity(p, t) if served else "inconnue",
+            "alerte": (p >= t) if served else None,
+            "fraicheur": {"emise_utc": e["tranche_emise_utc"], "age_donnees_h": st["age_donnees_h"],
+                          "evaluee_utc": _utc(now)}}
+
+
+def build_forecast(inputs: dict, bundles: dict, now: datetime, metrics: dict | None = None,
+                   model_info: dict | None = None, load_errors: dict | None = None) -> dict:
+    """bundles : {horizon_h: {"model", "threshold"}}, éventuellement partiel ou vide."""
     latest = inputs["latest"]
-    if latest.empty:
-        raise ValueError("aucune tranche de Kp connue avant cette date")
-    row = latest.iloc[[0]]
-    x = row[FEATURES].apply(pd.to_numeric, errors="coerce").astype(float)
-    acts = {}
-    for h, b in sorted(bundles.items()):
-        p = float(b["model"].predict_proba(x)[0, 1])
-        acts[h] = {"horizon_h": h, "probabilite": round(p, 4), "seuil_alerte": float(b["threshold"]),
-                   "niveau": activity(p, float(b["threshold"]))}
+    model_info, load_errors = model_info or {}, load_errors or {}
+    row = None if latest.empty else latest.iloc[[0]]
+    x = None if row is None else row[FEATURES].apply(pd.to_numeric, errors="coerce").astype(float)
+    emitted = None if row is None else pd.Timestamp(row["time_utc"].iloc[0]) + pd.Timedelta(hours=3)
+    blocks = [horizon_block(h, now, x, emitted, bundles.get(h), model_info.get(h),
+                            load_errors.get(h, None if h in bundles else "fichier du modèle absent"))
+              for h in HORIZONS]
+    acts = {b["horizon_h"]: b for b in blocks if b["probabilite"] is not None}
 
     kp_fc = inputs["kp_fc"].copy()
     kp_fc["time_utc"] = pd.to_datetime(kp_fc["time_utc"], utc=True)
@@ -141,7 +198,8 @@ def build_forecast(inputs: dict, bundles: dict, now: datetime, metrics: dict | N
         a, w = a.set_index("time_utc"), w.set_index("time_utc")
         rows = []
         for i, h in enumerate(hours):
-            act = acts[horizon_for(i, acts)]
+            hz = horizon_for(i, acts)
+            act = acts[hz] if hz is not None else UNKNOWN_ACTIVITY
             ar = a.loc[h] if h in a.index else None
             wr = w.loc[h] if h in w.index else None
             sun = None if ar is None else float(ar["sun_alt_deg"])
@@ -179,13 +237,15 @@ def build_forecast(inputs: dict, bundles: dict, now: datetime, metrics: dict | N
             **summary["24h"], "resume": summary, "meteo_emise_utc": issued, "heures": rows,
         })
 
-    t = pd.Timestamp(row["time_utc"].iloc[0])
+    def val(col, nd):
+        return None if row is None else _num(row[col].iloc[0], nd)
+
     return {
         "genere_utc": now.isoformat().replace("+00:00", "Z"),
-        "activite": {"horizons": list(acts.values()),
-                     "kp_actuel": _num(row["kp"].iloc[0], 2), "kp_max_24h": _num(row["kp_max_24h"].iloc[0], 2),
-                     "bz_nt": _num(row["bz_mean_3h"].iloc[0]), "vitesse_kms": _num(row["speed_mean_6h"].iloc[0], 0),
-                     "tranche_kp_utc": t.tz_convert("UTC").isoformat().replace("+00:00", "Z")},
+        "activite": {"horizons": blocks,
+                     "kp_actuel": val("kp", 2), "kp_max_24h": val("kp_max_24h", 2),
+                     "bz_nt": val("bz_mean_3h", 1), "vitesse_kms": val("speed_mean_6h", 0),
+                     "tranche_kp_utc": None if row is None else _utc(row["time_utc"].iloc[0])},
         "regles": {"ciel_noir_soleil_deg": DARK_SUN_ALT, "degage_max_pct": CLEAR_MAX,
                    "couvert_min_pct": COVERED_MIN, "brouillard_couvert_pct": FOG_COVERED},
         "modele": metrics or {},
@@ -211,27 +271,40 @@ def main(argv: list[str] | None = None) -> int:
     now = now.to_pydatetime()
 
     models = Path(args.models)
-    bundles = {h: joblib.load(models / model_file(h)) for h in HORIZONS if (models / model_file(h)).exists()}
-    if not bundles:
-        parser.error(f"aucun modèle dans {models}")
-    metrics = {}
-    for h in bundles:
-        f = models / f"metrics_{h}h.json"
-        if f.exists():
-            m = json.loads(f.read_text(encoding="utf-8"))
+    bundles, load_errors, info, metrics = {}, {}, {}, {}
+    for h in HORIZONS:                                   # un fichier illisible ne bloque pas les autres
+        f = models / model_file(h)
+        if not f.exists():
+            continue
+        try:
+            bundles[h] = joblib.load(f)
+        except Exception as e:  # noqa: BLE001 — fichier illisible (version de scikit-learn, INC-014) : horizon seul
+            load_errors[h] = f"{type(e).__name__} : {e}"
+            continue
+        info[h] = {"sha256": hashlib.sha256(f.read_bytes()).hexdigest()[:16]}
+        mf = models / f"metrics_{h}h.json"
+        if mf.exists():
+            m = json.loads(mf.read_text(encoding="utf-8"))
             t = m["modele"]["test"]
+            info[h].update({"entraine_utc": m.get("entraine_le"), "derive": m.get("derive_recente"),
+                            "algorithme": m.get("reglage", {}).get("algorithme")})
             metrics[f"{h}h"] = {"entraine_utc": m.get("entraine_le"), "roc_auc_test": t["roc_auc"],
                                 "precision_test": t["precision"], "rappel_test": t["rappel"]}
-    data = build_forecast(read_inputs(url, now), bundles, now, metrics)
+    data = build_forecast(read_inputs(url, now), bundles, now, metrics, info, load_errors)
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "forecast.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     for a in data["activite"]["horizons"]:
-        print(f"Probabilité Kp >= 4 dans les {a['horizon_h']:2} h : {a['probabilite']:.0%} ({a['niveau']})")
+        p = "—" if a["probabilite"] is None else f"{a['probabilite']:.0%}"
+        print(f"Probabilité Kp >= 4 dans les {a['horizon_h']:2} h : {p} ({a['niveau']}, {a['etat']})"
+              + "".join(f"\n    ! {w}" for w in a["avertissements"]))
     for loc in data["lieux"]:
         print(f"  {loc['nom']:10} {loc['couleur']:7} heures noires {loc['heures_noires']:2}  "
               f"vertes {loc['heures_vertes']:2}  orange {loc['heures_orange']:2}")
+    if not any(a["probabilite"] is not None for a in data["activite"]["horizons"]):
+        print("Aucun horizon disponible : forecast.json écrit en mode dégradé (activité inconnue).")
+        return 1
     return 0
 
 

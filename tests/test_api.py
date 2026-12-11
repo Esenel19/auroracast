@@ -52,7 +52,9 @@ def test_pages_and_data(client):
 
 def test_health_and_models(client):
     h = client.get("/api/health").json()
-    assert h["statut"] == "ok" and h["modeles_horizons_h"] == [24] and h["stockage"] == "local"
+    # forecast.json du fixture : ancien format sans horizons → état dégradé, jamais « ok » par défaut
+    assert h["statut"] == "degrade" and h["modeles_horizons_h"] == [24] and h["stockage"] == "local"
+    assert set(h["etats"].values()) == {"PREDICTION_UNAVAILABLE"}
     assert h["prevision_age_h"] > 0
     m = client.get("/api/models").json()
     assert m[0]["horizon_h"] == 24 and m[0]["seuil_alerte"] == 0.3 and m[0]["test"]["roc_auc"] == 0.88

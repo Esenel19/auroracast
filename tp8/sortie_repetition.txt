@@ -1,0 +1,48 @@
+6 {'algorithme': 'foret_aleatoire', 'seuil': 0.31, 'seuil_origine': 'fige_config', 'derive_recente': {'jours': 90, 'debut': '2026-09-08T21:00:00+00:00', 'fin': '2026-12-07T21:00:00+00:00', 'n': 689, 'p_moyenne': 0.0682, 'taux_observe': 0.0697, 'ecart': -0.0015, 'seuil_alerte_ecart': 0.05, 'alerte': False}}
+24 {'algorithme': 'foret_aleatoire', 'seuil': 0.26, 'seuil_origine': 'fige_config', 'derive_recente': {'jours': 90, 'debut': '2026-09-08T06:00:00+00:00', 'fin': '2026-12-07T06:00:00+00:00', 'n': 683, 'p_moyenne': 0.1877, 'taux_observe': 0.2035, 'ecart': -0.0158, 'seuil_alerte_ecart': 0.05, 'alerte': False}}
+48 {'algorithme': 'foret_aleatoire', 'seuil': 0.3, 'seuil_origine': 'fige_config', 'derive_recente': {'jours': 90, 'debut': '2026-09-07T06:00:00+00:00', 'fin': '2026-12-06T06:00:00+00:00', 'n': 675, 'p_moyenne': 0.3232, 'taux_observe': 0.3363, 'ecart': -0.0131, 'seuil_alerte_ecart': 0.05, 'alerte': False}}
+
+== 1. nominal (dernière tranche réelle, lue 1 h après émission)
+   6 h  DATA_OK                 p = 0.01  faible    f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  24 h  DATA_OK                 p = 0.05  faible    f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  48 h  DATA_OK                 p = 0.15  faible    f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+
+== 2. collecte arrêtée depuis 8 h
+   6 h  PREDICTION_UNAVAILABLE  p = —     inconnue  données vieilles de 8.0 h : la fenêtre prévue (6 h) est écoulée | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  24 h  DATA_STALE              p = 0.05  faible    dernière tranche de Kp émise il y a 8.0 h (attendu : moins de 4 h) | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  48 h  DATA_STALE              p = 0.15  faible    dernière tranche de Kp émise il y a 8.0 h (attendu : moins de 4 h) | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+
+== 3. collecte arrêtée depuis 30 h
+   6 h  PREDICTION_UNAVAILABLE  p = —     inconnue  données vieilles de 30.0 h : la fenêtre prévue (6 h) est écoulée | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  24 h  PREDICTION_UNAVAILABLE  p = —     inconnue  données vieilles de 30.0 h : la fenêtre prévue (24 h) est écoulée | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  48 h  DATA_STALE              p = 0.15  faible    dernière tranche de Kp émise il y a 30.0 h (attendu : moins de 4 h) | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+
+== 4. vent solaire absent (coupure RTSW)
+   6 h  DATA_INCOMPLETE         p = 0.01  faible    5 variable(s) absente(s), remplacée(s) par la médiane : bz_mean_3h, bz_min_6h, bt_mean_3h, speed_mean_6h, density_mean_6h | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  24 h  DATA_INCOMPLETE         p = 0.07  faible    5 variable(s) absente(s), remplacée(s) par la médiane : bz_mean_3h, bz_min_6h, bt_mean_3h, speed_mean_6h, density_mean_6h | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  48 h  DATA_INCOMPLETE         p = 0.20  possible  5 variable(s) absente(s), remplacée(s) par la médiane : bz_mean_3h, bz_min_6h, bt_mean_3h, speed_mean_6h, density_mean_6h | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+
+== 5. Kp absent
+   6 h  PREDICTION_UNAVAILABLE  p = —     inconnue  variable indispensable absente : kp | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  24 h  PREDICTION_UNAVAILABLE  p = —     inconnue  variable indispensable absente : kp | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  48 h  PREDICTION_UNAVAILABLE  p = —     inconnue  variable indispensable absente : kp | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+
+== 6. modèle 24 h absent
+   6 h  DATA_OK                 p = 0.01  faible    f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  24 h  PREDICTION_UNAVAILABLE  p = —     inconnue  modèle 24 h indisponible : fichier du modèle absent | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  48 h  DATA_OK                 p = 0.15  faible    f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+
+== 7. fichier du modèle 48 h corrompu
+   6 h  DATA_OK                 p = 0.01  faible    f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  24 h  DATA_OK                 p = 0.05  faible    f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  48 h  PREDICTION_UNAVAILABLE  p = —     inconnue  modèle 48 h indisponible : KeyError : 102 | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+
+== 8. aucun modèle
+   6 h  PREDICTION_UNAVAILABLE  p = —     inconnue  modèle 6 h indisponible : dossier models vide | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  24 h  PREDICTION_UNAVAILABLE  p = —     inconnue  modèle 24 h indisponible : dossier models vide | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+  48 h  PREDICTION_UNAVAILABLE  p = —     inconnue  modèle 48 h indisponible : dossier models vide | f107 absent (variable lente, effet faible ; collecte GFZ à la main)
+API relue  0 h plus tard : 6 h DATA_OK, 24 h DATA_OK, 48 h DATA_OK
+API relue  5 h plus tard : 6 h PREDICTION_UNAVAILABLE, 24 h DATA_STALE, 48 h DATA_STALE
+API relue  8 h plus tard : 6 h PREDICTION_UNAVAILABLE, 24 h DATA_STALE, 48 h DATA_STALE
+API relue 30 h plus tard : 6 h PREDICTION_UNAVAILABLE, 24 h PREDICTION_UNAVAILABLE, 48 h DATA_STALE
+API relue 50 h plus tard : 6 h PREDICTION_UNAVAILABLE, 24 h PREDICTION_UNAVAILABLE, 48 h PREDICTION_UNAVAILABLE

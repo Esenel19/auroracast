@@ -233,6 +233,33 @@ def best_threshold(y: np.ndarray, proba: np.ndarray) -> float:
     return float(max(grid, key=lambda t: metrics(y, proba, t)["f1"]))
 
 
+# ------------------------------------------------------------------------- dérive (étapes 16 et 18)
+DRIFT_DAYS = 90
+DRIFT_ALERT = 0.05      # écart absolu toléré entre probabilité moyenne annoncée et fréquence observée
+
+
+def recent_drift(df: pd.DataFrame, horizon: int, cfg: dict, days: int = DRIFT_DAYS) -> dict | None:
+    """Les `days` derniers jours de cibles connues, prédits par un modèle appris AVANT eux (zone
+    d'exclusion de H heures) : probabilité moyenne annoncée contre fréquence observée. Un calibrateur
+    figé ne corrige pas une dérive (étape 16) : on la signale."""
+    tgt = target(horizon)
+    data = known(df, tgt)
+    if data.empty:
+        return None
+    start = data.index.max() - pd.Timedelta(days=days)
+    before = data[data.index < start - pd.Timedelta(hours=horizon)]
+    window = data[data.index >= start]
+    if len(window) < 30 or before[tgt].nunique() < 2:
+        return None
+    model = build_model(config=cfg).fit(before[FEATURES], before[tgt])
+    p = model.predict_proba(window[FEATURES])[:, 1]
+    rate = float(window[tgt].mean())
+    gap = float(p.mean()) - rate
+    return {"jours": days, "debut": window.index.min().isoformat(), "fin": window.index.max().isoformat(),
+            "n": len(window), "p_moyenne": round(float(p.mean()), 4), "taux_observe": round(rate, 4),
+            "ecart": round(gap, 4), "seuil_alerte_ecart": DRIFT_ALERT, "alerte": abs(gap) > DRIFT_ALERT}
+
+
 # ------------------------------------------------------------------------- entraînement
 def train(df: pd.DataFrame, horizon: int = 24) -> tuple[Pipeline, dict]:
     """Évalue le modèle pour un horizon, puis renvoie le modèle de production (toutes données)."""
@@ -272,6 +299,7 @@ def train(df: pd.DataFrame, horizon: int = 24) -> tuple[Pipeline, dict]:
     everything = known(df, tgt)
     production = build_model(config=cfg).fit(everything[FEATURES], everything[tgt])
     results["production"] = {"n": len(everything), "jusqu_au": everything.index.max().isoformat()}
+    results["derive_recente"] = recent_drift(df, horizon, cfg)
     results["variables"] = list(cfg["features"])
     results["reglage"] = {k: v for k, v in cfg.items() if k != "features"}
     return production, results
