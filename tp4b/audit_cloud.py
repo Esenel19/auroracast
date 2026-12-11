@@ -47,7 +47,7 @@ NE_PROUVE_PAS = {
     "convergence": "que le minimum atteint est le meilleur modèle possible",
     "test_untouched": "que le test n'a jamais été regardé hors de ce script",
     "beats_frequency_reference": "que le modèle bat une référence exigeante (persistance du Kp)",
-    "business_rules": "que toutes les erreurs possibles sont couvertes (3 règles seulement)",
+    "business_rules": "que toutes les erreurs possibles sont couvertes (4 règles seulement)",
 }
 
 
@@ -67,11 +67,16 @@ def _provenance(args):
     return args.provenance or str(Path(args.input).with_name(tc.PROVENANCE_NAME))
 
 
+def child_env():
+    """Processus fils en UTF-8 (sous Windows, la console n'est pas en UTF-8 par défaut)."""
+    return {**os.environ, "PYTHONIOENCODING": "utf-8"}
+
+
 def run_train(csv_path, out, provenance, *extra):
     """Lance l'entraînement dans un processus fils ; son code retour est distinct de celui de l'audit."""
     return subprocess.run([sys.executable, str(TRAIN), str(csv_path), "--provenance", str(provenance),
                            "--out", str(out), *extra], check=False, capture_output=True, text=True, encoding="utf-8",
-                          errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+                          errors="replace", env=child_env())
 
 
 def normalized_metrics(path):
@@ -91,7 +96,7 @@ def audit(args):
     test = datetime.fromisoformat(m["test_date"] + "T00:00:00+00:00")
     try:
         tc.check_rules(args.input, tc.extraction_time(_provenance(args)))
-        rules, rules_msg = True, "R1, R2 et R3 respectées"
+        rules, rules_msg = True, "R1 à R4 respectées"
     except (tc.BusinessRuleError, ValueError, KeyError) as e:
         rules, rules_msg = False, str(e)
     checks = {

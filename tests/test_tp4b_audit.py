@@ -1,6 +1,7 @@
 """TP4B (étape 12) : les 3 règles métier refusent chacune leur incident, la source n'est jamais
 touchée, et un audit sur un CSV modifié ÉCHOUE (code 2)."""
 
+import csv
 import importlib.util
 import json
 import sys
@@ -30,12 +31,15 @@ def workspace(tmp_path, monkeypatch):
     extracted = {}
 
     def blank_unknown(rows):
-        last = datetime.fromisoformat(rows[-1]["issued_at"])
-        extracted["t"] = last + timedelta(hours=6)
+        # cibles recalculées depuis le Kp, comme la vue (règle R4) ; vides au-delà de la dernière tranche
+        kp = {datetime.fromisoformat(r["time_utc"]): float(r["kp"]) for r in rows}
+        last = max(kp)
+        extracted["t"] = datetime.fromisoformat(rows[-1]["issued_at"]) + timedelta(hours=6)
         for r in rows:
-            for h in (24, 48):
-                if datetime.fromisoformat(r["issued_at"]) + timedelta(hours=h) > extracted["t"]:
-                    r[f"aurora_kp4_{h}h"] = ""
+            t = datetime.fromisoformat(r["time_utc"])
+            for h in (6, 24, 48):
+                window = [kp[t + timedelta(hours=k)] for k in range(3, h + 1, 3)] if t + timedelta(hours=h) <= last else None
+                r[f"aurora_kp4_{h}h"] = "" if window is None else str(int(max(window) >= 4))
 
     ac._copy_with(csv_path, csv_path, blank_unknown)
     (csv_path.parent / tc.PROVENANCE_NAME).write_text(json.dumps(
@@ -45,7 +49,8 @@ def workspace(tmp_path, monkeypatch):
 
 def test_rules_pass_on_clean_data(workspace):
     counts = tc.check_rules(workspace, tc.extraction_time(workspace.with_name(tc.PROVENANCE_NAME)))
-    assert set(counts.values()) == {3200}
+    assert counts["R1_coherence_kp"] == 3200
+    assert counts["R4_cibles_recalculees"] + counts["R4_non_verifiables_fin_de_fichier"] == 3 * 3200
 
 
 @pytest.mark.parametrize("name", list(ac.SCENARIOS))
@@ -81,3 +86,36 @@ def test_audit_fails_on_modified_csv(workspace, tmp_path, capsys):
                     str(workspace.with_name(tc.PROVENANCE_NAME))]) == 2
     report = json.loads(capsys.readouterr().out)
     assert report["checks"]["input_sha256_matches"] is False and report["tous_vrais"] is False
+
+
+spec_s = importlib.util.spec_from_file_location("scenarios", ROOT / "tp4b" / "scenarios.py")
+sc = importlib.util.module_from_spec(spec_s)
+spec_s.loader.exec_module(sc)
+
+
+@pytest.mark.parametrize(("change", "rule"), [(sc.mauvais_horizon, "R4"), (sc.donnee_future, "R2")])
+def test_business_scenarios_are_refused(workspace, tmp_path, change, rule):
+    copy = tmp_path / "copie.csv"
+    sc._copy(workspace, copy, change)
+    with pytest.raises(tc.BusinessRuleError, match=rule):
+        tc.check_rules(copy, tc.extraction_time(workspace.with_name(tc.PROVENANCE_NAME)))
+
+
+def test_r4_catches_a_target_left_inside_a_gap(workspace, tmp_path):
+    def gap_without_blanking(fields, rows):
+        del rows[200:210]
+    copy = tmp_path / "trou.csv"
+    sc._copy(workspace, copy, gap_without_blanking)
+    with pytest.raises(tc.BusinessRuleError, match="trou de collecte"):
+        tc.check_rules(copy, tc.extraction_time(workspace.with_name(tc.PROVENANCE_NAME)))
+
+
+def test_gap_handled_like_the_view_is_accepted_but_reported(workspace, tmp_path, monkeypatch):
+    with open(workspace, encoding="utf-8") as f:
+        start = datetime.fromisoformat(list(csv.DictReader(f))[300]["time_utc"])
+    monkeypatch.setattr(sc, "GAP", (start, start + timedelta(days=2)))
+    copy = tmp_path / "coupure.csv"
+    sc._copy(workspace, copy, sc.coupure_de_collecte)
+    tc.check_rules(copy, tc.extraction_time(workspace.with_name(tc.PROVENANCE_NAME)))   # aucune exception
+    (gap,) = tc.undeclared_gaps(copy, workspace.with_name(tc.PROVENANCE_NAME))
+    assert gap[2] == 16
