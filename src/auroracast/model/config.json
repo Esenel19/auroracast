@@ -1,20 +1,71 @@
 {
-  "note": "Réglage du modèle de production par horizon. Modifié seulement après lecture du rapport d'optimisation (python -m auroracast.model.tune). Adopté le 2026-11-20 d'après l'optimisation Azure de 14:52 UTC : forêt aléatoire à 24 h et 48 h (meilleure sur la validation glissante 2021-2023 et sur le test 2024+), régression logistique gardée à 6 h (la forêt y perdait en PR AUC sur le test).",
+  "note": "Réglage du modèle de production par horizon. Adopté le 2026-12-11 d'après l'étape 17 (tp7/rapport.md) : validation glissante 2018-2023 (test exclu), règle écrite à l'avance, décision figée dans tp7/decision.json (commit 46c0f33) avant la lecture unique du test 2024+. Forêt aléatoire aux 3 horizons ; seuil_alerte figé (F1 maximal sur les 6 années réunies), il n'est plus recalculé à chaque entraînement. Remplace le réglage du 2026-11-20 (logistique à 6 h, choisie sur le test : problème B).",
   "horizons": {
     "6": {
-      "algorithme": "regression_logistique",
-      "features": ["kp", "kp_mean_24h", "kp_max_24h", "kp_max_24h_27d", "bz_mean_3h", "bz_min_6h", "bt_mean_3h", "speed_mean_6h", "density_mean_6h", "f107", "doy_sin", "doy_cos"],
-      "C": 1.0, "penalty": "l2", "class_weight": null
+      "algorithme": "foret_aleatoire",
+      "features": [
+        "kp",
+        "kp_mean_24h",
+        "kp_max_24h",
+        "kp_max_24h_27d",
+        "bz_mean_3h",
+        "bz_min_6h",
+        "bt_mean_3h",
+        "speed_mean_6h",
+        "density_mean_6h",
+        "f107",
+        "doy_sin",
+        "doy_cos"
+      ],
+      "n_estimators": 100,
+      "max_samples": 0.5,
+      "min_samples_leaf": 25,
+      "max_features": "sqrt",
+      "seuil_alerte": 0.31
     },
     "24": {
       "algorithme": "foret_aleatoire",
-      "features": ["kp", "kp_mean_24h", "kp_max_24h", "kp_max_24h_27d", "bz_mean_3h", "bz_min_6h", "bt_mean_3h", "speed_mean_6h", "density_mean_6h", "f107", "doy_sin", "doy_cos"],
-      "n_estimators": 100, "max_samples": 0.5, "min_samples_leaf": 25, "max_features": "sqrt"
+      "features": [
+        "kp",
+        "kp_mean_24h",
+        "kp_max_24h",
+        "kp_max_24h_27d",
+        "bz_mean_3h",
+        "bz_min_6h",
+        "bt_mean_3h",
+        "speed_mean_6h",
+        "density_mean_6h",
+        "f107",
+        "doy_sin",
+        "doy_cos"
+      ],
+      "n_estimators": 100,
+      "max_samples": 0.5,
+      "min_samples_leaf": 25,
+      "max_features": "sqrt",
+      "seuil_alerte": 0.26
     },
     "48": {
       "algorithme": "foret_aleatoire",
-      "features": ["kp", "kp_mean_24h", "kp_max_24h", "kp_max_24h_27d", "bz_mean_3h", "bz_min_6h", "bt_mean_3h", "speed_mean_6h", "density_mean_6h", "f107", "doy_sin", "doy_cos"],
-      "n_estimators": 100, "max_samples": 0.5, "min_samples_leaf": 100, "max_features": "sqrt"
+      "features": [
+        "kp",
+        "kp_mean_24h",
+        "kp_max_24h",
+        "kp_max_24h_27d",
+        "bz_mean_3h",
+        "bz_min_6h",
+        "bt_mean_3h",
+        "speed_mean_6h",
+        "density_mean_6h",
+        "f107",
+        "doy_sin",
+        "doy_cos"
+      ],
+      "n_estimators": 100,
+      "max_samples": 0.5,
+      "min_samples_leaf": 100,
+      "max_features": "sqrt",
+      "seuil_alerte": 0.3
     }
   }
 }

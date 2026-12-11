@@ -3,8 +3,10 @@
 Lit la vue ``v_training_kp`` de l'entrepôt (une ligne par tranche de 3 h, variables connues
 à la fin de la tranche). Pour chaque horizon :
 
-1. évaluation : régression logistique apprise sur 2010-2021, seuil d'alerte choisi sur
-   2022-2023, notes mesurées sur 2024 → aujourd'hui, comparées à deux références simples ;
+1. évaluation : modèle de config.json appris sur 2010-2021, notes mesurées sur 2024 → aujourd'hui,
+   comparées à deux références simples. Seuil d'alerte : celui FIGÉ dans config.json
+   (« seuil_alerte », choisi à l'étape 17 sur la validation glissante 2018-2023) ; à défaut,
+   celui qui maximise le F1 sur la validation 2022-2023 ;
 2. contrôle : si le ROC AUC du test passe sous --min-auc, rien n'est enregistré (l'ancien
    modèle reste en service) et la commande échoue ;
 3. modèle de production : réappris sur TOUTES les tranches connues (jusqu'à la veille),
@@ -146,6 +148,9 @@ def model_config(horizon: int | None = None) -> dict:
         raise ValueError(f"variables inconnues dans config.json : {sorted(unknown)}")
     if cfg["algorithme"] not in ALGORITHMS:
         raise ValueError(f"algorithme inconnu dans config.json : {cfg['algorithme']}")
+    seuil = cfg.get("seuil_alerte")
+    if seuil is not None and not (isinstance(seuil, (int, float)) and 0.05 <= seuil <= 0.95):
+        raise ValueError(f"seuil_alerte invalide dans config.json : {seuil!r} (attendu entre 0,05 et 0,95)")
     return cfg
 
 
@@ -238,11 +243,14 @@ def train(df: pd.DataFrame, horizon: int = 24) -> tuple[Pipeline, dict]:
     cfg = model_config(horizon)
     model = build_model(config=cfg).fit(tr[FEATURES], tr[tgt])
     proba = {k: model.predict_proba(p[FEATURES])[:, 1] for k, p in parts.items()}
-    threshold = best_threshold(va[tgt].to_numpy(), proba["validation"])
+    if cfg.get("seuil_alerte") is not None:          # figé (étape 17) : ne bouge plus d'un entraînement à l'autre
+        threshold, origin = float(cfg["seuil_alerte"]), "fige_config"
+    else:
+        threshold, origin = best_threshold(va[tgt].to_numpy(), proba["validation"]), "validation_2022_2023"
 
     clim = climatology_table(tr, tgt)
     clim_threshold = best_threshold(tr[tgt].to_numpy(), climatology_proba(tr, clim))
-    results: dict = {"horizon_h": horizon, "seuil_alerte": threshold,
+    results: dict = {"horizon_h": horizon, "seuil_alerte": threshold, "seuil_origine": origin,
                      "modele": {}, "persistance": {}, "climatologie": {}}
     for name, p in parts.items():
         y = p[tgt].to_numpy()
@@ -286,7 +294,7 @@ def to_markdown(results: dict, latest: dict | None = None) -> str:
 
     lines = [f"# Modèle Kp ≥ 4 dans les {results['horizon_h']} h", "",
              (f"Entraîné le {results.get('entraine_le', '')[:16].replace('T', ' ')} UTC. "
-              f"Seuil d'alerte (choisi sur la validation) : **{results['seuil_alerte']:.2f}**. "
+              f"Seuil d'alerte ({'figé dans config.json' if results.get('seuil_origine') == 'fige_config' else 'choisi sur la validation'}) : **{results['seuil_alerte']:.2f}**. "
               f"Modèle en service appris sur {results['production']['n']} tranches "
               f"(jusqu'au {results['production']['jusqu_au'][:10]})."), "",
              "| Période | Méthode | ROC AUC | PR AUC | Brier | Précision | Rappel | F1 |",

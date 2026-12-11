@@ -64,12 +64,16 @@ Sources de vérité : vue `v_training_kp` ([sql/schema.sql](../sql/schema.sql)),
 
 Le pipeline scikit-learn est le même à l'apprentissage et à la prévision :
 
-| Étape | Régression logistique (6 h) | Forêt aléatoire (24 h, 48 h) |
-| --- | --- | --- |
-| 1. Sélection | `SelectColumns` : variables de `config.json` | idem |
-| 2. Valeurs manquantes | `SimpleImputer(strategy="median")`, médiane de l'apprentissage | idem |
-| 3. Mise à l'échelle | `StandardScaler` (centrer et réduire) | aucune (inutile pour des arbres) |
-| 4. Modèle | `LogisticRegression` | `RandomForestClassifier` |
+Depuis le 11/12/2026 (étape 17), les 3 horizons utilisent une forêt aléatoire :
+
+| Étape | Forêt aléatoire (6, 24 et 48 h) |
+| --- | --- |
+| 1. Sélection | `SelectColumns` : variables de `config.json` |
+| 2. Valeurs manquantes | `SimpleImputer(strategy="median")`, médiane de l'apprentissage |
+| 3. Mise à l'échelle | aucune (inutile pour des arbres) |
+| 4. Modèle | `RandomForestClassifier` |
+
+La régression logistique (même pipeline, avec `StandardScaler`) reste disponible par `config.json` ; elle servait à 6 h jusqu'au 11/12.
 
 - **Bornes physiques** appliquées à la transformation : les valeurs hors bornes sont retirées. Les trous de vent solaire de **2 h au plus** sont interpolés et marqués `interpolated`.
 - ⚠️ L'imputation par la médiane est **silencieuse** : pendant une coupure, le modèle prévoit avec un vent solaire « médian » inventé (étape 5). Les états de fraîcheur sont prévus à l'étape 18.
@@ -80,28 +84,30 @@ Le pipeline scikit-learn est le même à l'apprentissage et à la prévision :
 | --- | --- | --- | --- |
 | Apprentissage | 01/01/2010 → 31/12/2021 | 35 064 | ajuster le modèle |
 | Validation | 01/01/2022 → 31/12/2023 | 5 840 | choisir le seuil d'alerte ; choix des réglages |
-| Validation glissante | années 2021, 2022, 2023, chacune prédite par un modèle appris sur tout ce qui précède | — | choix de l'algorithme et des hyperparamètres (`tune.py`) |
+| Validation glissante | années 2018 à 2023, chacune prédite par un modèle appris sur tout ce qui précède (étape 17, `tp7/matrice.py`) | — | choix de l'algorithme et du seuil d'alerte |
 | Test | 01/01/2024 → dernière cible connue (07/12 12:00, 06/12 18:00, 05/12 18:00 selon l'horizon) | 8 543 / 8 537 / 8 529 | mesure finale |
 | Production | 2010 → dernière cible connue | 49 447 / 49 441 / 49 433 | modèle en service, réappris chaque jour avec les mêmes réglages |
 
 - ✅ **Problème A (corrigé à l'étape 7)** : il n'y avait aucune zone d'exclusion entre les périodes. Les tranches des H dernières heures avant le 01/01/2022 et avant le 01/01/2024 sont maintenant retirées : leur cible tombait dans la période suivante. Les effectifs du § 6 datent d'avant cette correction.
-- ⚠️ **Problème B** : le test 2024+ a servi à garder la régression logistique à 6 h. Il n'est donc plus totalement « final ». Décision du 08/12 : on garde 2024 → aujourd'hui comme test, et toutes les décisions seront refaites sans le regarder (étape 17).
+- ✅ **Problème B (protocole corrigé à l'étape 17)** : le test 2024+ avait servi à garder la régression logistique à 6 h. Les choix sont maintenant faits sur la validation glissante 2018-2023, figés dans `tp7/decision.json` (commit 46c0f33) **avant** une lecture unique du test, et `tp7/test_final.py` refuse une décision retouchée. Le test ayant déjà été vu en novembre, seul un test prospectif (données après le 08/12/2026) est réellement vierge.
 - Le modèle en service est appris sur toutes les données, **test compris**. Les notes du test décrivent donc le modèle 2010-2021 aux mêmes réglages, et non exactement le modèle en service.
 
-## 7. Hyperparamètres (`config.json`, adopté le 20/11/2026)
+## 7. Hyperparamètres (`config.json`, adopté le 11/12/2026, étape 17)
 
 | Horizon | Algorithme | Réglages |
 | --- | --- | --- |
-| 6 h | régression logistique | `C = 1,0`, pénalité L2, `class_weight = None`, solveur lbfgs, `max_iter = 1000` |
+| 6 h | forêt aléatoire | 100 arbres, `max_samples = 0,5`, `min_samples_leaf = 25`, `max_features = "sqrt"`, `random_state = 0` (logistique jusqu'au 11/12) |
 | 24 h | forêt aléatoire | 100 arbres, `max_samples = 0,5`, `min_samples_leaf = 25`, `max_features = "sqrt"`, `random_state = 0` |
 | 48 h | forêt aléatoire | 100 arbres, `max_samples = 0,5`, `min_samples_leaf = 100`, `max_features = "sqrt"`, `random_state = 0` |
 
 - **Grilles explorées** (`tune.py`) : pour la logistique, `C` de 0,01 à 10, pénalité L1 ou L2, avec ou sans pondération des classes ; pour la forêt, taille minimale des feuilles et part des variables par nœud. Un gradient boosting par histogrammes a aussi été comparé.
-- **Critère** : PR AUC de la validation glissante, puis le score de Brier à égalité.
-- **Seuil d'alerte** : maximum du F1 sur la validation 2022-2023, cherché de 0,05 à 0,95 par pas de 0,01. Dans l'application, l'activité est « forte » au-dessus du seuil, « possible » au-dessus de la moitié du seuil, et « faible » en dessous.
+- **Critère** (étape 17, écrit avant les résultats) : PR AUC moyenne des 6 années de validation glissante ; à moins de 0,005, le plus petit Brier, puis le modèle le plus simple. À 6 h, forêt et boosting étaient ex aequo ; le Brier a départagé.
+- **Seuil d'alerte** : **figé** dans `config.json` (`seuil_alerte` : 0,31 à 6 h, 0,26 à 24 h, 0,30 à 48 h), maximum du F1 sur les 6 années de validation glissante réunies ; il n'est plus recalculé à chaque entraînement (avant le 11/12 : F1 maximal sur 2022-2023 seules). Dans l'application, l'activité est « forte » au-dessus du seuil, « possible » au-dessus de la moitié du seuil, et « faible » en dessous.
 - **Contrôle de mise en service** : si le ROC AUC du test passe sous 0,70, rien n'est enregistré et l'ancien modèle reste en service.
 
 ## 8. Résultats actuels et références
+
+> Tableau ci-dessous : réglage du 20/11 (logistique à 6 h). Résultats du réglage du 11/12 : `tp7/rapport.md` (test 2024+ : PR AUC 0,72 / 0,72 / 0,74 ; F1 0,64 / 0,65 / 0,67 aux seuils figés).
 
 PR AUC, avec le score de Brier entre parenthèses (plus bas = meilleur). Les chiffres du test sont donnés pour information : le test n'est plus final (B).
 
