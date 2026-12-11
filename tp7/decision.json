@@ -1,0 +1,130 @@
+{
+ "decide_le": "2026-12-11T10:59:16+00:00",
+ "csv_sha256": "9cdbdb3b9e80f3baceb3d20a82de807bcced4195d6b15afa9127b0e19cdaf6c8",
+ "regle": ", écrite AVANT de voir les résultats :\n  1. éligibles : V1, V2-A, V2-C, V2-D (V2-B écarté à l'étape 16 : probabilités volontairement décalées) ;\n  2. critère : PR AUC moyenne des 6 années (chaque année compte autant) ;\n  3. à moins de 0,005 du meilleur, on prend le plus petit Brier (toutes années réunies), puis le plus simple\n     (V1 < V2-A < V2-D < V2-C, du moins au plus complexe) ;\n  4. seuil d'alerte : celui qui maximise le F1 sur les prédictions des 6 années réunies du modèle retenu.",
+ "matrice_sha256": "be8885c81578f25427f22e33f656eaa406873ee4fa35cdcddb19a14f17f562e3",
+ "test_lu_pour_decider": false,
+ "horizons": {
+  "6": {
+   "modele": "V2-C",
+   "ex_aequo_a_0_005": [
+    "V2-D",
+    "V2-C"
+   ],
+   "seuil": 0.31,
+   "seuil_f1_reunies": {
+    "seuil": 0.31,
+    "precision": 0.5418,
+    "rappel": 0.4961,
+    "f1": 0.5179,
+    "balanced_accuracy": 0.7317,
+    "vp": 628,
+    "fp": 531,
+    "fn": 638,
+    "vn": 15729
+   },
+   "seuil_par_annee": {
+    "2018": 0.31,
+    "2019": 0.2,
+    "2020": 0.16,
+    "2021": 0.29,
+    "2022": 0.22,
+    "2023": 0.35
+   },
+   "features": [
+    "kp",
+    "kp_mean_24h",
+    "kp_max_24h",
+    "kp_max_24h_27d",
+    "bz_mean_3h",
+    "bz_min_6h",
+    "bt_mean_3h",
+    "speed_mean_6h",
+    "density_mean_6h",
+    "f107",
+    "doy_sin",
+    "doy_cos"
+   ]
+  },
+  "24": {
+   "modele": "V2-C",
+   "ex_aequo_a_0_005": [
+    "V2-C"
+   ],
+   "seuil": 0.26,
+   "seuil_f1_reunies": {
+    "seuil": 0.26,
+    "precision": 0.4729,
+    "rappel": 0.5663,
+    "f1": 0.5154,
+    "balanced_accuracy": 0.7169,
+    "vp": 1722,
+    "fp": 1919,
+    "fn": 1319,
+    "vn": 12560
+   },
+   "seuil_par_annee": {
+    "2018": 0.22,
+    "2019": 0.35,
+    "2020": 0.28,
+    "2021": 0.15,
+    "2022": 0.2,
+    "2023": 0.29
+   },
+   "features": [
+    "kp",
+    "kp_mean_24h",
+    "kp_max_24h",
+    "kp_max_24h_27d",
+    "bz_mean_3h",
+    "bz_min_6h",
+    "bt_mean_3h",
+    "speed_mean_6h",
+    "density_mean_6h",
+    "f107",
+    "doy_sin",
+    "doy_cos"
+   ]
+  },
+  "48": {
+   "modele": "V2-C",
+   "ex_aequo_a_0_005": [
+    "V2-C"
+   ],
+   "seuil": 0.3,
+   "seuil_f1_reunies": {
+    "seuil": 0.3,
+    "precision": 0.4889,
+    "rappel": 0.5677,
+    "f1": 0.5254,
+    "balanced_accuracy": 0.6723,
+    "vp": 2717,
+    "fp": 2840,
+    "fn": 2069,
+    "vn": 9886
+   },
+   "seuil_par_annee": {
+    "2018": 0.3,
+    "2019": 0.33,
+    "2020": 0.31,
+    "2021": 0.17,
+    "2022": 0.25,
+    "2023": 0.23
+   },
+   "features": [
+    "kp",
+    "kp_mean_24h",
+    "kp_max_24h",
+    "kp_max_24h_27d",
+    "bz_mean_3h",
+    "bz_min_6h",
+    "bt_mean_3h",
+    "speed_mean_6h",
+    "density_mean_6h",
+    "f107",
+    "doy_sin",
+    "doy_cos"
+   ]
+  }
+ }
+}

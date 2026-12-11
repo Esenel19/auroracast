@@ -1,0 +1,2 @@
+REFUS : tp7/decision.json n'est pas committé : figer la décision avant de lire le test
+code 1
