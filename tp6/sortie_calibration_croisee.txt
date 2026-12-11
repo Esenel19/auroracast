@@ -1,0 +1,15 @@
+   6 h  V1     brute: LL 0.2595 Brier 0.0753 ECE 0.0169 PR 0.577 p̄ 0.117  sigmoide: LL 0.2597 Brier 0.0753 ECE 0.0173 PR 0.577 p̄ 0.117  isotone: LL 0.2642 Brier 0.0752 ECE 0.0171 PR 0.566 p̄ 0.117
+   6 h  V2-A   brute: LL 0.2595 Brier 0.0753 ECE 0.0169 PR 0.577 p̄ 0.116  sigmoide: LL 0.2597 Brier 0.0753 ECE 0.0169 PR 0.577 p̄ 0.117  isotone: LL 0.2642 Brier 0.0752 ECE 0.0158 PR 0.563 p̄ 0.117
+   6 h  V2-B   brute: LL 0.5384 Brier 0.1698 ECE 0.2541 PR 0.558 p̄ 0.377  sigmoide: LL 0.2625 Brier 0.0770 ECE 0.0180 PR 0.558 p̄ 0.119  isotone: LL 0.2589 Brier 0.0762 ECE 0.0123 PR 0.545 p̄ 0.119
+   6 h  V2-C   brute: LL 0.2535 Brier 0.0735 ECE 0.0115 PR 0.593 p̄ 0.117  sigmoide: LL 0.2544 Brier 0.0735 ECE 0.0124 PR 0.593 p̄ 0.117  isotone: LL 0.2539 Brier 0.0737 ECE 0.0146 PR 0.581 p̄ 0.117
+   6 h  V2-D   brute: LL 0.2612 Brier 0.0758 ECE 0.0186 PR 0.575 p̄ 0.113  sigmoide: LL 0.2592 Brier 0.0756 ECE 0.0145 PR 0.575 p̄ 0.115  isotone: LL 0.2599 Brier 0.0756 ECE 0.0135 PR 0.561 p̄ 0.115
+  24 h  V1     brute: LL 0.5093 Brier 0.1628 ECE 0.0343 PR 0.597 p̄ 0.251  sigmoide: LL 0.5091 Brier 0.1629 ECE 0.0349 PR 0.597 p̄ 0.250  isotone: LL 0.5133 Brier 0.1629 ECE 0.0354 PR 0.584 p̄ 0.248
+  24 h  V2-A   brute: LL 0.5122 Brier 0.1635 ECE 0.0428 PR 0.597 p̄ 0.242  sigmoide: LL 0.5118 Brier 0.1634 ECE 0.0421 PR 0.597 p̄ 0.242  isotone: LL 0.5154 Brier 0.1634 ECE 0.0458 PR 0.586 p̄ 0.240
+  24 h  V2-B   brute: LL 0.6678 Brier 0.2309 ECE 0.2460 PR 0.590 p̄ 0.526  sigmoide: LL 0.5109 Brier 0.1640 ECE 0.0363 PR 0.590 p̄ 0.251  isotone: LL 0.5150 Brier 0.1638 ECE 0.0350 PR 0.580 p̄ 0.250
+  24 h  V2-C   brute: LL 0.4956 Brier 0.1592 ECE 0.0374 PR 0.620 p̄ 0.243  sigmoide: LL 0.4969 Brier 0.1591 ECE 0.0386 PR 0.620 p̄ 0.242  isotone: LL 0.4968 Brier 0.1594 ECE 0.0440 PR 0.608 p̄ 0.239
+  24 h  V2-D   brute: LL 0.5158 Brier 0.1644 ECE 0.0411 PR 0.598 p̄ 0.240  sigmoide: LL 0.5111 Brier 0.1644 ECE 0.0440 PR 0.598 p̄ 0.236  isotone: LL 0.5163 Brier 0.1647 ECE 0.0475 PR 0.586 p̄ 0.234
+  48 h  V1     brute: LL 0.6472 Brier 0.2252 ECE 0.0560 PR 0.625 p̄ 0.370  sigmoide: LL 0.6473 Brier 0.2255 ECE 0.0611 PR 0.625 p̄ 0.365  isotone: LL 0.6539 Brier 0.2261 ECE 0.0668 PR 0.617 p̄ 0.362
+  48 h  V2-A   brute: LL 0.6586 Brier 0.2292 ECE 0.0821 PR 0.623 p̄ 0.343  sigmoide: LL 0.6579 Brier 0.2291 ECE 0.0829 PR 0.623 p̄ 0.342  isotone: LL 0.6640 Brier 0.2297 ECE 0.0894 PR 0.615 p̄ 0.338
+  48 h  V2-B   brute: LL 0.6957 Brier 0.2492 ECE 0.1596 PR 0.621 p̄ 0.580  sigmoide: LL 0.6481 Brier 0.2259 ECE 0.0595 PR 0.621 p̄ 0.367  isotone: LL 0.6546 Brier 0.2264 ECE 0.0644 PR 0.614 p̄ 0.364
+  48 h  V2-C   brute: LL 0.6314 Brier 0.2192 ECE 0.0798 PR 0.657 p̄ 0.345  sigmoide: LL 0.6315 Brier 0.2189 ECE 0.0768 PR 0.657 p̄ 0.348  isotone: LL 0.6345 Brier 0.2204 ECE 0.0811 PR 0.649 p̄ 0.345
+  48 h  V2-D   brute: LL 0.6693 Brier 0.2315 ECE 0.0814 PR 0.625 p̄ 0.346  sigmoide: LL 0.6619 Brier 0.2316 ECE 0.0986 PR 0.625 p̄ 0.326  isotone: LL 0.6620 Brier 0.2322 ECE 0.1020 PR 0.617 p̄ 0.323

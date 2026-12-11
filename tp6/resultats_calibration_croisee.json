@@ -1,0 +1,3427 @@
+{
+ "variante": "calibrateur appris sur les prédictions hors échantillon 2010-2021 (blocs annuels)",
+ "csv_sha256": "9cdbdb3b9e80f3baceb3d20a82de807bcced4195d6b15afa9127b0e19cdaf6c8",
+ "test_utilise": false,
+ "horizons": {
+  "6": {
+   "n_hors_echantillon": 35062,
+   "n_validation": 5838,
+   "candidats": {
+    "V1": {
+     "platt": {
+      "a": 1.009142256916798,
+      "b": 0.015107562811082657
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.158283,
+      "brier": 0.044748,
+      "ece": 0.005054,
+      "pr_auc": 0.610242,
+      "roc_auc": 0.920905,
+      "p_moyenne": 0.077758,
+      "taux_positifs": 0.077777
+     },
+     "brute": {
+      "log_loss": 0.259463,
+      "brier": 0.075307,
+      "ece": 0.016891,
+      "pr_auc": 0.576725,
+      "roc_auc": 0.867499,
+      "p_moyenne": 0.116596,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4208,
+        "p_moyenne": 0.0276,
+        "frequence_observee": 0.0366
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 665,
+        "p_moyenne": 0.1415,
+        "frequence_observee": 0.1519
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 295,
+        "p_moyenne": 0.2449,
+        "frequence_observee": 0.2983
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 167,
+        "p_moyenne": 0.3442,
+        "frequence_observee": 0.3653
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 119,
+        "p_moyenne": 0.4493,
+        "frequence_observee": 0.4622
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 100,
+        "p_moyenne": 0.5495,
+        "frequence_observee": 0.49
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 66,
+        "p_moyenne": 0.6479,
+        "frequence_observee": 0.697
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 64,
+        "p_moyenne": 0.7508,
+        "frequence_observee": 0.6406
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 58,
+        "p_moyenne": 0.8546,
+        "frequence_observee": 0.6552
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 96,
+        "p_moyenne": 0.9592,
+        "frequence_observee": 0.9062
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.259714,
+      "brier": 0.075338,
+      "ece": 0.017268,
+      "pr_auc": 0.576725,
+      "roc_auc": 0.867499,
+      "p_moyenne": 0.116728,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4210,
+        "p_moyenne": 0.0272,
+        "frequence_observee": 0.0366
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 660,
+        "p_moyenne": 0.1412,
+        "frequence_observee": 0.153
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 293,
+        "p_moyenne": 0.2443,
+        "frequence_observee": 0.3003
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 169,
+        "p_moyenne": 0.3439,
+        "frequence_observee": 0.3491
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 117,
+        "p_moyenne": 0.4492,
+        "frequence_observee": 0.4701
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 102,
+        "p_moyenne": 0.5496,
+        "frequence_observee": 0.4804
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 68,
+        "p_moyenne": 0.6495,
+        "frequence_observee": 0.6912
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 62,
+        "p_moyenne": 0.7524,
+        "frequence_observee": 0.629
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 58,
+        "p_moyenne": 0.8532,
+        "frequence_observee": 0.7069
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 99,
+        "p_moyenne": 0.9589,
+        "frequence_observee": 0.8788
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.264186,
+      "brier": 0.075152,
+      "ece": 0.017125,
+      "pr_auc": 0.565996,
+      "roc_auc": 0.867489,
+      "p_moyenne": 0.116971,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4185,
+        "p_moyenne": 0.0245,
+        "frequence_observee": 0.0361
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 676,
+        "p_moyenne": 0.1478,
+        "frequence_observee": 0.1494
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 218,
+        "p_moyenne": 0.2256,
+        "frequence_observee": 0.289
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 186,
+        "p_moyenne": 0.3346,
+        "frequence_observee": 0.3011
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 156,
+        "p_moyenne": 0.4462,
+        "frequence_observee": 0.4487
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 151,
+        "p_moyenne": 0.5652,
+        "frequence_observee": 0.5166
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 37,
+        "p_moyenne": 0.6107,
+        "frequence_observee": 0.7027
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 51,
+        "p_moyenne": 0.7358,
+        "frequence_observee": 0.6471
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 134,
+        "p_moyenne": 0.8382,
+        "frequence_observee": 0.7388
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 44,
+        "p_moyenne": 0.944,
+        "frequence_observee": 0.9773
+       }
+      ]
+     }
+    },
+    "V2-A": {
+     "platt": {
+      "a": 1.0100463295642785,
+      "b": 0.02310413836279323
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.158126,
+      "brier": 0.044716,
+      "ece": 0.005289,
+      "pr_auc": 0.610758,
+      "roc_auc": 0.921142,
+      "p_moyenne": 0.077469,
+      "taux_positifs": 0.077777
+     },
+     "brute": {
+      "log_loss": 0.259508,
+      "brier": 0.075309,
+      "ece": 0.016879,
+      "pr_auc": 0.576876,
+      "roc_auc": 0.867476,
+      "p_moyenne": 0.116462,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4208,
+        "p_moyenne": 0.0275,
+        "frequence_observee": 0.0366
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 666,
+        "p_moyenne": 0.1413,
+        "frequence_observee": 0.1532
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 295,
+        "p_moyenne": 0.2449,
+        "frequence_observee": 0.2949
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 166,
+        "p_moyenne": 0.3442,
+        "frequence_observee": 0.3675
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 119,
+        "p_moyenne": 0.4491,
+        "frequence_observee": 0.4622
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 101,
+        "p_moyenne": 0.5497,
+        "frequence_observee": 0.495
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 65,
+        "p_moyenne": 0.6485,
+        "frequence_observee": 0.6923
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 64,
+        "p_moyenne": 0.7508,
+        "frequence_observee": 0.6406
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 58,
+        "p_moyenne": 0.8547,
+        "frequence_observee": 0.6552
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 96,
+        "p_moyenne": 0.9592,
+        "frequence_observee": 0.9062
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.259744,
+      "brier": 0.07534,
+      "ece": 0.016892,
+      "pr_auc": 0.576876,
+      "roc_auc": 0.867476,
+      "p_moyenne": 0.117021,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4207,
+        "p_moyenne": 0.0272,
+        "frequence_observee": 0.0366
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 658,
+        "p_moyenne": 0.1411,
+        "frequence_observee": 0.1505
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 298,
+        "p_moyenne": 0.2446,
+        "frequence_observee": 0.302
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 167,
+        "p_moyenne": 0.3447,
+        "frequence_observee": 0.3413
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 117,
+        "p_moyenne": 0.4492,
+        "frequence_observee": 0.4786
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 102,
+        "p_moyenne": 0.5495,
+        "frequence_observee": 0.4902
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 70,
+        "p_moyenne": 0.6499,
+        "frequence_observee": 0.6714
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 61,
+        "p_moyenne": 0.7533,
+        "frequence_observee": 0.623
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 59,
+        "p_moyenne": 0.8536,
+        "frequence_observee": 0.7119
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 99,
+        "p_moyenne": 0.9593,
+        "frequence_observee": 0.8788
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.264175,
+      "brier": 0.075168,
+      "ece": 0.015848,
+      "pr_auc": 0.563152,
+      "roc_auc": 0.867683,
+      "p_moyenne": 0.117436,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4276,
+        "p_moyenne": 0.0264,
+        "frequence_observee": 0.0377
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 620,
+        "p_moyenne": 0.1575,
+        "frequence_observee": 0.1597
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 167,
+        "p_moyenne": 0.2211,
+        "frequence_observee": 0.2994
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 204,
+        "p_moyenne": 0.3379,
+        "frequence_observee": 0.3039
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 155,
+        "p_moyenne": 0.4562,
+        "frequence_observee": 0.4452
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 166,
+        "p_moyenne": 0.5624,
+        "frequence_observee": 0.5482
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 19,
+        "p_moyenne": 0.6333,
+        "frequence_observee": 0.6316
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 54,
+        "p_moyenne": 0.7353,
+        "frequence_observee": 0.6481
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 127,
+        "p_moyenne": 0.8372,
+        "frequence_observee": 0.7323
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 50,
+        "p_moyenne": 0.9415,
+        "frequence_observee": 0.96
+       }
+      ]
+     }
+    },
+    "V2-B": {
+     "platt": {
+      "a": 0.9132839815107402,
+      "b": -2.4456174772847685
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.359648,
+      "brier": 0.109893,
+      "ece": 0.187087,
+      "pr_auc": 0.594101,
+      "roc_auc": 0.922302,
+      "p_moyenne": 0.264863,
+      "taux_positifs": 0.077777
+     },
+     "brute": {
+      "log_loss": 0.538366,
+      "brier": 0.169764,
+      "ece": 0.254104,
+      "pr_auc": 0.558498,
+      "roc_auc": 0.870942,
+      "p_moyenne": 0.377434,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1387,
+        "p_moyenne": 0.056,
+        "frequence_observee": 0.0137
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 955,
+        "p_moyenne": 0.1465,
+        "frequence_observee": 0.0126
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 676,
+        "p_moyenne": 0.2469,
+        "frequence_observee": 0.034
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 518,
+        "p_moyenne": 0.3495,
+        "frequence_observee": 0.0637
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 385,
+        "p_moyenne": 0.4494,
+        "frequence_observee": 0.0805
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 381,
+        "p_moyenne": 0.5475,
+        "frequence_observee": 0.1181
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 377,
+        "p_moyenne": 0.6493,
+        "frequence_observee": 0.1485
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 304,
+        "p_moyenne": 0.7475,
+        "frequence_observee": 0.2237
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 338,
+        "p_moyenne": 0.8495,
+        "frequence_observee": 0.3373
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 517,
+        "p_moyenne": 0.9616,
+        "frequence_observee": 0.617
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.262499,
+      "brier": 0.07704,
+      "ece": 0.018038,
+      "pr_auc": 0.558498,
+      "roc_auc": 0.870942,
+      "p_moyenne": 0.118657,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4188,
+        "p_moyenne": 0.0287,
+        "frequence_observee": 0.0337
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 683,
+        "p_moyenne": 0.1405,
+        "frequence_observee": 0.1698
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 294,
+        "p_moyenne": 0.2477,
+        "frequence_observee": 0.2925
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 170,
+        "p_moyenne": 0.3469,
+        "frequence_observee": 0.3882
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 105,
+        "p_moyenne": 0.4465,
+        "frequence_observee": 0.4952
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 105,
+        "p_moyenne": 0.5462,
+        "frequence_observee": 0.5238
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 66,
+        "p_moyenne": 0.6463,
+        "frequence_observee": 0.6364
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 69,
+        "p_moyenne": 0.7482,
+        "frequence_observee": 0.6087
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 49,
+        "p_moyenne": 0.8555,
+        "frequence_observee": 0.6122
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 109,
+        "p_moyenne": 0.9583,
+        "frequence_observee": 0.8257
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.258856,
+      "brier": 0.076174,
+      "ece": 0.012304,
+      "pr_auc": 0.545364,
+      "roc_auc": 0.870867,
+      "p_moyenne": 0.119493,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4190,
+        "p_moyenne": 0.0256,
+        "frequence_observee": 0.0337
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 682,
+        "p_moyenne": 0.1537,
+        "frequence_observee": 0.1716
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 233,
+        "p_moyenne": 0.2683,
+        "frequence_observee": 0.2704
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 106,
+        "p_moyenne": 0.3245,
+        "frequence_observee": 0.3302
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 185,
+        "p_moyenne": 0.449,
+        "frequence_observee": 0.4378
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 177,
+        "p_moyenne": 0.5579,
+        "frequence_observee": 0.5593
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 77,
+        "p_moyenne": 0.6338,
+        "frequence_observee": 0.6234
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 65,
+        "p_moyenne": 0.7589,
+        "frequence_observee": 0.5846
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 76,
+        "p_moyenne": 0.8518,
+        "frequence_observee": 0.7237
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 47,
+        "p_moyenne": 0.9316,
+        "frequence_observee": 0.9149
+       }
+      ]
+     }
+    },
+    "V2-C": {
+     "platt": {
+      "a": 1.0851395674737967,
+      "b": 0.11368370708668994
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.157868,
+      "brier": 0.044753,
+      "ece": 0.006082,
+      "pr_auc": 0.617074,
+      "roc_auc": 0.923422,
+      "p_moyenne": 0.078075,
+      "taux_positifs": 0.077777
+     },
+     "brute": {
+      "log_loss": 0.253541,
+      "brier": 0.073534,
+      "ece": 0.011461,
+      "pr_auc": 0.592974,
+      "roc_auc": 0.872265,
+      "p_moyenne": 0.11693,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4005,
+        "p_moyenne": 0.0272,
+        "frequence_observee": 0.0312
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 766,
+        "p_moyenne": 0.1426,
+        "frequence_observee": 0.1462
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 370,
+        "p_moyenne": 0.2412,
+        "frequence_observee": 0.2703
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 197,
+        "p_moyenne": 0.3457,
+        "frequence_observee": 0.2893
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 138,
+        "p_moyenne": 0.4497,
+        "frequence_observee": 0.5072
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 127,
+        "p_moyenne": 0.5501,
+        "frequence_observee": 0.5906
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 90,
+        "p_moyenne": 0.6518,
+        "frequence_observee": 0.6111
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 77,
+        "p_moyenne": 0.7461,
+        "frequence_observee": 0.8052
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 52,
+        "p_moyenne": 0.8481,
+        "frequence_observee": 0.9423
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 16,
+        "p_moyenne": 0.9283,
+        "frequence_observee": 0.9375
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.254408,
+      "brier": 0.073503,
+      "ece": 0.012435,
+      "pr_auc": 0.592974,
+      "roc_auc": 0.872265,
+      "p_moyenne": 0.117115,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4084,
+        "p_moyenne": 0.025,
+        "frequence_observee": 0.0328
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 689,
+        "p_moyenne": 0.143,
+        "frequence_observee": 0.1509
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 347,
+        "p_moyenne": 0.2409,
+        "frequence_observee": 0.268
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 195,
+        "p_moyenne": 0.3477,
+        "frequence_observee": 0.2974
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 127,
+        "p_moyenne": 0.4504,
+        "frequence_observee": 0.4094
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 111,
+        "p_moyenne": 0.5466,
+        "frequence_observee": 0.5586
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 103,
+        "p_moyenne": 0.6423,
+        "frequence_observee": 0.6117
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 87,
+        "p_moyenne": 0.745,
+        "frequence_observee": 0.7701
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 64,
+        "p_moyenne": 0.8443,
+        "frequence_observee": 0.8906
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 31,
+        "p_moyenne": 0.9297,
+        "frequence_observee": 0.9677
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.253896,
+      "brier": 0.073656,
+      "ece": 0.014554,
+      "pr_auc": 0.58094,
+      "roc_auc": 0.871787,
+      "p_moyenne": 0.117052,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4213,
+        "p_moyenne": 0.0263,
+        "frequence_observee": 0.0356
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 627,
+        "p_moyenne": 0.1512,
+        "frequence_observee": 0.1675
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 323,
+        "p_moyenne": 0.2452,
+        "frequence_observee": 0.2724
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 128,
+        "p_moyenne": 0.3563,
+        "frequence_observee": 0.2656
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 158,
+        "p_moyenne": 0.4343,
+        "frequence_observee": 0.4367
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 149,
+        "p_moyenne": 0.5943,
+        "frequence_observee": 0.604
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 77,
+        "p_moyenne": 0.6801,
+        "frequence_observee": 0.5714
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 34,
+        "p_moyenne": 0.7379,
+        "frequence_observee": 0.7647
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 41,
+        "p_moyenne": 0.8505,
+        "frequence_observee": 0.8049
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 88,
+        "p_moyenne": 0.9467,
+        "frequence_observee": 0.9205
+       }
+      ]
+     }
+    },
+    "V2-D": {
+     "platt": {
+      "a": 0.9391318171564507,
+      "b": -0.048683733920940324
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.15764,
+      "brier": 0.04486,
+      "ece": 0.004778,
+      "pr_auc": 0.615046,
+      "roc_auc": 0.922052,
+      "p_moyenne": 0.076053,
+      "taux_positifs": 0.077777
+     },
+     "brute": {
+      "log_loss": 0.261154,
+      "brier": 0.075766,
+      "ece": 0.018577,
+      "pr_auc": 0.574773,
+      "roc_auc": 0.865556,
+      "p_moyenne": 0.11288,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4250,
+        "p_moyenne": 0.0245,
+        "frequence_observee": 0.0374
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 577,
+        "p_moyenne": 0.1434,
+        "frequence_observee": 0.1681
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 320,
+        "p_moyenne": 0.2448,
+        "frequence_observee": 0.2844
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 179,
+        "p_moyenne": 0.3453,
+        "frequence_observee": 0.3128
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 137,
+        "p_moyenne": 0.4469,
+        "frequence_observee": 0.4672
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 105,
+        "p_moyenne": 0.5438,
+        "frequence_observee": 0.4667
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 78,
+        "p_moyenne": 0.6516,
+        "frequence_observee": 0.641
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 70,
+        "p_moyenne": 0.7479,
+        "frequence_observee": 0.6571
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 55,
+        "p_moyenne": 0.8479,
+        "frequence_observee": 0.8
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 67,
+        "p_moyenne": 0.9495,
+        "frequence_observee": 0.9552
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.259205,
+      "brier": 0.075554,
+      "ece": 0.014462,
+      "pr_auc": 0.574773,
+      "roc_auc": 0.865556,
+      "p_moyenne": 0.115106,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4181,
+        "p_moyenne": 0.027,
+        "frequence_observee": 0.0371
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 623,
+        "p_moyenne": 0.1437,
+        "frequence_observee": 0.1525
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 342,
+        "p_moyenne": 0.2452,
+        "frequence_observee": 0.2807
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 192,
+        "p_moyenne": 0.3463,
+        "frequence_observee": 0.3281
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 145,
+        "p_moyenne": 0.449,
+        "frequence_observee": 0.4828
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 100,
+        "p_moyenne": 0.5459,
+        "frequence_observee": 0.45
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 79,
+        "p_moyenne": 0.6513,
+        "frequence_observee": 0.6709
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 67,
+        "p_moyenne": 0.7459,
+        "frequence_observee": 0.6866
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 52,
+        "p_moyenne": 0.8492,
+        "frequence_observee": 0.8269
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 57,
+        "p_moyenne": 0.9467,
+        "frequence_observee": 0.9474
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.259908,
+      "brier": 0.07557,
+      "ece": 0.013521,
+      "pr_auc": 0.561201,
+      "roc_auc": 0.865151,
+      "p_moyenne": 0.115224,
+      "taux_positifs": 0.12333,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 4188,
+        "p_moyenne": 0.0275,
+        "frequence_observee": 0.0372
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 647,
+        "p_moyenne": 0.1495,
+        "frequence_observee": 0.1561
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 414,
+        "p_moyenne": 0.2582,
+        "frequence_observee": 0.2923
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 92,
+        "p_moyenne": 0.3671,
+        "frequence_observee": 0.3478
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 162,
+        "p_moyenne": 0.4569,
+        "frequence_observee": 0.4815
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 73,
+        "p_moyenne": 0.5276,
+        "frequence_observee": 0.4384
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 120,
+        "p_moyenne": 0.664,
+        "frequence_observee": 0.65
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 40,
+        "p_moyenne": 0.7802,
+        "frequence_observee": 0.75
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 18,
+        "p_moyenne": 0.8889,
+        "frequence_observee": 0.7222
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 84,
+        "p_moyenne": 0.9599,
+        "frequence_observee": 0.9405
+       }
+      ]
+     }
+    }
+   }
+  },
+  "24": {
+   "n_hors_echantillon": 35056,
+   "n_validation": 5832,
+   "candidats": {
+    "V1": {
+     "platt": {
+      "a": 0.9865755250952781,
+      "b": -0.021478080459200813
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.358756,
+      "brier": 0.107636,
+      "ece": 0.011953,
+      "pr_auc": 0.564257,
+      "roc_auc": 0.805313,
+      "p_moyenne": 0.175784,
+      "taux_positifs": 0.175319
+     },
+     "brute": {
+      "log_loss": 0.509275,
+      "brier": 0.162837,
+      "ece": 0.034266,
+      "pr_auc": 0.597444,
+      "roc_auc": 0.749593,
+      "p_moyenne": 0.251312,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1574,
+        "p_moyenne": 0.0657,
+        "frequence_observee": 0.1296
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1620,
+        "p_moyenne": 0.1452,
+        "frequence_observee": 0.1568
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 919,
+        "p_moyenne": 0.2451,
+        "frequence_observee": 0.2492
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 618,
+        "p_moyenne": 0.3451,
+        "frequence_observee": 0.3803
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 339,
+        "p_moyenne": 0.4489,
+        "frequence_observee": 0.4985
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 250,
+        "p_moyenne": 0.549,
+        "frequence_observee": 0.596
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 170,
+        "p_moyenne": 0.6485,
+        "frequence_observee": 0.7118
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 131,
+        "p_moyenne": 0.7475,
+        "frequence_observee": 0.7176
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 98,
+        "p_moyenne": 0.8498,
+        "frequence_observee": 0.8265
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 113,
+        "p_moyenne": 0.9517,
+        "frequence_observee": 0.8673
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.50906,
+      "brier": 0.162892,
+      "ece": 0.034926,
+      "pr_auc": 0.597444,
+      "roc_auc": 0.749593,
+      "p_moyenne": 0.250091,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1550,
+        "p_moyenne": 0.066,
+        "frequence_observee": 0.129
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1650,
+        "p_moyenne": 0.145,
+        "frequence_observee": 0.1564
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 929,
+        "p_moyenne": 0.2451,
+        "frequence_observee": 0.2508
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 615,
+        "p_moyenne": 0.3445,
+        "frequence_observee": 0.3886
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 339,
+        "p_moyenne": 0.4481,
+        "frequence_observee": 0.5044
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 249,
+        "p_moyenne": 0.5479,
+        "frequence_observee": 0.5904
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 165,
+        "p_moyenne": 0.6475,
+        "frequence_observee": 0.7152
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 130,
+        "p_moyenne": 0.7457,
+        "frequence_observee": 0.7308
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 95,
+        "p_moyenne": 0.8487,
+        "frequence_observee": 0.8
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 110,
+        "p_moyenne": 0.9504,
+        "frequence_observee": 0.8818
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.513273,
+      "brier": 0.162858,
+      "ece": 0.035393,
+      "pr_auc": 0.584451,
+      "roc_auc": 0.748982,
+      "p_moyenne": 0.247867,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1871,
+        "p_moyenne": 0.0662,
+        "frequence_observee": 0.1261
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1757,
+        "p_moyenne": 0.1506,
+        "frequence_observee": 0.1759
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 642,
+        "p_moyenne": 0.2692,
+        "frequence_observee": 0.2975
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 427,
+        "p_moyenne": 0.3664,
+        "frequence_observee": 0.4052
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 241,
+        "p_moyenne": 0.4569,
+        "frequence_observee": 0.4647
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 375,
+        "p_moyenne": 0.5666,
+        "frequence_observee": 0.5733
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 158,
+        "p_moyenne": 0.6785,
+        "frequence_observee": 0.6899
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 133,
+        "p_moyenne": 0.7313,
+        "frequence_observee": 0.7218
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 173,
+        "p_moyenne": 0.8577,
+        "frequence_observee": 0.8208
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 55,
+        "p_moyenne": 0.9515,
+        "frequence_observee": 0.9273
+       }
+      ]
+     }
+    },
+    "V2-A": {
+     "platt": {
+      "a": 0.9930441718357349,
+      "b": -0.0021670114176806574
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.358077,
+      "brier": 0.10736,
+      "ece": 0.011967,
+      "pr_auc": 0.566316,
+      "roc_auc": 0.805848,
+      "p_moyenne": 0.174579,
+      "taux_positifs": 0.175319
+     },
+     "brute": {
+      "log_loss": 0.512207,
+      "brier": 0.163501,
+      "ece": 0.042783,
+      "pr_auc": 0.597084,
+      "roc_auc": 0.748935,
+      "p_moyenne": 0.241557,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1719,
+        "p_moyenne": 0.0645,
+        "frequence_observee": 0.1274
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1618,
+        "p_moyenne": 0.145,
+        "frequence_observee": 0.1619
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 897,
+        "p_moyenne": 0.2461,
+        "frequence_observee": 0.2664
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 551,
+        "p_moyenne": 0.3434,
+        "frequence_observee": 0.4192
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 321,
+        "p_moyenne": 0.4462,
+        "frequence_observee": 0.5109
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 240,
+        "p_moyenne": 0.5472,
+        "frequence_observee": 0.6083
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 164,
+        "p_moyenne": 0.6496,
+        "frequence_observee": 0.6829
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 123,
+        "p_moyenne": 0.7487,
+        "frequence_observee": 0.7561
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 89,
+        "p_moyenne": 0.8504,
+        "frequence_observee": 0.809
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 110,
+        "p_moyenne": 0.9495,
+        "frequence_observee": 0.8727
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.511762,
+      "brier": 0.163449,
+      "ece": 0.04209,
+      "pr_auc": 0.597084,
+      "roc_auc": 0.748935,
+      "p_moyenne": 0.242226,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1695,
+        "p_moyenne": 0.065,
+        "frequence_observee": 0.1274
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1630,
+        "p_moyenne": 0.1452,
+        "frequence_observee": 0.162
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 903,
+        "p_moyenne": 0.2461,
+        "frequence_observee": 0.2658
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 556,
+        "p_moyenne": 0.3433,
+        "frequence_observee": 0.4137
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 323,
+        "p_moyenne": 0.4461,
+        "frequence_observee": 0.5108
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 242,
+        "p_moyenne": 0.5472,
+        "frequence_observee": 0.6157
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 165,
+        "p_moyenne": 0.6502,
+        "frequence_observee": 0.6788
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 120,
+        "p_moyenne": 0.749,
+        "frequence_observee": 0.7583
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 92,
+        "p_moyenne": 0.8513,
+        "frequence_observee": 0.7935
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 106,
+        "p_moyenne": 0.9504,
+        "frequence_observee": 0.8868
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.515405,
+      "brier": 0.163401,
+      "ece": 0.045798,
+      "pr_auc": 0.586083,
+      "roc_auc": 0.74868,
+      "p_moyenne": 0.240319,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 2183,
+        "p_moyenne": 0.0681,
+        "frequence_observee": 0.1338
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1547,
+        "p_moyenne": 0.155,
+        "frequence_observee": 0.1823
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 531,
+        "p_moyenne": 0.2668,
+        "frequence_observee": 0.2881
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 428,
+        "p_moyenne": 0.3504,
+        "frequence_observee": 0.4089
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 273,
+        "p_moyenne": 0.4381,
+        "frequence_observee": 0.4835
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 277,
+        "p_moyenne": 0.5638,
+        "frequence_observee": 0.5379
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 213,
+        "p_moyenne": 0.6353,
+        "frequence_observee": 0.6995
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 139,
+        "p_moyenne": 0.7142,
+        "frequence_observee": 0.7266
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 187,
+        "p_moyenne": 0.8534,
+        "frequence_observee": 0.8075
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 54,
+        "p_moyenne": 0.9546,
+        "frequence_observee": 0.9259
+       }
+      ]
+     }
+    },
+    "V2-B": {
+     "platt": {
+      "a": 0.9915117030262797,
+      "b": -1.5475515796447141
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.521813,
+      "brier": 0.17015,
+      "ece": 0.230002,
+      "pr_auc": 0.558849,
+      "roc_auc": 0.808148,
+      "p_moyenne": 0.405322,
+      "taux_positifs": 0.175319
+     },
+     "brute": {
+      "log_loss": 0.667784,
+      "brier": 0.230944,
+      "ece": 0.24601,
+      "pr_auc": 0.590127,
+      "roc_auc": 0.749514,
+      "p_moyenne": 0.525929,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 14,
+        "p_moyenne": 0.0888,
+        "frequence_observee": 0.1429
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 332,
+        "p_moyenne": 0.1676,
+        "frequence_observee": 0.1596
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 810,
+        "p_moyenne": 0.252,
+        "frequence_observee": 0.1086
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 816,
+        "p_moyenne": 0.3503,
+        "frequence_observee": 0.1262
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 886,
+        "p_moyenne": 0.4473,
+        "frequence_observee": 0.1569
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 806,
+        "p_moyenne": 0.5493,
+        "frequence_observee": 0.2171
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 701,
+        "p_moyenne": 0.65,
+        "frequence_observee": 0.3039
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 592,
+        "p_moyenne": 0.7453,
+        "frequence_observee": 0.451
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 471,
+        "p_moyenne": 0.8484,
+        "frequence_observee": 0.6072
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 404,
+        "p_moyenne": 0.9526,
+        "frequence_observee": 0.7624
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.510887,
+      "brier": 0.163962,
+      "ece": 0.036288,
+      "pr_auc": 0.590127,
+      "roc_auc": 0.749514,
+      "p_moyenne": 0.250822,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1505,
+        "p_moyenne": 0.0673,
+        "frequence_observee": 0.1269
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1679,
+        "p_moyenne": 0.1453,
+        "frequence_observee": 0.1566
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 969,
+        "p_moyenne": 0.245,
+        "frequence_observee": 0.2559
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 603,
+        "p_moyenne": 0.3451,
+        "frequence_observee": 0.3914
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 346,
+        "p_moyenne": 0.4485,
+        "frequence_observee": 0.5058
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 223,
+        "p_moyenne": 0.5488,
+        "frequence_observee": 0.6188
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 171,
+        "p_moyenne": 0.6448,
+        "frequence_observee": 0.6959
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 121,
+        "p_moyenne": 0.7468,
+        "frequence_observee": 0.7107
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 106,
+        "p_moyenne": 0.8477,
+        "frequence_observee": 0.7925
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 109,
+        "p_moyenne": 0.954,
+        "frequence_observee": 0.8624
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.515009,
+      "brier": 0.16375,
+      "ece": 0.035,
+      "pr_auc": 0.579951,
+      "roc_auc": 0.749234,
+      "p_moyenne": 0.24998,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1636,
+        "p_moyenne": 0.0624,
+        "frequence_observee": 0.1265
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 2026,
+        "p_moyenne": 0.1505,
+        "frequence_observee": 0.1737
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 223,
+        "p_moyenne": 0.2463,
+        "frequence_observee": 0.3049
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 836,
+        "p_moyenne": 0.3431,
+        "frequence_observee": 0.3553
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 146,
+        "p_moyenne": 0.456,
+        "frequence_observee": 0.4795
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 264,
+        "p_moyenne": 0.52,
+        "frequence_observee": 0.5076
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 360,
+        "p_moyenne": 0.6275,
+        "frequence_observee": 0.6583
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 129,
+        "p_moyenne": 0.7261,
+        "frequence_observee": 0.7287
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 165,
+        "p_moyenne": 0.8558,
+        "frequence_observee": 0.7939
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 47,
+        "p_moyenne": 0.947,
+        "frequence_observee": 0.9362
+       }
+      ]
+     }
+    },
+    "V2-C": {
+     "platt": {
+      "a": 1.052372016646845,
+      "b": 0.04128443803525742
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.352023,
+      "brier": 0.105616,
+      "ece": 0.013137,
+      "pr_auc": 0.584472,
+      "roc_auc": 0.814416,
+      "p_moyenne": 0.177844,
+      "taux_positifs": 0.175319
+     },
+     "brute": {
+      "log_loss": 0.495604,
+      "brier": 0.159154,
+      "ece": 0.037385,
+      "pr_auc": 0.619544,
+      "roc_auc": 0.764515,
+      "p_moyenne": 0.242793,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1610,
+        "p_moyenne": 0.0641,
+        "frequence_observee": 0.1174
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1675,
+        "p_moyenne": 0.1445,
+        "frequence_observee": 0.1564
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 875,
+        "p_moyenne": 0.2443,
+        "frequence_observee": 0.2674
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 570,
+        "p_moyenne": 0.3483,
+        "frequence_observee": 0.3789
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 375,
+        "p_moyenne": 0.4511,
+        "frequence_observee": 0.552
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 267,
+        "p_moyenne": 0.5457,
+        "frequence_observee": 0.5918
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 174,
+        "p_moyenne": 0.6476,
+        "frequence_observee": 0.6782
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 144,
+        "p_moyenne": 0.7459,
+        "frequence_observee": 0.8125
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 103,
+        "p_moyenne": 0.8465,
+        "frequence_observee": 0.932
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 39,
+        "p_moyenne": 0.9302,
+        "frequence_observee": 0.9487
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.496858,
+      "brier": 0.159133,
+      "ece": 0.038587,
+      "pr_auc": 0.619544,
+      "roc_auc": 0.764515,
+      "p_moyenne": 0.241591,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1754,
+        "p_moyenne": 0.0618,
+        "frequence_observee": 0.1203
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1583,
+        "p_moyenne": 0.1441,
+        "frequence_observee": 0.1573
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 824,
+        "p_moyenne": 0.2439,
+        "frequence_observee": 0.2731
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 540,
+        "p_moyenne": 0.3475,
+        "frequence_observee": 0.3759
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 363,
+        "p_moyenne": 0.4491,
+        "frequence_observee": 0.5482
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 274,
+        "p_moyenne": 0.5442,
+        "frequence_observee": 0.5766
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 182,
+        "p_moyenne": 0.6469,
+        "frequence_observee": 0.6648
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 146,
+        "p_moyenne": 0.7465,
+        "frequence_observee": 0.7945
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 117,
+        "p_moyenne": 0.8477,
+        "frequence_observee": 0.8974
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 49,
+        "p_moyenne": 0.9342,
+        "frequence_observee": 0.9592
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.49679,
+      "brier": 0.159428,
+      "ece": 0.044033,
+      "pr_auc": 0.608437,
+      "roc_auc": 0.763949,
+      "p_moyenne": 0.239137,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1987,
+        "p_moyenne": 0.0669,
+        "frequence_observee": 0.1223
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1663,
+        "p_moyenne": 0.1446,
+        "frequence_observee": 0.181
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 563,
+        "p_moyenne": 0.2463,
+        "frequence_observee": 0.2789
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 505,
+        "p_moyenne": 0.3559,
+        "frequence_observee": 0.3881
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 301,
+        "p_moyenne": 0.4546,
+        "frequence_observee": 0.5349
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 243,
+        "p_moyenne": 0.544,
+        "frequence_observee": 0.6049
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 228,
+        "p_moyenne": 0.6421,
+        "frequence_observee": 0.614
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 130,
+        "p_moyenne": 0.7392,
+        "frequence_observee": 0.7692
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 73,
+        "p_moyenne": 0.8323,
+        "frequence_observee": 0.8082
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 139,
+        "p_moyenne": 0.9394,
+        "frequence_observee": 0.9353
+       }
+      ]
+     }
+    },
+    "V2-D": {
+     "platt": {
+      "a": 0.8608834142754503,
+      "b": -0.161542792918882
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.36248,
+      "brier": 0.109029,
+      "ece": 0.017031,
+      "pr_auc": 0.561796,
+      "roc_auc": 0.80209,
+      "p_moyenne": 0.17382,
+      "taux_positifs": 0.175319
+     },
+     "brute": {
+      "log_loss": 0.515777,
+      "brier": 0.164379,
+      "ece": 0.041089,
+      "pr_auc": 0.597726,
+      "roc_auc": 0.74582,
+      "p_moyenne": 0.240119,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 2003,
+        "p_moyenne": 0.0592,
+        "frequence_observee": 0.1333
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1389,
+        "p_moyenne": 0.1433,
+        "frequence_observee": 0.1713
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 778,
+        "p_moyenne": 0.2452,
+        "frequence_observee": 0.2776
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 485,
+        "p_moyenne": 0.3482,
+        "frequence_observee": 0.3814
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 361,
+        "p_moyenne": 0.4454,
+        "frequence_observee": 0.4488
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 277,
+        "p_moyenne": 0.548,
+        "frequence_observee": 0.5523
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 191,
+        "p_moyenne": 0.6493,
+        "frequence_observee": 0.6754
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 168,
+        "p_moyenne": 0.7475,
+        "frequence_observee": 0.7321
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 105,
+        "p_moyenne": 0.8517,
+        "frequence_observee": 0.8476
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 75,
+        "p_moyenne": 0.9512,
+        "frequence_observee": 0.96
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.511135,
+      "brier": 0.164382,
+      "ece": 0.043951,
+      "pr_auc": 0.597726,
+      "roc_auc": 0.74582,
+      "p_moyenne": 0.236227,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1682,
+        "p_moyenne": 0.0657,
+        "frequence_observee": 0.132
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1659,
+        "p_moyenne": 0.1433,
+        "frequence_observee": 0.164
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 884,
+        "p_moyenne": 0.245,
+        "frequence_observee": 0.2771
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 559,
+        "p_moyenne": 0.3476,
+        "frequence_observee": 0.3936
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 369,
+        "p_moyenne": 0.4475,
+        "frequence_observee": 0.4851
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 259,
+        "p_moyenne": 0.5464,
+        "frequence_observee": 0.6178
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 187,
+        "p_moyenne": 0.6491,
+        "frequence_observee": 0.7219
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 106,
+        "p_moyenne": 0.7426,
+        "frequence_observee": 0.8113
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 83,
+        "p_moyenne": 0.8428,
+        "frequence_observee": 0.8795
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 44,
+        "p_moyenne": 0.9491,
+        "frequence_observee": 0.9545
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.516309,
+      "brier": 0.164678,
+      "ece": 0.04752,
+      "pr_auc": 0.586213,
+      "roc_auc": 0.745955,
+      "p_moyenne": 0.233866,
+      "taux_positifs": 0.280178,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1424,
+        "p_moyenne": 0.0665,
+        "frequence_observee": 0.1334
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 2019,
+        "p_moyenne": 0.1301,
+        "frequence_observee": 0.16
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 869,
+        "p_moyenne": 0.2347,
+        "frequence_observee": 0.2957
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 441,
+        "p_moyenne": 0.3617,
+        "frequence_observee": 0.4036
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 441,
+        "p_moyenne": 0.4493,
+        "frequence_observee": 0.4875
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 249,
+        "p_moyenne": 0.5592,
+        "frequence_observee": 0.6386
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 79,
+        "p_moyenne": 0.664,
+        "frequence_observee": 0.7089
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 164,
+        "p_moyenne": 0.7238,
+        "frequence_observee": 0.75
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 38,
+        "p_moyenne": 0.842,
+        "frequence_observee": 0.8947
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 108,
+        "p_moyenne": 0.9493,
+        "frequence_observee": 0.9167
+       }
+      ]
+     }
+    }
+   }
+  },
+  "48": {
+   "n_hors_echantillon": 35048,
+   "n_validation": 5824,
+   "candidats": {
+    "V1": {
+     "platt": {
+      "a": 0.9548652750391968,
+      "b": -0.04995037867883982
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.51676,
+      "brier": 0.168476,
+      "ece": 0.019012,
+      "pr_auc": 0.544589,
+      "roc_auc": 0.712897,
+      "p_moyenne": 0.273445,
+      "taux_positifs": 0.271856
+     },
+     "brute": {
+      "log_loss": 0.647244,
+      "brier": 0.225214,
+      "ece": 0.056045,
+      "pr_auc": 0.62535,
+      "roc_auc": 0.662743,
+      "p_moyenne": 0.369927,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 44,
+        "p_moyenne": 0.0856,
+        "frequence_observee": 0.5227
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 960,
+        "p_moyenne": 0.1616,
+        "frequence_observee": 0.3031
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 1535,
+        "p_moyenne": 0.2511,
+        "frequence_observee": 0.2971
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 1170,
+        "p_moyenne": 0.3478,
+        "frequence_observee": 0.3701
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 880,
+        "p_moyenne": 0.4459,
+        "frequence_observee": 0.4773
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 531,
+        "p_moyenne": 0.5445,
+        "frequence_observee": 0.5913
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 303,
+        "p_moyenne": 0.6431,
+        "frequence_observee": 0.6832
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 194,
+        "p_moyenne": 0.7445,
+        "frequence_observee": 0.7784
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 135,
+        "p_moyenne": 0.847,
+        "frequence_observee": 0.8296
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 72,
+        "p_moyenne": 0.9456,
+        "frequence_observee": 0.9306
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.647293,
+      "brier": 0.225452,
+      "ece": 0.061089,
+      "pr_auc": 0.62535,
+      "roc_auc": 0.662743,
+      "p_moyenne": 0.364606,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 35,
+        "p_moyenne": 0.087,
+        "frequence_observee": 0.5714
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 937,
+        "p_moyenne": 0.163,
+        "frequence_observee": 0.302
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 1598,
+        "p_moyenne": 0.2508,
+        "frequence_observee": 0.2997
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 1237,
+        "p_moyenne": 0.3482,
+        "frequence_observee": 0.3751
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 877,
+        "p_moyenne": 0.4468,
+        "frequence_observee": 0.4949
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 498,
+        "p_moyenne": 0.5448,
+        "frequence_observee": 0.5884
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 284,
+        "p_moyenne": 0.6425,
+        "frequence_observee": 0.7113
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 180,
+        "p_moyenne": 0.7443,
+        "frequence_observee": 0.8056
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 120,
+        "p_moyenne": 0.8469,
+        "frequence_observee": 0.825
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 58,
+        "p_moyenne": 0.9468,
+        "frequence_observee": 0.9483
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.653857,
+      "brier": 0.226078,
+      "ece": 0.066825,
+      "pr_auc": 0.61668,
+      "roc_auc": 0.662701,
+      "p_moyenne": 0.361616,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1350,
+        "p_moyenne": 0.1686,
+        "frequence_observee": 0.3119
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 1757,
+        "p_moyenne": 0.2494,
+        "frequence_observee": 0.3085
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 558,
+        "p_moyenne": 0.3476,
+        "frequence_observee": 0.3961
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 818,
+        "p_moyenne": 0.4328,
+        "frequence_observee": 0.4743
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 441,
+        "p_moyenne": 0.5328,
+        "frequence_observee": 0.5714
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 420,
+        "p_moyenne": 0.6331,
+        "frequence_observee": 0.6286
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 260,
+        "p_moyenne": 0.7416,
+        "frequence_observee": 0.7538
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 168,
+        "p_moyenne": 0.8849,
+        "frequence_observee": 0.8333
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 52,
+        "p_moyenne": 0.9625,
+        "frequence_observee": 0.9615
+       }
+      ]
+     }
+    },
+    "V2-A": {
+     "platt": {
+      "a": 0.9733916320759697,
+      "b": -0.02016765573427671
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.515937,
+      "brier": 0.16802,
+      "ece": 0.022465,
+      "pr_auc": 0.547932,
+      "roc_auc": 0.712427,
+      "p_moyenne": 0.271149,
+      "taux_positifs": 0.271856
+     },
+     "brute": {
+      "log_loss": 0.65858,
+      "brier": 0.229192,
+      "ece": 0.082142,
+      "pr_auc": 0.623062,
+      "roc_auc": 0.659003,
+      "p_moyenne": 0.343184,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 53,
+        "p_moyenne": 0.0855,
+        "frequence_observee": 0.4528
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1277,
+        "p_moyenne": 0.1571,
+        "frequence_observee": 0.3148
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 1584,
+        "p_moyenne": 0.2469,
+        "frequence_observee": 0.3011
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 1154,
+        "p_moyenne": 0.346,
+        "frequence_observee": 0.3917
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 737,
+        "p_moyenne": 0.4453,
+        "frequence_observee": 0.5319
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 412,
+        "p_moyenne": 0.5462,
+        "frequence_observee": 0.6165
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 252,
+        "p_moyenne": 0.6412,
+        "frequence_observee": 0.7103
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 180,
+        "p_moyenne": 0.7445,
+        "frequence_observee": 0.7833
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 112,
+        "p_moyenne": 0.8461,
+        "frequence_observee": 0.8482
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 63,
+        "p_moyenne": 0.9452,
+        "frequence_observee": 0.9206
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.657851,
+      "brier": 0.229123,
+      "ece": 0.082938,
+      "pr_auc": 0.623062,
+      "roc_auc": 0.659003,
+      "p_moyenne": 0.342498,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 42,
+        "p_moyenne": 0.0854,
+        "frequence_observee": 0.4286
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1250,
+        "p_moyenne": 0.1586,
+        "frequence_observee": 0.3192
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 1616,
+        "p_moyenne": 0.2473,
+        "frequence_observee": 0.2989
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 1186,
+        "p_moyenne": 0.3462,
+        "frequence_observee": 0.3963
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 741,
+        "p_moyenne": 0.4455,
+        "frequence_observee": 0.525
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 410,
+        "p_moyenne": 0.5469,
+        "frequence_observee": 0.639
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 242,
+        "p_moyenne": 0.642,
+        "frequence_observee": 0.719
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 170,
+        "p_moyenne": 0.7422,
+        "frequence_observee": 0.7824
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 110,
+        "p_moyenne": 0.8437,
+        "frequence_observee": 0.8545
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 57,
+        "p_moyenne": 0.9451,
+        "frequence_observee": 0.9123
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.663997,
+      "brier": 0.229713,
+      "ece": 0.089399,
+      "pr_auc": 0.615294,
+      "roc_auc": 0.658979,
+      "p_moyenne": 0.33835,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 3,
+        "p_moyenne": 0.0909,
+        "frequence_observee": 0.0
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 2089,
+        "p_moyenne": 0.1697,
+        "frequence_observee": 0.3116
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 1476,
+        "p_moyenne": 0.2645,
+        "frequence_observee": 0.3354
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 543,
+        "p_moyenne": 0.3538,
+        "frequence_observee": 0.4273
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 452,
+        "p_moyenne": 0.4382,
+        "frequence_observee": 0.5133
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 555,
+        "p_moyenne": 0.5472,
+        "frequence_observee": 0.5874
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 321,
+        "p_moyenne": 0.6521,
+        "frequence_observee": 0.6978
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 145,
+        "p_moyenne": 0.7573,
+        "frequence_observee": 0.7586
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 183,
+        "p_moyenne": 0.8619,
+        "frequence_observee": 0.8306
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 57,
+        "p_moyenne": 0.9578,
+        "frequence_observee": 0.9123
+       }
+      ]
+     }
+    },
+    "V2-B": {
+     "platt": {
+      "a": 0.9834720084903483,
+      "b": -0.9928437377485722
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.607582,
+      "brier": 0.208704,
+      "ece": 0.193838,
+      "pr_auc": 0.544804,
+      "roc_auc": 0.717859,
+      "p_moyenne": 0.465694,
+      "taux_positifs": 0.271856
+     },
+     "brute": {
+      "log_loss": 0.695728,
+      "brier": 0.249208,
+      "ece": 0.159555,
+      "pr_auc": 0.621338,
+      "roc_auc": 0.661845,
+      "p_moyenne": 0.579698,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 14,
+        "p_moyenne": 0.1738,
+        "frequence_observee": 0.2857
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 195,
+        "p_moyenne": 0.2668,
+        "frequence_observee": 0.3282
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 722,
+        "p_moyenne": 0.3558,
+        "frequence_observee": 0.3061
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 1116,
+        "p_moyenne": 0.4522,
+        "frequence_observee": 0.2993
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 1243,
+        "p_moyenne": 0.5489,
+        "frequence_observee": 0.3363
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 1084,
+        "p_moyenne": 0.6509,
+        "frequence_observee": 0.4327
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 771,
+        "p_moyenne": 0.7463,
+        "frequence_observee": 0.585
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 445,
+        "p_moyenne": 0.8455,
+        "frequence_observee": 0.7079
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 234,
+        "p_moyenne": 0.9432,
+        "frequence_observee": 0.8462
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.64808,
+      "brier": 0.225903,
+      "ece": 0.059463,
+      "pr_auc": 0.621338,
+      "roc_auc": 0.661845,
+      "p_moyenne": 0.366584,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 36,
+        "p_moyenne": 0.0866,
+        "frequence_observee": 0.5833
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 904,
+        "p_moyenne": 0.1628,
+        "frequence_observee": 0.3031
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 1581,
+        "p_moyenne": 0.2502,
+        "frequence_observee": 0.2998
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 1229,
+        "p_moyenne": 0.3459,
+        "frequence_observee": 0.3694
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 914,
+        "p_moyenne": 0.4452,
+        "frequence_observee": 0.4956
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 511,
+        "p_moyenne": 0.5444,
+        "frequence_observee": 0.5949
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 285,
+        "p_moyenne": 0.6433,
+        "frequence_observee": 0.6772
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 185,
+        "p_moyenne": 0.7459,
+        "frequence_observee": 0.7946
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 118,
+        "p_moyenne": 0.8472,
+        "frequence_observee": 0.8305
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 61,
+        "p_moyenne": 0.9456,
+        "frequence_observee": 0.918
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.654648,
+      "brier": 0.226422,
+      "ece": 0.064441,
+      "pr_auc": 0.6137,
+      "roc_auc": 0.661599,
+      "p_moyenne": 0.364383,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1226,
+        "p_moyenne": 0.1646,
+        "frequence_observee": 0.3157
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 1491,
+        "p_moyenne": 0.2415,
+        "frequence_observee": 0.2991
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 977,
+        "p_moyenne": 0.3359,
+        "frequence_observee": 0.3787
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 796,
+        "p_moyenne": 0.4386,
+        "frequence_observee": 0.4661
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 553,
+        "p_moyenne": 0.5417,
+        "frequence_observee": 0.5841
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 404,
+        "p_moyenne": 0.6586,
+        "frequence_observee": 0.6609
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 80,
+        "p_moyenne": 0.7327,
+        "frequence_observee": 0.7875
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 246,
+        "p_moyenne": 0.8524,
+        "frequence_observee": 0.8089
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 51,
+        "p_moyenne": 0.9618,
+        "frequence_observee": 0.9412
+       }
+      ]
+     }
+    },
+    "V2-C": {
+     "platt": {
+      "a": 1.1009197133165671,
+      "b": 0.07726268947972526
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.50557,
+      "brier": 0.164634,
+      "ece": 0.017888,
+      "pr_auc": 0.567855,
+      "roc_auc": 0.730369,
+      "p_moyenne": 0.274001,
+      "taux_positifs": 0.271856
+     },
+     "brute": {
+      "log_loss": 0.631359,
+      "brier": 0.219243,
+      "ece": 0.079761,
+      "pr_auc": 0.65731,
+      "roc_auc": 0.694109,
+      "p_moyenne": 0.345033,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 74,
+        "p_moyenne": 0.0896,
+        "frequence_observee": 0.2162
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1122,
+        "p_moyenne": 0.1597,
+        "frequence_observee": 0.2478
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 1701,
+        "p_moyenne": 0.2514,
+        "frequence_observee": 0.3216
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 1250,
+        "p_moyenne": 0.3468,
+        "frequence_observee": 0.4176
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 675,
+        "p_moyenne": 0.4455,
+        "frequence_observee": 0.5185
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 383,
+        "p_moyenne": 0.5455,
+        "frequence_observee": 0.6815
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 250,
+        "p_moyenne": 0.6476,
+        "frequence_observee": 0.696
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 223,
+        "p_moyenne": 0.7497,
+        "frequence_observee": 0.8475
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 142,
+        "p_moyenne": 0.8462,
+        "frequence_observee": 0.9366
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 4,
+        "p_moyenne": 0.9042,
+        "frequence_observee": 1.0
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.631508,
+      "brier": 0.218915,
+      "ece": 0.076758,
+      "pr_auc": 0.65731,
+      "roc_auc": 0.694109,
+      "p_moyenne": 0.348036,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 137,
+        "p_moyenne": 0.0851,
+        "frequence_observee": 0.2044
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1194,
+        "p_moyenne": 0.1563,
+        "frequence_observee": 0.2563
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 1588,
+        "p_moyenne": 0.2505,
+        "frequence_observee": 0.3262
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 1169,
+        "p_moyenne": 0.3481,
+        "frequence_observee": 0.4166
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 632,
+        "p_moyenne": 0.446,
+        "frequence_observee": 0.5032
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 413,
+        "p_moyenne": 0.5465,
+        "frequence_observee": 0.6538
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 251,
+        "p_moyenne": 0.6485,
+        "frequence_observee": 0.6972
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 224,
+        "p_moyenne": 0.7519,
+        "frequence_observee": 0.7679
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 185,
+        "p_moyenne": 0.8472,
+        "frequence_observee": 0.9189
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 31,
+        "p_moyenne": 0.9168,
+        "frequence_observee": 0.9677
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.63446,
+      "brier": 0.220386,
+      "ece": 0.081081,
+      "pr_auc": 0.648978,
+      "roc_auc": 0.693912,
+      "p_moyenne": 0.344959,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 7,
+        "p_moyenne": 0.0774,
+        "frequence_observee": 0.2857
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1327,
+        "p_moyenne": 0.157,
+        "frequence_observee": 0.2524
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 2084,
+        "p_moyenne": 0.2451,
+        "frequence_observee": 0.3455
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 787,
+        "p_moyenne": 0.3587,
+        "frequence_observee": 0.4231
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 391,
+        "p_moyenne": 0.4497,
+        "frequence_observee": 0.509
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 442,
+        "p_moyenne": 0.5226,
+        "frequence_observee": 0.6222
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 353,
+        "p_moyenne": 0.6519,
+        "frequence_observee": 0.6771
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 197,
+        "p_moyenne": 0.7849,
+        "frequence_observee": 0.7919
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 83,
+        "p_moyenne": 0.8303,
+        "frequence_observee": 0.8675
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 153,
+        "p_moyenne": 0.9584,
+        "frequence_observee": 0.9346
+       }
+      ]
+     }
+    },
+    "V2-D": {
+     "platt": {
+      "a": 0.6925958484282161,
+      "b": -0.2853613482836577
+     },
+     "hors_echantillon_brut": {
+      "log_loss": 0.530441,
+      "brier": 0.173354,
+      "ece": 0.041966,
+      "pr_auc": 0.530406,
+      "roc_auc": 0.709931,
+      "p_moyenne": 0.275184,
+      "taux_positifs": 0.271856
+     },
+     "brute": {
+      "log_loss": 0.669256,
+      "brier": 0.231525,
+      "ece": 0.08144,
+      "pr_auc": 0.625256,
+      "roc_auc": 0.658052,
+      "p_moyenne": 0.346404,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 363,
+        "p_moyenne": 0.0767,
+        "frequence_observee": 0.3168
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1314,
+        "p_moyenne": 0.1519,
+        "frequence_observee": 0.3021
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 1264,
+        "p_moyenne": 0.2486,
+        "frequence_observee": 0.3228
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 956,
+        "p_moyenne": 0.3488,
+        "frequence_observee": 0.4153
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 723,
+        "p_moyenne": 0.4472,
+        "frequence_observee": 0.4606
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 422,
+        "p_moyenne": 0.5491,
+        "frequence_observee": 0.5806
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 311,
+        "p_moyenne": 0.6436,
+        "frequence_observee": 0.627
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 218,
+        "p_moyenne": 0.7498,
+        "frequence_observee": 0.7339
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 160,
+        "p_moyenne": 0.8468,
+        "frequence_observee": 0.85
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 93,
+        "p_moyenne": 0.949,
+        "frequence_observee": 0.9462
+       }
+      ]
+     },
+     "sigmoide": {
+      "log_loss": 0.661933,
+      "brier": 0.231631,
+      "ece": 0.098568,
+      "pr_auc": 0.625256,
+      "roc_auc": 0.658052,
+      "p_moyenne": 0.326226,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 63,
+        "p_moyenne": 0.0881,
+        "frequence_observee": 0.4127
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1180,
+        "p_moyenne": 0.1598,
+        "frequence_observee": 0.2958
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 1776,
+        "p_moyenne": 0.249,
+        "frequence_observee": 0.3266
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 1328,
+        "p_moyenne": 0.3477,
+        "frequence_observee": 0.4224
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 701,
+        "p_moyenne": 0.4443,
+        "frequence_observee": 0.5449
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 370,
+        "p_moyenne": 0.5418,
+        "frequence_observee": 0.6432
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 218,
+        "p_moyenne": 0.6447,
+        "frequence_observee": 0.7661
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 114,
+        "p_moyenne": 0.7426,
+        "frequence_observee": 0.8772
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 47,
+        "p_moyenne": 0.8482,
+        "frequence_observee": 0.9362
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 27,
+        "p_moyenne": 0.9253,
+        "frequence_observee": 1.0
+       }
+      ]
+     },
+     "isotone": {
+      "log_loss": 0.662015,
+      "brier": 0.232164,
+      "ece": 0.102011,
+      "pr_auc": 0.617048,
+      "roc_auc": 0.658048,
+      "p_moyenne": 0.322817,
+      "taux_positifs": 0.424794,
+      "fiabilite": [
+       {
+        "classe": "[0.0 ; 0.1[",
+        "n": 1,
+        "p_moyenne": 0.0732,
+        "frequence_observee": 1.0
+       },
+       {
+        "classe": "[0.1 ; 0.2[",
+        "n": 1039,
+        "p_moyenne": 0.1483,
+        "frequence_observee": 0.3032
+       },
+       {
+        "classe": "[0.2 ; 0.3[",
+        "n": 2260,
+        "p_moyenne": 0.2388,
+        "frequence_observee": 0.3288
+       },
+       {
+        "classe": "[0.3 ; 0.4[",
+        "n": 856,
+        "p_moyenne": 0.341,
+        "frequence_observee": 0.4357
+       },
+       {
+        "classe": "[0.4 ; 0.5[",
+        "n": 928,
+        "p_moyenne": 0.427,
+        "frequence_observee": 0.5216
+       },
+       {
+        "classe": "[0.5 ; 0.6[",
+        "n": 306,
+        "p_moyenne": 0.5518,
+        "frequence_observee": 0.6569
+       },
+       {
+        "classe": "[0.6 ; 0.7[",
+        "n": 200,
+        "p_moyenne": 0.6514,
+        "frequence_observee": 0.735
+       },
+       {
+        "classe": "[0.7 ; 0.8[",
+        "n": 110,
+        "p_moyenne": 0.7705,
+        "frequence_observee": 0.8455
+       },
+       {
+        "classe": "[0.8 ; 0.9[",
+        "n": 74,
+        "p_moyenne": 0.8777,
+        "frequence_observee": 0.9189
+       },
+       {
+        "classe": "[0.9 ; 1.0[",
+        "n": 50,
+        "p_moyenne": 0.982,
+        "frequence_observee": 0.98
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}
