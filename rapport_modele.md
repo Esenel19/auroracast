@@ -1,6 +1,6 @@
 # Modèle Kp ≥ 4 dans les 6 h
 
-Entraîné le 2026-12-21 19:49 UTC. Seuil d'alerte (figé dans config.json) : **0.31**. Modèle en service appris sur 49553 tranches (jusqu'au 2026-12-21).
+Entraîné le 2026-12-22 17:34 UTC. Seuil d'alerte (figé dans config.json) : **0.31**. Modèle en service appris sur 49561 tranches (jusqu'au 2026-12-22).
 
 | Période | Méthode | ROC AUC | PR AUC | Brier | Précision | Rappel | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -28,11 +28,11 @@ Importance des variables dans la forêt aléatoire (somme = 1) :
 | kp_max_24h_27d | 0.014 |
 | f107 | 0.014 |
 
-Dernière tranche (2026-12-21 06:00 UTC) : probabilité **1%** → pas d’alerte.
+Dernière tranche (2026-12-22 06:00 UTC) : probabilité **1%** → pas d’alerte.
 
 # Modèle Kp ≥ 4 dans les 24 h
 
-Entraîné le 2026-12-21 19:49 UTC. Seuil d'alerte (figé dans config.json) : **0.26**. Modèle en service appris sur 49541 tranches (jusqu'au 2026-12-20).
+Entraîné le 2026-12-22 17:34 UTC. Seuil d'alerte (figé dans config.json) : **0.26**. Modèle en service appris sur 49549 tranches (jusqu'au 2026-12-21).
 
 | Période | Méthode | ROC AUC | PR AUC | Brier | Précision | Rappel | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -40,8 +40,8 @@ Entraîné le 2026-12-21 19:49 UTC. Seuil d'alerte (figé dans config.json) : **
 | validation | persistance | 0.642 | 0.379 | 0.290 | 0.483 | 0.485 | 0.484 |
 | validation | climatologie | 0.546 | 0.315 | 0.212 | 0.309 | 0.638 | 0.416 |
 | test | modele | 0.828 | 0.722 | 0.150 | 0.574 | 0.752 | 0.651 |
-| test | persistance | 0.682 | 0.456 | 0.275 | 0.565 | 0.565 | 0.565 |
-| test | climatologie | 0.550 | 0.344 | 0.234 | 0.341 | 0.629 | 0.442 |
+| test | persistance | 0.682 | 0.456 | 0.274 | 0.565 | 0.565 | 0.565 |
+| test | climatologie | 0.551 | 0.344 | 0.234 | 0.341 | 0.629 | 0.442 |
 
 Importance des variables dans la forêt aléatoire (somme = 1) :
 
@@ -60,20 +60,20 @@ Importance des variables dans la forêt aléatoire (somme = 1) :
 | f107 | 0.038 |
 | kp_max_24h_27d | 0.033 |
 
-Dernière tranche (2026-12-21 06:00 UTC) : probabilité **8%** → pas d’alerte.
+Dernière tranche (2026-12-22 06:00 UTC) : probabilité **6%** → pas d’alerte.
 
 # Modèle Kp ≥ 4 dans les 48 h
 
-Entraîné le 2026-12-21 19:49 UTC. Seuil d'alerte (figé dans config.json) : **0.30**. Modèle en service appris sur 49525 tranches (jusqu'au 2026-12-19).
+Entraîné le 2026-12-22 17:34 UTC. Seuil d'alerte (figé dans config.json) : **0.30**. Modèle en service appris sur 49533 tranches (jusqu'au 2026-12-20).
 
 | Période | Méthode | ROC AUC | PR AUC | Brier | Précision | Rappel | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | validation | modele | 0.692 | 0.656 | 0.220 | 0.554 | 0.666 | 0.605 |
 | validation | persistance | 0.610 | 0.503 | 0.360 | 0.615 | 0.408 | 0.491 |
 | validation | climatologie | 0.551 | 0.470 | 0.266 | 0.427 | 0.836 | 0.565 |
-| test | modele | 0.757 | 0.743 | 0.203 | 0.606 | 0.767 | 0.677 |
+| test | modele | 0.758 | 0.743 | 0.203 | 0.606 | 0.767 | 0.677 |
 | test | persistance | 0.628 | 0.544 | 0.356 | 0.653 | 0.456 | 0.537 |
-| test | climatologie | 0.543 | 0.478 | 0.279 | 0.470 | 0.871 | 0.611 |
+| test | climatologie | 0.544 | 0.478 | 0.279 | 0.470 | 0.871 | 0.611 |
 
 Importance des variables dans la forêt aléatoire (somme = 1) :
 
@@ -92,4 +92,4 @@ Importance des variables dans la forêt aléatoire (somme = 1) :
 | kp_max_24h_27d | 0.041 |
 | bz_mean_3h | 0.039 |
 
-Dernière tranche (2026-12-21 06:00 UTC) : probabilité **22%** → pas d’alerte.
+Dernière tranche (2026-12-22 06:00 UTC) : probabilité **15%** → pas d’alerte.
