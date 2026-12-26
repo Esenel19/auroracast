@@ -1,0 +1,459 @@
+{
+  "kp_3h": {
+    "rows": 277519,
+    "start": "1932-01-01T00:00:00+00:00",
+    "end": "2026-12-26T12:00:00+00:00",
+    "expected_rows": 277549,
+    "missing_periods": 30,
+    "missing_share": {
+      "kp": 0.0,
+      "ap": 0.0016
+    },
+    "by_source": {
+      "gfz": 277064,
+      "noaa": 455
+    },
+    "gfz_file": "gfz/kp_ap_ap_sn_f107/2026/10/27/kp_ap_ap_sn_f107_20261027T100206Z.txt",
+    "kp_duplicates_removed": 0,
+    "kp_out_of_bounds": {},
+    "noaa_rows_added": 455
+  },
+  "solar_daily": {
+    "rows": 34633,
+    "start": "1932-01-01T00:00:00+00:00",
+    "end": "2026-10-26T00:00:00+00:00",
+    "expected_rows": 34633,
+    "missing_periods": 0,
+    "missing_share": {
+      "Ap": 0.0,
+      "sn": 0.0,
+      "f107_obs": 0.1785,
+      "f107_adj": 0.1785
+    },
+    "by_source": {
+      "gfz": 34633
+    },
+    "out_of_bounds": {
+      "f107_obs": 3,
+      "f107_adj": 3
+    }
+  },
+  "solar_wind_hourly": {
+    "rows": 148890,
+    "start": "2010-01-01T00:00:00+00:00",
+    "end": "2026-12-26T17:00:00+00:00",
+    "expected_rows": 148890,
+    "missing_periods": 0,
+    "missing_share": {
+      "bt": 0.0104,
+      "by_gsm": 0.0105,
+      "bz_gsm": 0.0105,
+      "density": 0.0146,
+      "speed": 0.0104,
+      "bz_min": 0.9918,
+      "speed_max": 0.9919
+    },
+    "by_source": {
+      "omni": 146493,
+      "noaa_rtsw": 1220,
+      "absent": 1157,
+      "interpolated": 20
+    },
+    "omni_files": 17,
+    "omni_last_valid": "2026-10-13T00:00:00+00:00",
+    "rtsw_minutes_mag": 70337,
+    "rtsw_minutes_plasma": 68914,
+    "duplicates_removed": 0,
+    "out_of_bounds": {},
+    "interpolated_rows": 155,
+    "rtsw_rows_added": 1220,
+    "longest_gaps": [
+      {
+        "start": "2026-10-13T01:00:00+00:00",
+        "end": "2026-10-26T15:00:00+00:00",
+        "hours": 327
+      },
+      {
+        "start": "2026-11-05T07:00:00+00:00",
+        "end": "2026-11-15T05:00:00+00:00",
+        "hours": 239
+      },
+      {
+        "start": "2026-07-24T17:00:00+00:00",
+        "end": "2026-07-26T15:00:00+00:00",
+        "hours": 47
+      },
+      {
+        "start": "2026-08-03T03:00:00+00:00",
+        "end": "2026-08-04T20:00:00+00:00",
+        "hours": 42
+      },
+      {
+        "start": "2021-06-26T17:00:00+00:00",
+        "end": "2021-06-27T20:00:00+00:00",
+        "hours": 28
+      }
+    ]
+  },
+  "kp_forecast": {
+    "collections_read": 140,
+    "distinct_forecasts": 618,
+    "rows": 618,
+    "first_issue": "2026-10-26T19:45:15+00:00",
+    "last_issue": "2026-12-26T10:04:05+00:00"
+  },
+  "cloud_hourly": {
+    "files": 198,
+    "locations": {
+      "kiruna": {
+        "station_id": "SWI0000ESNQ",
+        "start": "2010-01-01T00:00:00+00:00",
+        "end": "2026-12-23T19:00:00+00:00",
+        "hours": 148820,
+        "hours_with_cloud": 130844,
+        "cloud_share": 0.8792,
+        "clear_share": 0.327,
+        "obscured_hours": 5075,
+        "share_by_year": {
+          "2010": 0.87,
+          "2011": 0.858,
+          "2012": 0.865,
+          "2013": 0.809,
+          "2014": 0.818,
+          "2015": 0.869,
+          "2016": 0.858,
+          "2017": 0.86,
+          "2018": 0.855,
+          "2019": 0.911,
+          "2020": 0.943,
+          "2021": 0.92,
+          "2022": 0.918,
+          "2023": 0.887,
+          "2024": 0.879,
+          "2025": 0.893,
+          "2026": 0.936
+        },
+        "observations": 307882,
+        "duplicate_observations": 635
+      },
+      "rovaniemi": {
+        "station_id": "FIM00002847",
+        "start": "2010-01-01T01:00:00+00:00",
+        "end": "2026-12-23T19:00:00+00:00",
+        "hours": 148819,
+        "hours_with_cloud": 122596,
+        "cloud_share": 0.8238,
+        "clear_share": 0.3244,
+        "obscured_hours": 2110,
+        "share_by_year": {
+          "2010": 0.651,
+          "2011": 0.641,
+          "2012": 0.545,
+          "2013": 0.551,
+          "2014": 0.603,
+          "2015": 0.683,
+          "2016": 0.893,
+          "2017": 0.995,
+          "2018": 0.962,
+          "2019": 0.993,
+          "2020": 0.996,
+          "2021": 0.987,
+          "2022": 0.92,
+          "2023": 0.978,
+          "2024": 0.819,
+          "2025": 0.892,
+          "2026": 0.898
+        },
+        "observations": 122899,
+        "duplicate_observations": 303
+      },
+      "tromso": {
+        "station_id": "NOM00001026",
+        "start": "2010-01-01T00:00:00+00:00",
+        "end": "2026-12-23T18:00:00+00:00",
+        "hours": 148819,
+        "hours_with_cloud": 46306,
+        "cloud_share": 0.3112,
+        "clear_share": 0.3229,
+        "obscured_hours": 1387,
+        "share_by_year": {
+          "2010": 0.316,
+          "2011": 0.301,
+          "2012": 0.312,
+          "2013": 0.316,
+          "2014": 0.329,
+          "2015": 0.332,
+          "2016": 0.329,
+          "2017": 0.33,
+          "2018": 0.329,
+          "2019": 0.33,
+          "2020": 0.322,
+          "2021": 0.287,
+          "2022": 0.19,
+          "2023": 0.322,
+          "2024": 0.328,
+          "2025": 0.326,
+          "2026": 0.29
+        },
+        "observations": 46389,
+        "duplicate_observations": 82
+      }
+    }
+  },
+  "weather_daily": {
+    "out_of_bounds": {},
+    "temp_incoherent_days": 0,
+    "precip_not_measured_days": 3531,
+    "precip_suspect_days": 25,
+    "unknown_station_rows": 0,
+    "duplicate_rows": 0,
+    "source_file": "gsod/2026/10/27/gsod_daily_2010_2025_20261027T104504Z.csv.gz",
+    "collected_at": "2026-10-27T10:45:11.419283+00:00",
+    "bigquery_job_id": "fa2ad20b-f595-4afe-acbf-c5672afe6673",
+    "rows_raw": 16832,
+    "locations": {
+      "kiruna": {
+        "station_id": "020440",
+        "station_name": "KIRUNA",
+        "start": "2010-01-01",
+        "end": "2025-08-24",
+        "days": 5715,
+        "missing_days": 24,
+        "missing_share": {
+          "temp_c": 0.0042,
+          "dewpoint_c": 0.0045,
+          "rel_humidity_pct": 0.0045,
+          "visibility_km": 0.0045,
+          "wind_mean_ms": 0.0042,
+          "precip_mm": 1.0
+        },
+        "fog_days": 569
+      },
+      "rovaniemi": {
+        "station_id": "028470",
+        "station_name": "ROVANIEMI RAUTATIEASEMA",
+        "start": "2010-01-01",
+        "end": "2025-08-24",
+        "days": 5715,
+        "missing_days": 111,
+        "missing_share": {
+          "temp_c": 0.0194,
+          "dewpoint_c": 0.0196,
+          "rel_humidity_pct": 0.0196,
+          "visibility_km": 0.0336,
+          "wind_mean_ms": 0.0357,
+          "precip_mm": 0.9956
+        },
+        "fog_days": 493
+      },
+      "tromso": {
+        "station_id": "010260",
+        "station_name": "TROMSO",
+        "start": "2010-01-01",
+        "end": "2025-08-24",
+        "days": 5715,
+        "missing_days": 178,
+        "missing_share": {
+          "temp_c": 0.0311,
+          "dewpoint_c": 0.0311,
+          "rel_humidity_pct": 0.0311,
+          "visibility_km": 0.0409,
+          "wind_mean_ms": 0.0332,
+          "precip_mm": 0.0772
+        },
+        "fog_days": 155
+      }
+    }
+  },
+  "weather_hourly": {
+    "files": 198,
+    "locations": {
+      "kiruna": {
+        "station_id": "SWI0000ESNQ",
+        "start": "2010-01-01T00:00:00+00:00",
+        "end": "2026-12-23T19:00:00+00:00",
+        "hours": 148820,
+        "hours_without_obs": 991,
+        "present_share": {
+          "temp_c": 0.9929,
+          "dewpoint_c": 0.9928,
+          "rel_humidity_pct": 0.9928,
+          "pressure_hpa": 0.7183,
+          "wind_speed_ms": 0.9926,
+          "wind_dir_deg": 0.9439,
+          "visibility_km": 0.9584
+        },
+        "fog_hours": 966,
+        "visibility_capped_share": 0.1625,
+        "observations": 401280,
+        "duplicate_observations": 674,
+        "wind_dir_calm_or_variable": 41613,
+        "rejected_quality": {
+          "temp_c": 55,
+          "rel_humidity_pct": 87,
+          "dewpoint_c": 68,
+          "pressure_hpa": 8,
+          "wind_speed_ms": 1
+        },
+        "out_of_bounds": {
+          "pressure_hpa": 1
+        }
+      },
+      "rovaniemi": {
+        "station_id": "FIM00002847",
+        "start": "2010-01-01T00:00:00+00:00",
+        "end": "2026-12-23T19:00:00+00:00",
+        "hours": 148820,
+        "hours_without_obs": 7389,
+        "present_share": {
+          "temp_c": 0.9502,
+          "dewpoint_c": 0.9501,
+          "rel_humidity_pct": 0.9501,
+          "pressure_hpa": 0.8664,
+          "wind_speed_ms": 0.8651,
+          "wind_dir_deg": 0.8222,
+          "visibility_km": 0.8646
+        },
+        "fog_hours": 941,
+        "visibility_capped_share": 0.0,
+        "observations": 141734,
+        "duplicate_observations": 303,
+        "wind_dir_calm_or_variable": 6391,
+        "rejected_quality": {
+          "dewpoint_c": 11,
+          "rel_humidity_pct": 14,
+          "temp_c": 7
+        },
+        "out_of_bounds": {}
+      },
+      "tromso": {
+        "station_id": "NOM00001026",
+        "start": "2010-01-01T00:00:00+00:00",
+        "end": "2026-12-23T19:00:00+00:00",
+        "hours": 148820,
+        "hours_without_obs": 1070,
+        "present_share": {
+          "temp_c": 0.9927,
+          "dewpoint_c": 0.9927,
+          "rel_humidity_pct": 0.9927,
+          "pressure_hpa": 0.9927,
+          "wind_speed_ms": 0.99,
+          "wind_dir_deg": 0.9877,
+          "visibility_km": 0.3113
+        },
+        "fog_hours": 366,
+        "visibility_capped_share": 0.0,
+        "observations": 148050,
+        "duplicate_observations": 299,
+        "wind_dir_calm_or_variable": 129,
+        "rejected_quality": {},
+        "out_of_bounds": {}
+      }
+    }
+  },
+  "astronomy_hourly": {
+    "method": "PyEphem 4.2.1",
+    "locations": {
+      "kiruna": {
+        "start": "2010-01-01T00:00:00+00:00",
+        "end": "2027-01-05T17:00:00+00:00",
+        "hours": 149130,
+        "night_phase_share": {
+          "day": 0.5261,
+          "night": 0.2196,
+          "civil": 0.1032,
+          "nautical": 0.0815,
+          "astronomical": 0.0697
+        },
+        "polar_night_days": 371,
+        "midnight_sun_days": 853
+      },
+      "rovaniemi": {
+        "start": "2010-01-01T00:00:00+00:00",
+        "end": "2027-01-05T17:00:00+00:00",
+        "hours": 149130,
+        "night_phase_share": {
+          "day": 0.5296,
+          "night": 0.2235,
+          "civil": 0.096,
+          "nautical": 0.0837,
+          "astronomical": 0.0673
+        },
+        "polar_night_days": 0,
+        "midnight_sun_days": 508
+      },
+      "tromso": {
+        "start": "2010-01-01T00:00:00+00:00",
+        "end": "2027-01-05T17:00:00+00:00",
+        "hours": 149130,
+        "night_phase_share": {
+          "day": 0.5236,
+          "night": 0.2131,
+          "civil": 0.1045,
+          "nautical": 0.0882,
+          "astronomical": 0.0706
+        },
+        "polar_night_days": 830,
+        "midnight_sun_days": 1168
+      }
+    }
+  },
+  "weather_forecast": {
+    "files": 368,
+    "unreadable_files": [],
+    "out_of_bounds": {},
+    "duplicate_rows": 0,
+    "locations": {
+      "kiruna": {
+        "forecasts": 122,
+        "first_issue": "2026-10-29T08:30:21+00:00",
+        "last_issue": "2026-12-26T17:28:30+00:00",
+        "latest_hourly_steps": 55,
+        "latest_until": "2027-01-05T06:00:00+00:00",
+        "latest_fog_steps": 56
+      },
+      "rovaniemi": {
+        "forecasts": 123,
+        "first_issue": "2026-10-29T08:30:22+00:00",
+        "last_issue": "2026-12-26T17:28:40+00:00",
+        "latest_hourly_steps": 55,
+        "latest_until": "2027-01-05T06:00:00+00:00",
+        "latest_fog_steps": 56
+      },
+      "tromso": {
+        "forecasts": 123,
+        "first_issue": "2026-10-29T08:30:21+00:00",
+        "last_issue": "2026-12-26T16:29:17+00:00",
+        "latest_hourly_steps": 55,
+        "latest_until": "2027-01-05T06:00:00+00:00",
+        "latest_fog_steps": 56
+      }
+    }
+  },
+  "crosscheck_gsod_ghcnh": {
+    "rule": "jours avec au moins 18 heures de température",
+    "locations": {
+      "kiruna": {
+        "days_compared": 5663,
+        "temp_mean_abs_diff_c": 0.086,
+        "temp_bias_c": -0.013,
+        "temp_days_within_0_5c": 0.9965,
+        "fog_day_agreement": 0.953
+      },
+      "rovaniemi": {
+        "days_compared": 5287,
+        "temp_mean_abs_diff_c": 0.026,
+        "temp_bias_c": 0.008,
+        "temp_days_within_0_5c": 0.9975,
+        "fog_day_agreement": 0.9856
+      },
+      "tromso": {
+        "days_compared": 5533,
+        "temp_mean_abs_diff_c": 0.04,
+        "temp_bias_c": -0.001,
+        "temp_days_within_0_5c": 0.9928,
+        "fog_day_agreement": 0.9975
+      }
+    }
+  }
+}
