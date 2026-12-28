@@ -9,8 +9,12 @@ name: Entraînement des modèles (quotidien)
 #      « models » (un commit par jour : historique de chaque version et de ses notes) ;
 #   4. si MLflow est configuré (secrets MLFLOW_*) : un run par horizon dans l'expérience
 #      auroracast-kp4, modèle accepté enregistré dans le registre (alias « production »).
-# L'application lit la dernière version de cette branche à chaque mise à jour (toutes les 3 h),
-# et la page « Suivi des modèles » trace l'historique de toutes les versions.
+#   5. suivi des modèles (replay de toutes les versions) et analyse saisonnière, republiés dans
+#      la branche site-data : calculés ici une fois par jour, pas à chaque transformation
+#      (toutes les 3 h) — sinon lecture inutile de tout l'historique de l'entrepôt Neon à
+#      chaque passage (quota gratuit dépassé après ~2 semaines : à documenter côté incidents).
+# L'application lit la dernière version de la branche models à chaque mise à jour (toutes les
+# 3 h), et la page « Suivi des modèles » trace l'historique de toutes les versions.
 
 on:
   schedule:
@@ -55,3 +59,21 @@ jobs:
       - name: Publier dans la branche models
         if: env.NEON_DATABASE_URL != ''
         run: scripts/archive_to_branch.sh trained models "Modèles du jour"
+
+      # Suivi des modèles (replay de toutes les versions) et analyse saisonnière : lourd (lit
+      # tout l'historique de l'entrepôt), inutile de le refaire à chaque transformation
+      # (toutes les 3 h) puisque ces deux pages ne changent qu'une fois par jour, ici, quand
+      # une nouvelle version est publiée. Calculé une seule fois et republié dans la branche
+      # site-data ; la transformation se contente ensuite de le récupérer tel quel.
+      - name: Suivi des modèles et analyse saisonnière (pour l'application)
+        if: env.NEON_DATABASE_URL != ''
+        run: |
+          mkdir -p site_data
+          git fetch --quiet origin models:refs/remotes/origin/models
+          DATABASE_URL="$NEON_DATABASE_URL" python -m auroracast.model.history suivi \
+            --ref origin/models --models trained --out site_data
+          DATABASE_URL="$NEON_DATABASE_URL" python -m auroracast.app.analysis --out site_data
+
+      - name: Publier le suivi et l'analyse dans la branche site-data
+        if: env.NEON_DATABASE_URL != ''
+        run: scripts/publish_to_branch.sh site_data site-data "Suivi + analyse du jour"

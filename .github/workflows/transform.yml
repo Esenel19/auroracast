@@ -12,6 +12,11 @@ name: Transformation des données
 # (toutes les 3 h) : Kp, vent solaire et prévisions météo de l'application restent frais.
 # L'heure fixe de 09:23 UTC reste en secours si la collecte n'a pas tourné ou a échoué.
 # En fin de run : prévisions de l'application (forecast.json) publiées sur GitHub Pages.
+#
+# Le suivi des modèles et l'analyse saisonnière ne sont PAS recalculés ici (lecture de tout
+# l'historique de l'entrepôt, bien trop coûteux à refaire toutes les 3 h) : ce workflow
+# récupère simplement le dernier résultat déjà publié par l'entraînement quotidien, dans la
+# branche site-data.
 
 on:
   workflow_run:
@@ -72,10 +77,19 @@ jobs:
           if git ls-remote --exit-code --heads origin models > /dev/null; then
             git fetch --quiet origin models:refs/remotes/origin/models      # historique complet (petit)
             rm -rf models && mkdir models && git archive origin/models | tar -x -C models
-            DATABASE_URL="$NEON_DATABASE_URL" python -m auroracast.model.history suivi --ref origin/models --models models --out site
           fi
           DATABASE_URL="$NEON_DATABASE_URL" python -m auroracast.app.predict --out site --models models
-          DATABASE_URL="$NEON_DATABASE_URL" python -m auroracast.app.analysis --out site
+
+      # Suivi des modèles et analyse saisonnière : calculés une seule fois par jour par le
+      # workflow d'entraînement (lecture de tout l'historique de l'entrepôt, trop coûteux pour
+      # tourner à chaque transformation). On récupère ici simplement le dernier résultat publié.
+      - name: Récupérer le suivi des modèles et l'analyse (calculés une fois par jour)
+        if: env.NEON_DATABASE_URL != ''
+        run: |
+          if git ls-remote --exit-code --heads origin site-data > /dev/null; then
+            git fetch --quiet --depth 1 origin site-data
+            git archive FETCH_HEAD | tar -x -C site
+          fi
           cp web/index.html web/suivi.html web/analyse.html site/
 
       - name: Préparer la publication de l'application
