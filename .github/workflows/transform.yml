@@ -14,9 +14,9 @@ name: Transformation des données
 # En fin de run : prévisions de l'application (forecast.json) publiées sur GitHub Pages.
 #
 # Le suivi des modèles et l'analyse saisonnière ne sont PAS recalculés ici (lecture de tout
-# l'historique de l'entrepôt, bien trop coûteux à refaire toutes les 3 h) : ce workflow
-# récupère simplement le dernier résultat déjà publié par l'entraînement quotidien, dans la
-# branche site-data.
+# l'historique de l'entrepôt, bien trop coûteux à refaire toutes les 3 h — INC-015) : ce
+# workflow récupère simplement le dernier résultat déjà publié par l'entraînement quotidien,
+# dans la branche site-data.
 
 on:
   workflow_run:

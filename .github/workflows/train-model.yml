@@ -12,7 +12,7 @@ name: Entraînement des modèles (quotidien)
 #   5. suivi des modèles (replay de toutes les versions) et analyse saisonnière, republiés dans
 #      la branche site-data : calculés ici une fois par jour, pas à chaque transformation
 #      (toutes les 3 h) — sinon lecture inutile de tout l'historique de l'entrepôt Neon à
-#      chaque passage (quota gratuit dépassé après ~2 semaines : à documenter côté incidents).
+#      chaque passage (INC-015 : quota gratuit de transfert réseau dépassé après ~4 semaines).
 # L'application lit la dernière version de la branche models à chaque mise à jour (toutes les
 # 3 h), et la page « Suivi des modèles » trace l'historique de toutes les versions.
 
